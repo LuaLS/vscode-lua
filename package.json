@@ -11,6 +11,7 @@
 			"restrictedConfigurations": [
 				"Lua.runtime.plugin",
 				"Lua.runtime.pluginArgs",
+				"Lua.workspace.userThirdParty",
 				"Lua.misc.executablePath",
 				"Lua.misc.parameters"
 			],
@@ -3683,5 +3684,5 @@
 	"sponsor": {
 		"url": "https://github.com/LuaLS/lua-language-server/issues/484"
 	},
-	"version": "3.19.3"
+	"version": "3.19.4"
 }
