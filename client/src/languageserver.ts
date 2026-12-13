@@ -153,17 +153,17 @@ class LuaClient extends Disposable {
                 supportHtml: true,
             },
             outputChannel: outputChannel,
-            initializationOptions: {
+            initializationOptions: () => ({
                 changeConfiguration: true,
                 statusBar: true,
                 viewDocument: true,
-                trustByClient: true,
+                workspaceTrusted: Workspace.isTrusted,
                 useSemanticByRange: true,
                 codeLensViewReferences: true,
                 fixIndents: true,
                 languageConfiguration: true,
                 storagePath: this.context.globalStorageUri.fsPath,
-            },
+            }),
             middleware: {
                 provideHover: async () => undefined,
             }
@@ -195,16 +195,26 @@ class LuaClient extends Disposable {
             },
         };
 
-        this.client = new LanguageClient(
+        const client = new LanguageClient(
             "Lua",
             "Lua",
             serverOptions,
             clientOptions
         );
-        this.disposables.push(this.client);
+        this.client = client;
+        this.disposables.push(client);
 
-        //client.registerProposedFeatures();
-        await this.client.start();
+        // Reinitialize with the new trust state, even if trust changes during startup.
+        const started = client.start();
+        if (!Workspace.isTrusted) {
+            this.disposables.push(Workspace.onDidGrantWorkspaceTrust(async () => {
+                await started;
+                if (client.isRunning()) {
+                    await client.restart();
+                }
+            }));
+        }
+        await started;
         this.onCommand();
         this.statusBar();
         this.languageConfiguration();
