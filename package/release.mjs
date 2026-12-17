@@ -79,7 +79,12 @@ function sync(version, write) {
 
 function pack(version, target) {
     if (!targets.includes(target)) throw new Error('Unsupported VSIX target: ' + target)
-    if (target.split('-')[0] !== process.platform) throw new Error('Build on the target operating system')
+    const [platform, arch] = target.split('-')
+    if (platform !== process.platform) throw new Error('Build on the target operating system')
+    const actual = run(host, ['-e', "print(require 'bee.platform'.Arch)"], true)
+    if (actual !== (arch === 'x64' ? 'x86_64' : arch)) {
+        throw new Error('Server architecture ' + actual + ' does not match ' + target)
+    }
     const file = join(output, 'vscode-lua-' + version + '-' + target + '.vsix')
     temporary('vsix-', stage => {
         const copy = name => cpSync(name, join(stage, name), { recursive: true })
