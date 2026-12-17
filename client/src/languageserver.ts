@@ -251,7 +251,7 @@ class LuaClient extends Disposable {
                     path.join(
                         "server",
                         binDir ? binDir : "bin-Windows",
-                        "lua-language-server.exe"
+                        "luals.exe"
                     )
                 );
                 break;
@@ -260,7 +260,7 @@ class LuaClient extends Disposable {
                     path.join(
                         "server",
                         binDir ? binDir : "bin-Linux",
-                        "lua-language-server"
+                        "luals"
                     )
                 );
                 await fs.promises.chmod(command, "777");
@@ -270,7 +270,7 @@ class LuaClient extends Disposable {
                     path.join(
                         "server",
                         binDir ? binDir : "bin-macOS",
-                        "lua-language-server"
+                        "luals"
                     )
                 );
                 await fs.promises.chmod(command, "777");

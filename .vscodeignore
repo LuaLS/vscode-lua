@@ -5,23 +5,27 @@
 !client/package.json
 !client/3rd/vscode-lua-doc/doc
 !client/3rd/vscode-lua-doc/extension.js
+!client/3rd/vscode-lua-doc/LICENSE
 !client/webvue/build
+!client/web/dist
 
-!server/bin
+!server/bin/main.lua
+!server/bin/luals
+!server/bin/luals.exe
+!server/bin/*.dll
 !server/locale
 !server/script
 !server/main.lua
-!server/main.lua
-!server/debugger.lua
+!server/VERSION
 !server/changelog.md
 !server/LICENSE
-!server/meta/3rd
 !server/meta/template
 !server/meta/spell
 
 !images/logo.png
 
-!setting
+!setting/schema.json
+!setting/schema-zh-cn.json
 !syntaxes
 !package.json
 !README.md

@@ -55,37 +55,43 @@
 				"Lua.addonManager.enable": {
 					"default": true,
 					"markdownDescription": "%config.addonManager.enable%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.addonManager.repositoryBranch": {
 					"default": "",
 					"markdownDescription": "%config.addonManager.repositoryBranch%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.addonManager.repositoryPath": {
 					"default": "",
 					"markdownDescription": "%config.addonManager.repositoryPath%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.addonRepositoryPath": {
 					"default": "",
 					"markdownDescription": "%config.addonRepositoryPath%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.codeLens.enable": {
 					"default": false,
 					"markdownDescription": "%config.codeLens.enable%",
-					"scope": "resource",
+					"scope": "window",
+					"type": "boolean"
+				},
+				"Lua.codeLens.metaprogram": {
+					"default": true,
+					"markdownDescription": "%config.codeLens.metaprogram%",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.completion.autoRequire": {
 					"default": true,
 					"markdownDescription": "%config.completion.autoRequire%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.completion.callSnippet": {
@@ -101,19 +107,19 @@
 						"%config.completion.callSnippet.Both%",
 						"%config.completion.callSnippet.Replace%"
 					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.completion.displayContext": {
 					"default": 0,
 					"markdownDescription": "%config.completion.displayContext%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "integer"
 				},
 				"Lua.completion.enable": {
 					"default": true,
 					"markdownDescription": "%config.completion.enable%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.completion.keywordSnippet": {
@@ -129,37 +135,25 @@
 						"%config.completion.keywordSnippet.Both%",
 						"%config.completion.keywordSnippet.Replace%"
 					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
-				},
-				"Lua.completion.maxSuggestCount": {
-					"default": 100,
-					"markdownDescription": "%config.completion.maxSuggestCount%",
-					"scope": "resource",
-					"type": "integer"
 				},
 				"Lua.completion.postfix": {
 					"default": "@",
 					"markdownDescription": "%config.completion.postfix%",
-					"scope": "resource",
-					"type": "string"
-				},
-				"Lua.completion.requireFunction": {
-					"default": "require",
-					"markdownDescription": "%config.completion.requireFunction%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.completion.requireSeparator": {
 					"default": ".",
 					"markdownDescription": "%config.completion.requireSeparator%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.completion.showParams": {
 					"default": true,
 					"markdownDescription": "%config.completion.showParams%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.completion.showWord": {
@@ -175,310 +169,165 @@
 						"%config.completion.showWord.Fallback%",
 						"%config.completion.showWord.Disable%"
 					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.completion.workspaceWord": {
 					"default": true,
 					"markdownDescription": "%config.completion.workspaceWord%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.diagnostics.disable": {
 					"default": [],
 					"items": {
-						"enum": [
-							"action-after-return",
-							"ambiguity-1",
-							"ambiguous-syntax",
-							"args-after-dots",
-							"assign-const-global",
-							"assign-type-mismatch",
-							"await-in-sync",
-							"block-after-else",
-							"break-outside",
-							"cast-local-type",
-							"cast-type-mismatch",
-							"circle-doc-class",
-							"close-non-object",
-							"code-after-break",
-							"codestyle-check",
-							"count-down-loop",
-							"declare-const",
-							"deprecated",
-							"different-requires",
-							"discard-returns",
-							"doc-field-no-class",
-							"duplicate-doc-alias",
-							"duplicate-doc-field",
-							"duplicate-doc-param",
-							"duplicate-index",
-							"duplicate-set-field",
-							"empty-block",
-							"env-is-global",
-							"err-assign-as-eq",
-							"err-c-long-comment",
-							"err-comment-prefix",
-							"err-do-as-then",
-							"err-eq-as-assign",
-							"err-esc",
-							"err-nonstandard-symbol",
-							"err-then-as-do",
-							"exp-in-action",
-							"global-close-attribute",
-							"global-element",
-							"global-in-nil-env",
-							"incomplete-signature-doc",
-							"index-in-func-name",
-							"inject-field",
-							"invisible",
-							"jump-local-scope",
-							"keyword",
-							"local-limit",
-							"lowercase-global",
-							"lua-doc-miss-sign",
-							"luadoc-error-diag-mode",
-							"luadoc-miss-alias-extends",
-							"luadoc-miss-alias-name",
-							"luadoc-miss-arg-name",
-							"luadoc-miss-cate-name",
-							"luadoc-miss-class-extends-name",
-							"luadoc-miss-class-name",
-							"luadoc-miss-diag-mode",
-							"luadoc-miss-diag-name",
-							"luadoc-miss-field-extends",
-							"luadoc-miss-field-name",
-							"luadoc-miss-fun-after-overload",
-							"luadoc-miss-generic-name",
-							"luadoc-miss-local-name",
-							"luadoc-miss-module-name",
-							"luadoc-miss-operator-name",
-							"luadoc-miss-param-extends",
-							"luadoc-miss-param-name",
-							"luadoc-miss-see-name",
-							"luadoc-miss-sign-name",
-							"luadoc-miss-symbol",
-							"luadoc-miss-type-name",
-							"luadoc-miss-vararg-type",
-							"luadoc-miss-version",
-							"malformed-number",
-							"miss-end",
-							"miss-esc-x",
-							"miss-exp",
-							"miss-exponent",
-							"miss-field",
-							"miss-loop-max",
-							"miss-loop-min",
-							"miss-method",
-							"miss-name",
-							"miss-sep-in-table",
-							"miss-space-between",
-							"miss-symbol",
-							"missing-fields",
-							"missing-global-doc",
-							"missing-local-export-doc",
-							"missing-parameter",
-							"missing-return",
-							"missing-return-value",
-							"multi-close",
-							"name-style-check",
-							"need-check-nil",
-							"need-paren",
-							"nesting-long-mark",
-							"newfield-call",
-							"newline-call",
-							"no-unknown",
-							"no-visible-label",
-							"not-yieldable",
-							"param-type-mismatch",
-							"redefined-label",
-							"redefined-local",
-							"redundant-parameter",
-							"redundant-return",
-							"redundant-return-value",
-							"redundant-value",
-							"return-type-mismatch",
-							"set-const",
-							"spell-check",
-							"trailing-space",
-							"unbalanced-assignments",
-							"undefined-doc-class",
-							"undefined-doc-name",
-							"undefined-doc-param",
-							"undefined-env-child",
-							"undefined-field",
-							"undefined-global",
-							"unexpect-dots",
-							"unexpect-efunc-name",
-							"unexpect-gfunc-name",
-							"unexpect-lfunc-name",
-							"unexpect-symbol",
-							"unicode-name",
-							"unknown-attribute",
-							"unknown-cast-variable",
-							"unknown-diag-code",
-							"unknown-operator",
-							"unknown-symbol",
-							"unreachable-code",
-							"unsupport-named-vararg",
-							"unsupport-symbol",
-							"unused-function",
-							"unused-label",
-							"unused-local",
-							"unused-vararg",
-							"variable-not-declared"
+						"anyOf": [
+							{
+								"enum": [
+									"ambiguity-1",
+									"await-in-sync",
+									"cannot-infer-type",
+									"close-non-object",
+									"codestyle-check",
+									"count-down-loop",
+									"deprecated",
+									"different-requires",
+									"discard-returns",
+									"doc-circle-class",
+									"doc-duplicate-alias",
+									"doc-duplicate-field",
+									"doc-duplicate-param",
+									"doc-field-no-class",
+									"doc-incomplete-signature",
+									"doc-invalid-format-tag",
+									"doc-invalid-operator",
+									"doc-missing-global",
+									"doc-missing-local-export",
+									"doc-undefined-class",
+									"doc-undefined-name",
+									"doc-undefined-param",
+									"doc-unknown-cast-variable",
+									"doc-unknown-operator",
+									"duplicate-index",
+									"duplicate-set-field",
+									"empty-block",
+									"global-element",
+									"global-in-nil-env",
+									"implicit-return",
+									"invisible",
+									"lowercase-global",
+									"metaprogram",
+									"missing-parameter",
+									"missing-return",
+									"name-style-check",
+									"newfield-call",
+									"newline-call",
+									"not-yieldable",
+									"redefined-local",
+									"redundant-parameter",
+									"redundant-value",
+									"slow-metaprogram",
+									"spell-check",
+									"syntax-ambiguous-call",
+									"syntax-branch-after-else",
+									"syntax-break-outside-loop",
+									"syntax-expected-attribute-name",
+									"syntax-expected-call-arguments",
+									"syntax-expected-cat-attribute-end",
+									"syntax-expected-cat-close-bracket",
+									"syntax-expected-cat-close-paren",
+									"syntax-expected-cat-diagnostic-mode",
+									"syntax-expected-cat-function-delimiter",
+									"syntax-expected-cat-generic-end",
+									"syntax-expected-cat-index-type",
+									"syntax-expected-cat-integer",
+									"syntax-expected-cat-type",
+									"syntax-expected-cat-type-delimiter",
+									"syntax-expected-close-angle",
+									"syntax-expected-close-brace",
+									"syntax-expected-close-bracket",
+									"syntax-expected-close-paren",
+									"syntax-expected-do",
+									"syntax-expected-end",
+									"syntax-expected-equals",
+									"syntax-expected-expression",
+									"syntax-expected-field-name",
+									"syntax-expected-for-name",
+									"syntax-expected-for-operator",
+									"syntax-expected-function-name",
+									"syntax-expected-global-name",
+									"syntax-expected-label-end",
+									"syntax-expected-label-name",
+									"syntax-expected-local-name",
+									"syntax-expected-open-paren",
+									"syntax-expected-parameter",
+									"syntax-expected-single-for-name",
+									"syntax-expected-table-separator",
+									"syntax-expected-then",
+									"syntax-expected-until",
+									"syntax-global-not-declared",
+									"syntax-invalid-assignment-target",
+									"syntax-invalid-custom-alias-section",
+									"syntax-invalid-numeric-for-range",
+									"syntax-invalid-string-escape",
+									"syntax-jump-local-scope",
+									"syntax-keyword-field-name",
+									"syntax-local-limit",
+									"syntax-malformed-number",
+									"syntax-nested-long-string",
+									"syntax-no-visible-label",
+									"syntax-nonstandard-symbol",
+									"syntax-parameter-after-varargs",
+									"syntax-redefined-label",
+									"syntax-set-const",
+									"syntax-statement-after-return",
+									"syntax-unfinished-cat-string",
+									"syntax-unfinished-comment",
+									"syntax-unfinished-string",
+									"syntax-unicode-name",
+									"syntax-unknown-attribute",
+									"syntax-unsupported-statement",
+									"syntax-unsupported-version-symbol",
+									"syntax-varargs-outside-function",
+									"trailing-space",
+									"type-assign-mismatch",
+									"type-cast-local",
+									"type-cast-mismatch",
+									"type-inject-field",
+									"type-invalid-format",
+									"type-missing-fields",
+									"type-missing-return-value",
+									"type-need-check-nil",
+									"type-param-mismatch",
+									"type-redundant-return-value",
+									"type-return-mismatch",
+									"type-undefined-field",
+									"unbalanced-assignments",
+									"undefined-env-child",
+									"undefined-global",
+									"unknown-diag-code",
+									"unreachable-code",
+									"unused-function",
+									"unused-label",
+									"unused-local",
+									"unused-vararg",
+									"version-mismatch"
+								]
+							},
+							{
+								"type": "string"
+							}
 						],
 						"type": "string"
 					},
 					"markdownDescription": "%config.diagnostics.disable%",
-					"markdownEnumDescriptions": [
-						"%config.diagnostics.action-after-return%",
-						"%config.diagnostics.ambiguity-1%",
-						"%config.diagnostics.ambiguous-syntax%",
-						"%config.diagnostics.args-after-dots%",
-						"%config.diagnostics.assign-const-global%",
-						"%config.diagnostics.assign-type-mismatch%",
-						"%config.diagnostics.await-in-sync%",
-						"%config.diagnostics.block-after-else%",
-						"%config.diagnostics.break-outside%",
-						"%config.diagnostics.cast-local-type%",
-						"%config.diagnostics.cast-type-mismatch%",
-						"%config.diagnostics.circle-doc-class%",
-						"%config.diagnostics.close-non-object%",
-						"%config.diagnostics.code-after-break%",
-						"%config.diagnostics.codestyle-check%",
-						"%config.diagnostics.count-down-loop%",
-						"%config.diagnostics.declare-const%",
-						"%config.diagnostics.deprecated%",
-						"%config.diagnostics.different-requires%",
-						"%config.diagnostics.discard-returns%",
-						"%config.diagnostics.doc-field-no-class%",
-						"%config.diagnostics.duplicate-doc-alias%",
-						"%config.diagnostics.duplicate-doc-field%",
-						"%config.diagnostics.duplicate-doc-param%",
-						"%config.diagnostics.duplicate-index%",
-						"%config.diagnostics.duplicate-set-field%",
-						"%config.diagnostics.empty-block%",
-						"%config.diagnostics.env-is-global%",
-						"%config.diagnostics.err-assign-as-eq%",
-						"%config.diagnostics.err-c-long-comment%",
-						"%config.diagnostics.err-comment-prefix%",
-						"%config.diagnostics.err-do-as-then%",
-						"%config.diagnostics.err-eq-as-assign%",
-						"%config.diagnostics.err-esc%",
-						"%config.diagnostics.err-nonstandard-symbol%",
-						"%config.diagnostics.err-then-as-do%",
-						"%config.diagnostics.exp-in-action%",
-						"%config.diagnostics.global-close-attribute%",
-						"%config.diagnostics.global-element%",
-						"%config.diagnostics.global-in-nil-env%",
-						"%config.diagnostics.incomplete-signature-doc%",
-						"%config.diagnostics.index-in-func-name%",
-						"%config.diagnostics.inject-field%",
-						"%config.diagnostics.invisible%",
-						"%config.diagnostics.jump-local-scope%",
-						"%config.diagnostics.keyword%",
-						"%config.diagnostics.local-limit%",
-						"%config.diagnostics.lowercase-global%",
-						"%config.diagnostics.lua-doc-miss-sign%",
-						"%config.diagnostics.luadoc-error-diag-mode%",
-						"%config.diagnostics.luadoc-miss-alias-extends%",
-						"%config.diagnostics.luadoc-miss-alias-name%",
-						"%config.diagnostics.luadoc-miss-arg-name%",
-						"%config.diagnostics.luadoc-miss-cate-name%",
-						"%config.diagnostics.luadoc-miss-class-extends-name%",
-						"%config.diagnostics.luadoc-miss-class-name%",
-						"%config.diagnostics.luadoc-miss-diag-mode%",
-						"%config.diagnostics.luadoc-miss-diag-name%",
-						"%config.diagnostics.luadoc-miss-field-extends%",
-						"%config.diagnostics.luadoc-miss-field-name%",
-						"%config.diagnostics.luadoc-miss-fun-after-overload%",
-						"%config.diagnostics.luadoc-miss-generic-name%",
-						"%config.diagnostics.luadoc-miss-local-name%",
-						"%config.diagnostics.luadoc-miss-module-name%",
-						"%config.diagnostics.luadoc-miss-operator-name%",
-						"%config.diagnostics.luadoc-miss-param-extends%",
-						"%config.diagnostics.luadoc-miss-param-name%",
-						"%config.diagnostics.luadoc-miss-see-name%",
-						"%config.diagnostics.luadoc-miss-sign-name%",
-						"%config.diagnostics.luadoc-miss-symbol%",
-						"%config.diagnostics.luadoc-miss-type-name%",
-						"%config.diagnostics.luadoc-miss-vararg-type%",
-						"%config.diagnostics.luadoc-miss-version%",
-						"%config.diagnostics.malformed-number%",
-						"%config.diagnostics.miss-end%",
-						"%config.diagnostics.miss-esc-x%",
-						"%config.diagnostics.miss-exp%",
-						"%config.diagnostics.miss-exponent%",
-						"%config.diagnostics.miss-field%",
-						"%config.diagnostics.miss-loop-max%",
-						"%config.diagnostics.miss-loop-min%",
-						"%config.diagnostics.miss-method%",
-						"%config.diagnostics.miss-name%",
-						"%config.diagnostics.miss-sep-in-table%",
-						"%config.diagnostics.miss-space-between%",
-						"%config.diagnostics.miss-symbol%",
-						"%config.diagnostics.missing-fields%",
-						"%config.diagnostics.missing-global-doc%",
-						"%config.diagnostics.missing-local-export-doc%",
-						"%config.diagnostics.missing-parameter%",
-						"%config.diagnostics.missing-return%",
-						"%config.diagnostics.missing-return-value%",
-						"%config.diagnostics.multi-close%",
-						"%config.diagnostics.name-style-check%",
-						"%config.diagnostics.need-check-nil%",
-						"%config.diagnostics.need-paren%",
-						"%config.diagnostics.nesting-long-mark%",
-						"%config.diagnostics.newfield-call%",
-						"%config.diagnostics.newline-call%",
-						"%config.diagnostics.no-unknown%",
-						"%config.diagnostics.no-visible-label%",
-						"%config.diagnostics.not-yieldable%",
-						"%config.diagnostics.param-type-mismatch%",
-						"%config.diagnostics.redefined-label%",
-						"%config.diagnostics.redefined-local%",
-						"%config.diagnostics.redundant-parameter%",
-						"%config.diagnostics.redundant-return%",
-						"%config.diagnostics.redundant-return-value%",
-						"%config.diagnostics.redundant-value%",
-						"%config.diagnostics.return-type-mismatch%",
-						"%config.diagnostics.set-const%",
-						"%config.diagnostics.spell-check%",
-						"%config.diagnostics.trailing-space%",
-						"%config.diagnostics.unbalanced-assignments%",
-						"%config.diagnostics.undefined-doc-class%",
-						"%config.diagnostics.undefined-doc-name%",
-						"%config.diagnostics.undefined-doc-param%",
-						"%config.diagnostics.undefined-env-child%",
-						"%config.diagnostics.undefined-field%",
-						"%config.diagnostics.undefined-global%",
-						"%config.diagnostics.unexpect-dots%",
-						"%config.diagnostics.unexpect-efunc-name%",
-						"%config.diagnostics.unexpect-gfunc-name%",
-						"%config.diagnostics.unexpect-lfunc-name%",
-						"%config.diagnostics.unexpect-symbol%",
-						"%config.diagnostics.unicode-name%",
-						"%config.diagnostics.unknown-attribute%",
-						"%config.diagnostics.unknown-cast-variable%",
-						"%config.diagnostics.unknown-diag-code%",
-						"%config.diagnostics.unknown-operator%",
-						"%config.diagnostics.unknown-symbol%",
-						"%config.diagnostics.unreachable-code%",
-						"%config.diagnostics.unsupport-named-vararg%",
-						"%config.diagnostics.unsupport-symbol%",
-						"%config.diagnostics.unused-function%",
-						"%config.diagnostics.unused-label%",
-						"%config.diagnostics.unused-local%",
-						"%config.diagnostics.unused-vararg%",
-						"%config.diagnostics.variable-not-declared%"
-					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.diagnostics.enable": {
 					"default": true,
 					"markdownDescription": "%config.diagnostics.enable%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.diagnostics.enableScheme": {
@@ -489,7 +338,7 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.diagnostics.enableScheme%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.diagnostics.globals": {
@@ -498,7 +347,7 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.diagnostics.globals%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.diagnostics.globalsRegex": {
@@ -507,325 +356,8 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.diagnostics.globalsRegex%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
-				},
-				"Lua.diagnostics.groupFileStatus": {
-					"additionalProperties": false,
-					"markdownDescription": "%config.diagnostics.groupFileStatus%",
-					"properties": {
-						"ambiguity": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.ambiguity%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"await": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.await%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"codestyle": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.codestyle%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"conventions": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.conventions%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"duplicate": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.duplicate%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"global": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.global%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"luadoc": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.luadoc%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"redefined": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.redefined%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"strict": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.strict%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"strong": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.strong%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"type-check": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.type-check%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"unbalanced": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.unbalanced%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"unused": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.unused%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Fallback"
-							],
-							"type": "string"
-						}
-					},
-					"scope": "resource",
-					"title": "groupFileStatus",
-					"type": "object"
-				},
-				"Lua.diagnostics.groupSeverity": {
-					"additionalProperties": false,
-					"markdownDescription": "%config.diagnostics.groupSeverity%",
-					"properties": {
-						"ambiguity": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.ambiguity%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"await": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.await%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"codestyle": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.codestyle%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"conventions": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.conventions%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"duplicate": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.duplicate%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"global": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.global%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"luadoc": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.luadoc%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"redefined": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.redefined%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"strict": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.strict%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"strong": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.strong%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"type-check": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.type-check%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"unbalanced": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.unbalanced%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						},
-						"unused": {
-							"default": "Fallback",
-							"description": "%config.diagnostics.unused%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Fallback"
-							],
-							"type": "string"
-						}
-					},
-					"scope": "resource",
-					"title": "groupSeverity",
-					"type": "object"
 				},
 				"Lua.diagnostics.ignoredFiles": {
 					"default": "Opened",
@@ -840,7 +372,7 @@
 						"%config.diagnostics.ignoredFiles.Opened%",
 						"%config.diagnostics.ignoredFiles.Disable%"
 					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.diagnostics.libraryFiles": {
@@ -856,29 +388,25 @@
 						"%config.diagnostics.libraryFiles.Opened%",
 						"%config.diagnostics.libraryFiles.Disable%"
 					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.diagnostics.neededFileStatus": {
-					"additionalProperties": false,
+					"additionalProperties": {
+						"enum": [
+							"Any",
+							"Opened",
+							"None",
+							"Any!",
+							"Opened!",
+							"None!"
+						],
+						"type": "string"
+					},
+					"default": {},
 					"markdownDescription": "%config.diagnostics.neededFileStatus%",
 					"properties": {
 						"ambiguity-1": {
-							"default": "Any",
-							"description": "%config.diagnostics.ambiguity-1%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"assign-type-mismatch": {
-							"default": "Opened",
-							"description": "%config.diagnostics.assign-type-mismatch%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -890,8 +418,6 @@
 							"type": "string"
 						},
 						"await-in-sync": {
-							"default": "None",
-							"description": "%config.diagnostics.await-in-sync%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -902,35 +428,7 @@
 							],
 							"type": "string"
 						},
-						"cast-local-type": {
-							"default": "Opened",
-							"description": "%config.diagnostics.cast-local-type%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"cast-type-mismatch": {
-							"default": "Opened",
-							"description": "%config.diagnostics.cast-type-mismatch%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"circle-doc-class": {
-							"default": "Any",
-							"description": "%config.diagnostics.circle-doc-class%",
+						"cannot-infer-type": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -942,21 +440,6 @@
 							"type": "string"
 						},
 						"close-non-object": {
-							"default": "Any",
-							"description": "%config.diagnostics.close-non-object%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"code-after-break": {
-							"default": "Opened",
-							"description": "%config.diagnostics.code-after-break%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -968,8 +451,6 @@
 							"type": "string"
 						},
 						"codestyle-check": {
-							"default": "None",
-							"description": "%config.diagnostics.codestyle-check%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -981,8 +462,6 @@
 							"type": "string"
 						},
 						"count-down-loop": {
-							"default": "Any",
-							"description": "%config.diagnostics.count-down-loop%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -994,8 +473,6 @@
 							"type": "string"
 						},
 						"deprecated": {
-							"default": "Any",
-							"description": "%config.diagnostics.deprecated%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1007,8 +484,6 @@
 							"type": "string"
 						},
 						"different-requires": {
-							"default": "Any",
-							"description": "%config.diagnostics.different-requires%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1020,8 +495,50 @@
 							"type": "string"
 						},
 						"discard-returns": {
-							"default": "Any",
-							"description": "%config.diagnostics.discard-returns%",
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-circle-class": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-duplicate-alias": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-duplicate-field": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-duplicate-param": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1033,8 +550,6 @@
 							"type": "string"
 						},
 						"doc-field-no-class": {
-							"default": "Any",
-							"description": "%config.diagnostics.doc-field-no-class%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1045,9 +560,7 @@
 							],
 							"type": "string"
 						},
-						"duplicate-doc-alias": {
-							"default": "Any",
-							"description": "%config.diagnostics.duplicate-doc-alias%",
+						"doc-incomplete-signature": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1058,9 +571,7 @@
 							],
 							"type": "string"
 						},
-						"duplicate-doc-field": {
-							"default": "Any",
-							"description": "%config.diagnostics.duplicate-doc-field%",
+						"doc-invalid-format-tag": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1071,9 +582,84 @@
 							],
 							"type": "string"
 						},
-						"duplicate-doc-param": {
-							"default": "Any",
-							"description": "%config.diagnostics.duplicate-doc-param%",
+						"doc-invalid-operator": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-missing-global": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-missing-local-export": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-undefined-class": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-undefined-name": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-undefined-param": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-unknown-cast-variable": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-unknown-operator": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1085,8 +671,6 @@
 							"type": "string"
 						},
 						"duplicate-index": {
-							"default": "Any",
-							"description": "%config.diagnostics.duplicate-index%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1098,8 +682,6 @@
 							"type": "string"
 						},
 						"duplicate-set-field": {
-							"default": "Opened",
-							"description": "%config.diagnostics.duplicate-set-field%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1111,8 +693,6 @@
 							"type": "string"
 						},
 						"empty-block": {
-							"default": "Opened",
-							"description": "%config.diagnostics.empty-block%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1124,8 +704,6 @@
 							"type": "string"
 						},
 						"global-element": {
-							"default": "None",
-							"description": "%config.diagnostics.global-element%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1137,8 +715,6 @@
 							"type": "string"
 						},
 						"global-in-nil-env": {
-							"default": "Any",
-							"description": "%config.diagnostics.global-in-nil-env%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1149,22 +725,7 @@
 							],
 							"type": "string"
 						},
-						"incomplete-signature-doc": {
-							"default": "None",
-							"description": "%config.diagnostics.incomplete-signature-doc%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"inject-field": {
-							"default": "Opened",
-							"description": "%config.diagnostics.inject-field%",
+						"implicit-return": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1176,8 +737,6 @@
 							"type": "string"
 						},
 						"invisible": {
-							"default": "Any",
-							"description": "%config.diagnostics.invisible%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1189,8 +748,6 @@
 							"type": "string"
 						},
 						"lowercase-global": {
-							"default": "Any",
-							"description": "%config.diagnostics.lowercase-global%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1201,35 +758,7 @@
 							],
 							"type": "string"
 						},
-						"missing-fields": {
-							"default": "Any",
-							"description": "%config.diagnostics.missing-fields%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"missing-global-doc": {
-							"default": "None",
-							"description": "%config.diagnostics.missing-global-doc%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"missing-local-export-doc": {
-							"default": "None",
-							"description": "%config.diagnostics.missing-local-export-doc%",
+						"metaprogram": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1241,8 +770,6 @@
 							"type": "string"
 						},
 						"missing-parameter": {
-							"default": "Any",
-							"description": "%config.diagnostics.missing-parameter%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1254,21 +781,6 @@
 							"type": "string"
 						},
 						"missing-return": {
-							"default": "Any",
-							"description": "%config.diagnostics.missing-return%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"missing-return-value": {
-							"default": "Any",
-							"description": "%config.diagnostics.missing-return-value%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1280,21 +792,6 @@
 							"type": "string"
 						},
 						"name-style-check": {
-							"default": "None",
-							"description": "%config.diagnostics.name-style-check%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"need-check-nil": {
-							"default": "Opened",
-							"description": "%config.diagnostics.need-check-nil%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1306,8 +803,6 @@
 							"type": "string"
 						},
 						"newfield-call": {
-							"default": "Any",
-							"description": "%config.diagnostics.newfield-call%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1319,21 +814,6 @@
 							"type": "string"
 						},
 						"newline-call": {
-							"default": "Any",
-							"description": "%config.diagnostics.newline-call%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"no-unknown": {
-							"default": "None",
-							"description": "%config.diagnostics.no-unknown%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1345,21 +825,6 @@
 							"type": "string"
 						},
 						"not-yieldable": {
-							"default": "None",
-							"description": "%config.diagnostics.not-yieldable%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"param-type-mismatch": {
-							"default": "Opened",
-							"description": "%config.diagnostics.param-type-mismatch%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1371,8 +836,6 @@
 							"type": "string"
 						},
 						"redefined-local": {
-							"default": "Opened",
-							"description": "%config.diagnostics.redefined-local%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1384,34 +847,6 @@
 							"type": "string"
 						},
 						"redundant-parameter": {
-							"default": "Any",
-							"description": "%config.diagnostics.redundant-parameter%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"redundant-return": {
-							"default": "Opened",
-							"description": "%config.diagnostics.redundant-return%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"redundant-return-value": {
-							"default": "Any",
-							"description": "%config.diagnostics.redundant-return-value%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1423,8 +858,6 @@
 							"type": "string"
 						},
 						"redundant-value": {
-							"default": "Any",
-							"description": "%config.diagnostics.redundant-value%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1435,9 +868,7 @@
 							],
 							"type": "string"
 						},
-						"return-type-mismatch": {
-							"default": "Opened",
-							"description": "%config.diagnostics.return-type-mismatch%",
+						"slow-metaprogram": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1449,8 +880,6 @@
 							"type": "string"
 						},
 						"spell-check": {
-							"default": "None",
-							"description": "%config.diagnostics.spell-check%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1462,8 +891,138 @@
 							"type": "string"
 						},
 						"trailing-space": {
-							"default": "Opened",
-							"description": "%config.diagnostics.trailing-space%",
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-assign-mismatch": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-cast-local": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-cast-mismatch": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-inject-field": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-invalid-format": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-missing-fields": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-missing-return-value": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-need-check-nil": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-param-mismatch": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-redundant-return-value": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-return-mismatch": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-undefined-field": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1475,47 +1034,6 @@
 							"type": "string"
 						},
 						"unbalanced-assignments": {
-							"default": "Any",
-							"description": "%config.diagnostics.unbalanced-assignments%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"undefined-doc-class": {
-							"default": "Any",
-							"description": "%config.diagnostics.undefined-doc-class%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"undefined-doc-name": {
-							"default": "Any",
-							"description": "%config.diagnostics.undefined-doc-name%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"undefined-doc-param": {
-							"default": "Any",
-							"description": "%config.diagnostics.undefined-doc-param%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1527,21 +1045,6 @@
 							"type": "string"
 						},
 						"undefined-env-child": {
-							"default": "Any",
-							"description": "%config.diagnostics.undefined-env-child%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"undefined-field": {
-							"default": "Opened",
-							"description": "%config.diagnostics.undefined-field%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1553,21 +1056,6 @@
 							"type": "string"
 						},
 						"undefined-global": {
-							"default": "Any",
-							"description": "%config.diagnostics.undefined-global%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"unknown-cast-variable": {
-							"default": "Any",
-							"description": "%config.diagnostics.unknown-cast-variable%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1579,21 +1067,6 @@
 							"type": "string"
 						},
 						"unknown-diag-code": {
-							"default": "Any",
-							"description": "%config.diagnostics.unknown-diag-code%",
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"unknown-operator": {
-							"default": "Any",
-							"description": "%config.diagnostics.unknown-operator%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1605,8 +1078,6 @@
 							"type": "string"
 						},
 						"unreachable-code": {
-							"default": "Opened",
-							"description": "%config.diagnostics.unreachable-code%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1618,8 +1089,6 @@
 							"type": "string"
 						},
 						"unused-function": {
-							"default": "Opened",
-							"description": "%config.diagnostics.unused-function%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1631,8 +1100,6 @@
 							"type": "string"
 						},
 						"unused-label": {
-							"default": "Opened",
-							"description": "%config.diagnostics.unused-label%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1644,8 +1111,6 @@
 							"type": "string"
 						},
 						"unused-local": {
-							"default": "Opened",
-							"description": "%config.diagnostics.unused-local%",
 							"enum": [
 								"Any",
 								"Opened",
@@ -1657,8 +1122,17 @@
 							"type": "string"
 						},
 						"unused-vararg": {
-							"default": "Opened",
-							"description": "%config.diagnostics.unused-vararg%",
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"version-mismatch": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1670,32 +1144,28 @@
 							"type": "string"
 						}
 					},
-					"scope": "resource",
+					"scope": "window",
 					"title": "neededFileStatus",
 					"type": "object"
 				},
 				"Lua.diagnostics.severity": {
-					"additionalProperties": false,
+					"additionalProperties": {
+						"enum": [
+							"Error",
+							"Warning",
+							"Information",
+							"Hint",
+							"Error!",
+							"Warning!",
+							"Information!",
+							"Hint!"
+						],
+						"type": "string"
+					},
+					"default": {},
 					"markdownDescription": "%config.diagnostics.severity%",
 					"properties": {
 						"ambiguity-1": {
-							"default": "Warning",
-							"description": "%config.diagnostics.ambiguity-1%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"assign-type-mismatch": {
-							"default": "Warning",
-							"description": "%config.diagnostics.assign-type-mismatch%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1709,8 +1179,6 @@
 							"type": "string"
 						},
 						"await-in-sync": {
-							"default": "Warning",
-							"description": "%config.diagnostics.await-in-sync%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1723,39 +1191,7 @@
 							],
 							"type": "string"
 						},
-						"cast-local-type": {
-							"default": "Warning",
-							"description": "%config.diagnostics.cast-local-type%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"cast-type-mismatch": {
-							"default": "Warning",
-							"description": "%config.diagnostics.cast-type-mismatch%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"circle-doc-class": {
-							"default": "Warning",
-							"description": "%config.diagnostics.circle-doc-class%",
+						"cannot-infer-type": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -1769,23 +1205,6 @@
 							"type": "string"
 						},
 						"close-non-object": {
-							"default": "Warning",
-							"description": "%config.diagnostics.close-non-object%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"code-after-break": {
-							"default": "Hint",
-							"description": "%config.diagnostics.code-after-break%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1799,8 +1218,6 @@
 							"type": "string"
 						},
 						"codestyle-check": {
-							"default": "Warning",
-							"description": "%config.diagnostics.codestyle-check%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1814,8 +1231,6 @@
 							"type": "string"
 						},
 						"count-down-loop": {
-							"default": "Warning",
-							"description": "%config.diagnostics.count-down-loop%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1829,8 +1244,6 @@
 							"type": "string"
 						},
 						"deprecated": {
-							"default": "Warning",
-							"description": "%config.diagnostics.deprecated%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1844,8 +1257,6 @@
 							"type": "string"
 						},
 						"different-requires": {
-							"default": "Warning",
-							"description": "%config.diagnostics.different-requires%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1859,8 +1270,58 @@
 							"type": "string"
 						},
 						"discard-returns": {
-							"default": "Warning",
-							"description": "%config.diagnostics.discard-returns%",
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-circle-class": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-duplicate-alias": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-duplicate-field": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-duplicate-param": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -1874,8 +1335,6 @@
 							"type": "string"
 						},
 						"doc-field-no-class": {
-							"default": "Warning",
-							"description": "%config.diagnostics.doc-field-no-class%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1888,9 +1347,7 @@
 							],
 							"type": "string"
 						},
-						"duplicate-doc-alias": {
-							"default": "Warning",
-							"description": "%config.diagnostics.duplicate-doc-alias%",
+						"doc-incomplete-signature": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -1903,9 +1360,7 @@
 							],
 							"type": "string"
 						},
-						"duplicate-doc-field": {
-							"default": "Warning",
-							"description": "%config.diagnostics.duplicate-doc-field%",
+						"doc-invalid-format-tag": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -1918,9 +1373,98 @@
 							],
 							"type": "string"
 						},
-						"duplicate-doc-param": {
-							"default": "Warning",
-							"description": "%config.diagnostics.duplicate-doc-param%",
+						"doc-invalid-operator": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-missing-global": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-missing-local-export": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-undefined-class": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-undefined-name": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-undefined-param": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-unknown-cast-variable": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"doc-unknown-operator": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -1934,8 +1478,6 @@
 							"type": "string"
 						},
 						"duplicate-index": {
-							"default": "Warning",
-							"description": "%config.diagnostics.duplicate-index%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1949,8 +1491,6 @@
 							"type": "string"
 						},
 						"duplicate-set-field": {
-							"default": "Warning",
-							"description": "%config.diagnostics.duplicate-set-field%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1964,8 +1504,6 @@
 							"type": "string"
 						},
 						"empty-block": {
-							"default": "Hint",
-							"description": "%config.diagnostics.empty-block%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1979,8 +1517,6 @@
 							"type": "string"
 						},
 						"global-element": {
-							"default": "Warning",
-							"description": "%config.diagnostics.global-element%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -1994,8 +1530,6 @@
 							"type": "string"
 						},
 						"global-in-nil-env": {
-							"default": "Warning",
-							"description": "%config.diagnostics.global-in-nil-env%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2008,24 +1542,7 @@
 							],
 							"type": "string"
 						},
-						"incomplete-signature-doc": {
-							"default": "Warning",
-							"description": "%config.diagnostics.incomplete-signature-doc%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"inject-field": {
-							"default": "Warning",
-							"description": "%config.diagnostics.inject-field%",
+						"implicit-return": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -2039,8 +1556,6 @@
 							"type": "string"
 						},
 						"invisible": {
-							"default": "Warning",
-							"description": "%config.diagnostics.invisible%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2054,8 +1569,6 @@
 							"type": "string"
 						},
 						"lowercase-global": {
-							"default": "Information",
-							"description": "%config.diagnostics.lowercase-global%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2068,39 +1581,7 @@
 							],
 							"type": "string"
 						},
-						"missing-fields": {
-							"default": "Warning",
-							"description": "%config.diagnostics.missing-fields%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"missing-global-doc": {
-							"default": "Warning",
-							"description": "%config.diagnostics.missing-global-doc%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"missing-local-export-doc": {
-							"default": "Warning",
-							"description": "%config.diagnostics.missing-local-export-doc%",
+						"metaprogram": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -2114,8 +1595,6 @@
 							"type": "string"
 						},
 						"missing-parameter": {
-							"default": "Warning",
-							"description": "%config.diagnostics.missing-parameter%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2129,23 +1608,6 @@
 							"type": "string"
 						},
 						"missing-return": {
-							"default": "Warning",
-							"description": "%config.diagnostics.missing-return%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"missing-return-value": {
-							"default": "Warning",
-							"description": "%config.diagnostics.missing-return-value%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2159,23 +1621,6 @@
 							"type": "string"
 						},
 						"name-style-check": {
-							"default": "Warning",
-							"description": "%config.diagnostics.name-style-check%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"need-check-nil": {
-							"default": "Warning",
-							"description": "%config.diagnostics.need-check-nil%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2189,8 +1634,6 @@
 							"type": "string"
 						},
 						"newfield-call": {
-							"default": "Warning",
-							"description": "%config.diagnostics.newfield-call%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2204,23 +1647,6 @@
 							"type": "string"
 						},
 						"newline-call": {
-							"default": "Warning",
-							"description": "%config.diagnostics.newline-call%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"no-unknown": {
-							"default": "Warning",
-							"description": "%config.diagnostics.no-unknown%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2234,23 +1660,6 @@
 							"type": "string"
 						},
 						"not-yieldable": {
-							"default": "Warning",
-							"description": "%config.diagnostics.not-yieldable%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"param-type-mismatch": {
-							"default": "Warning",
-							"description": "%config.diagnostics.param-type-mismatch%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2264,8 +1673,6 @@
 							"type": "string"
 						},
 						"redefined-local": {
-							"default": "Hint",
-							"description": "%config.diagnostics.redefined-local%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2279,38 +1686,6 @@
 							"type": "string"
 						},
 						"redundant-parameter": {
-							"default": "Warning",
-							"description": "%config.diagnostics.redundant-parameter%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"redundant-return": {
-							"default": "Hint",
-							"description": "%config.diagnostics.redundant-return%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"redundant-return-value": {
-							"default": "Warning",
-							"description": "%config.diagnostics.redundant-return-value%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2324,8 +1699,6 @@
 							"type": "string"
 						},
 						"redundant-value": {
-							"default": "Warning",
-							"description": "%config.diagnostics.redundant-value%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2338,9 +1711,7 @@
 							],
 							"type": "string"
 						},
-						"return-type-mismatch": {
-							"default": "Warning",
-							"description": "%config.diagnostics.return-type-mismatch%",
+						"slow-metaprogram": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -2354,8 +1725,6 @@
 							"type": "string"
 						},
 						"spell-check": {
-							"default": "Information",
-							"description": "%config.diagnostics.spell-check%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2369,8 +1738,162 @@
 							"type": "string"
 						},
 						"trailing-space": {
-							"default": "Hint",
-							"description": "%config.diagnostics.trailing-space%",
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-assign-mismatch": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-cast-local": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-cast-mismatch": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-inject-field": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-invalid-format": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-missing-fields": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-missing-return-value": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-need-check-nil": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-param-mismatch": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-redundant-return-value": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-return-mismatch": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-undefined-field": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -2384,53 +1907,6 @@
 							"type": "string"
 						},
 						"unbalanced-assignments": {
-							"default": "Warning",
-							"description": "%config.diagnostics.unbalanced-assignments%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"undefined-doc-class": {
-							"default": "Warning",
-							"description": "%config.diagnostics.undefined-doc-class%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"undefined-doc-name": {
-							"default": "Warning",
-							"description": "%config.diagnostics.undefined-doc-name%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"undefined-doc-param": {
-							"default": "Warning",
-							"description": "%config.diagnostics.undefined-doc-param%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2444,23 +1920,6 @@
 							"type": "string"
 						},
 						"undefined-env-child": {
-							"default": "Information",
-							"description": "%config.diagnostics.undefined-env-child%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"undefined-field": {
-							"default": "Warning",
-							"description": "%config.diagnostics.undefined-field%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2474,23 +1933,6 @@
 							"type": "string"
 						},
 						"undefined-global": {
-							"default": "Warning",
-							"description": "%config.diagnostics.undefined-global%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"unknown-cast-variable": {
-							"default": "Warning",
-							"description": "%config.diagnostics.unknown-cast-variable%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2504,23 +1946,6 @@
 							"type": "string"
 						},
 						"unknown-diag-code": {
-							"default": "Warning",
-							"description": "%config.diagnostics.unknown-diag-code%",
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"unknown-operator": {
-							"default": "Warning",
-							"description": "%config.diagnostics.unknown-operator%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2534,8 +1959,6 @@
 							"type": "string"
 						},
 						"unreachable-code": {
-							"default": "Hint",
-							"description": "%config.diagnostics.unreachable-code%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2549,8 +1972,6 @@
 							"type": "string"
 						},
 						"unused-function": {
-							"default": "Hint",
-							"description": "%config.diagnostics.unused-function%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2564,8 +1985,6 @@
 							"type": "string"
 						},
 						"unused-label": {
-							"default": "Hint",
-							"description": "%config.diagnostics.unused-label%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2579,8 +1998,6 @@
 							"type": "string"
 						},
 						"unused-local": {
-							"default": "Hint",
-							"description": "%config.diagnostics.unused-local%",
 							"enum": [
 								"Error",
 								"Warning",
@@ -2594,8 +2011,19 @@
 							"type": "string"
 						},
 						"unused-vararg": {
-							"default": "Hint",
-							"description": "%config.diagnostics.unused-vararg%",
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"version-mismatch": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -2609,7 +2037,7 @@
 							"type": "string"
 						}
 					},
-					"scope": "resource",
+					"scope": "window",
 					"title": "severity",
 					"type": "object"
 				},
@@ -2619,13 +2047,13 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.diagnostics.unusedLocalExclude%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.diagnostics.workspaceDelay": {
 					"default": 3000,
 					"markdownDescription": "%config.diagnostics.workspaceDelay%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "integer"
 				},
 				"Lua.diagnostics.workspaceEvent": {
@@ -2641,13 +2069,13 @@
 						"%config.diagnostics.workspaceEvent.OnSave%",
 						"%config.diagnostics.workspaceEvent.None%"
 					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.diagnostics.workspaceRate": {
 					"default": 100,
 					"markdownDescription": "%config.diagnostics.workspaceRate%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "integer"
 				},
 				"Lua.doc.packageName": {
@@ -2656,7 +2084,7 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.doc.packageName%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.doc.privateName": {
@@ -2665,7 +2093,7 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.doc.privateName%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.doc.protectedName": {
@@ -2674,7 +2102,7 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.doc.protectedName%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.doc.regengine": {
@@ -2688,33 +2116,29 @@
 						"%config.doc.regengine.glob%",
 						"%config.doc.regengine.lua%"
 					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.docScriptPath": {
 					"default": "",
 					"markdownDescription": "%config.docScriptPath%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.format.defaultConfig": {
-					"additionalProperties": false,
+					"additionalProperties": {
+						"type": "string"
+					},
 					"default": {},
 					"markdownDescription": "%config.format.defaultConfig%",
-					"patternProperties": {
-						".*": {
-							"default": "",
-							"type": "string"
-						}
-					},
-					"scope": "resource",
+					"scope": "window",
 					"title": "defaultConfig",
 					"type": "object"
 				},
 				"Lua.format.enable": {
 					"default": true,
 					"markdownDescription": "%config.format.enable%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hint.arrayIndex": {
@@ -2725,30 +2149,25 @@
 						"Disable"
 					],
 					"markdownDescription": "%config.hint.arrayIndex%",
-					"markdownEnumDescriptions": [
-						"%config.hint.arrayIndex.Enable%",
-						"%config.hint.arrayIndex.Auto%",
-						"%config.hint.arrayIndex.Disable%"
-					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.hint.await": {
 					"default": true,
 					"markdownDescription": "%config.hint.await%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hint.awaitPropagate": {
 					"default": false,
 					"markdownDescription": "%config.hint.awaitPropagate%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hint.enable": {
 					"default": false,
 					"markdownDescription": "%config.hint.enable%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hint.paramName": {
@@ -2764,13 +2183,13 @@
 						"%config.hint.paramName.Literal%",
 						"%config.hint.paramName.Disable%"
 					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.hint.paramType": {
 					"default": true,
 					"markdownDescription": "%config.hint.paramType%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hint.semicolon": {
@@ -2781,78 +2200,73 @@
 						"Disable"
 					],
 					"markdownDescription": "%config.hint.semicolon%",
-					"markdownEnumDescriptions": [
-						"%config.hint.semicolon.All%",
-						"%config.hint.semicolon.SameLine%",
-						"%config.hint.semicolon.Disable%"
-					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.hint.setType": {
 					"default": false,
 					"markdownDescription": "%config.hint.setType%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hover.enable": {
 					"default": true,
 					"markdownDescription": "%config.hover.enable%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hover.enumsLimit": {
 					"default": 5,
 					"markdownDescription": "%config.hover.enumsLimit%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "integer"
 				},
 				"Lua.hover.expandAlias": {
 					"default": true,
 					"markdownDescription": "%config.hover.expandAlias%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hover.previewFields": {
 					"default": 10,
 					"markdownDescription": "%config.hover.previewFields%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "integer"
 				},
 				"Lua.hover.viewNumber": {
 					"default": true,
 					"markdownDescription": "%config.hover.viewNumber%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hover.viewString": {
 					"default": true,
 					"markdownDescription": "%config.hover.viewString%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.hover.viewStringMax": {
 					"default": 1000,
 					"markdownDescription": "%config.hover.viewStringMax%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "integer"
 				},
 				"Lua.language.completeAnnotation": {
 					"default": true,
 					"markdownDescription": "%config.language.completeAnnotation%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.language.fixIndent": {
 					"default": true,
 					"markdownDescription": "%config.language.fixIndent%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.misc.executablePath": {
 					"default": "",
 					"markdownDescription": "%config.misc.executablePath%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.misc.parameters": {
@@ -2861,239 +2275,274 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.misc.parameters%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.nameStyle.config": {
-					"additionalProperties": false,
+					"additionalProperties": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"items": {
+									"additionalProperties": {
+										"type": "string"
+									},
+									"type": "object"
+								},
+								"type": "array"
+							}
+						],
+						"type": [
+							"string",
+							"array"
+						]
+					},
 					"default": {},
 					"markdownDescription": "%config.nameStyle.config%",
-					"patternProperties": {
-						".*": {
-							"type": [
-								"string",
-								"array"
-							]
-						}
-					},
-					"scope": "resource",
+					"scope": "window",
 					"title": "config",
 					"type": "object"
 				},
 				"Lua.runtime.builtin": {
-					"additionalProperties": false,
+					"additionalProperties": {
+						"enum": [
+							"default",
+							"enable",
+							"disable",
+							"deprecated"
+						],
+						"type": "string"
+					},
+					"default": {
+						"basic": "default",
+						"bit": "default",
+						"bit32": "default",
+						"builtin": "default",
+						"coroutine": "default",
+						"debug": "default",
+						"ffi": "default",
+						"io": "default",
+						"jit": "default",
+						"jit.profile": "default",
+						"jit.util": "default",
+						"math": "default",
+						"os": "default",
+						"package": "default",
+						"string": "default",
+						"string.buffer": "default",
+						"table": "default",
+						"table.clear": "default",
+						"table.new": "default",
+						"utf8": "default"
+					},
 					"markdownDescription": "%config.runtime.builtin%",
 					"properties": {
 						"basic": {
 							"default": "default",
-							"description": "%config.runtime.builtin.basic%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"bit": {
 							"default": "default",
-							"description": "%config.runtime.builtin.bit%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"bit32": {
 							"default": "default",
-							"description": "%config.runtime.builtin.bit32%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"builtin": {
 							"default": "default",
-							"description": "%config.runtime.builtin.builtin%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"coroutine": {
 							"default": "default",
-							"description": "%config.runtime.builtin.coroutine%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"debug": {
 							"default": "default",
-							"description": "%config.runtime.builtin.debug%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"ffi": {
 							"default": "default",
-							"description": "%config.runtime.builtin.ffi%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"io": {
 							"default": "default",
-							"description": "%config.runtime.builtin.io%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"jit": {
 							"default": "default",
-							"description": "%config.runtime.builtin.jit%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"jit.profile": {
 							"default": "default",
-							"description": "%config.runtime.builtin.jit.profile%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"jit.util": {
 							"default": "default",
-							"description": "%config.runtime.builtin.jit.util%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"math": {
 							"default": "default",
-							"description": "%config.runtime.builtin.math%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"os": {
 							"default": "default",
-							"description": "%config.runtime.builtin.os%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"package": {
 							"default": "default",
-							"description": "%config.runtime.builtin.package%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"string": {
 							"default": "default",
-							"description": "%config.runtime.builtin.string%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"string.buffer": {
 							"default": "default",
-							"description": "%config.runtime.builtin.string.buffer%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"table": {
 							"default": "default",
-							"description": "%config.runtime.builtin.table%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"table.clear": {
 							"default": "default",
-							"description": "%config.runtime.builtin.table.clear%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"table.new": {
 							"default": "default",
-							"description": "%config.runtime.builtin.table.new%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						},
 						"utf8": {
 							"default": "default",
-							"description": "%config.runtime.builtin.utf8%",
 							"enum": [
 								"default",
 								"enable",
-								"disable"
+								"disable",
+								"deprecated"
 							],
 							"type": "string"
 						}
 					},
-					"scope": "resource",
+					"scope": "window",
 					"title": "builtin",
 					"type": "object"
-				},
-				"Lua.runtime.enableLuaJITExtensions": {
-					"default": false,
-					"markdownDescription": "%config.runtime.enableLuaJITExtensions%",
-					"scope": "resource",
-					"type": "boolean"
 				},
 				"Lua.runtime.fileEncoding": {
 					"default": "utf8",
@@ -3104,19 +2553,23 @@
 						"utf16be"
 					],
 					"markdownDescription": "%config.runtime.fileEncoding%",
-					"markdownEnumDescriptions": [
-						"%config.runtime.fileEncoding.utf8%",
-						"%config.runtime.fileEncoding.ansi%",
-						"%config.runtime.fileEncoding.utf16le%",
-						"%config.runtime.fileEncoding.utf16be%"
-					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
+				},
+				"Lua.runtime.libraryVersions": {
+					"additionalProperties": {
+						"type": "string"
+					},
+					"default": {},
+					"markdownDescription": "%config.runtime.libraryVersions%",
+					"scope": "window",
+					"title": "libraryVersions",
+					"type": "object"
 				},
 				"Lua.runtime.meta": {
 					"default": "${version} ${language} ${encoding}",
 					"markdownDescription": "%config.runtime.meta%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.runtime.nonstandardSymbol": {
@@ -3144,62 +2597,14 @@
 							"continue",
 							"|lambda|",
 							"?.",
-							"?.(",
-							"?.[",
-							"??",
-							"ternary",
-							"~>>",
-							"~>>=",
-							"..=",
-							"~=",
-							"const",
-							"->",
-							"number_underscore",
-							"?(",
+							"?:",
 							"?[",
-							"?:"
+							"?("
 						],
 						"type": "string"
 					},
 					"markdownDescription": "%config.runtime.nonstandardSymbol%",
-					"markdownEnumDescriptions": [
-						"%config.runtime.nonstandardSymbol//%",
-						"%config.runtime.nonstandardSymbol/**/%",
-						"%config.runtime.nonstandardSymbol`%",
-						"%config.runtime.nonstandardSymbol+=%",
-						"%config.runtime.nonstandardSymbol-=%",
-						"%config.runtime.nonstandardSymbol*=%",
-						"%config.runtime.nonstandardSymbol/=%",
-						"%config.runtime.nonstandardSymbol%=%",
-						"%config.runtime.nonstandardSymbol^=%",
-						"%config.runtime.nonstandardSymbol//=%",
-						"%config.runtime.nonstandardSymbol|=%",
-						"%config.runtime.nonstandardSymbol&=%",
-						"%config.runtime.nonstandardSymbol<<=%",
-						"%config.runtime.nonstandardSymbol>>=%",
-						"%config.runtime.nonstandardSymbol||%",
-						"%config.runtime.nonstandardSymbol&&%",
-						"%config.runtime.nonstandardSymbol!%",
-						"%config.runtime.nonstandardSymbol!=%",
-						"%config.runtime.nonstandardSymbol.continue%",
-						"%config.runtime.nonstandardSymbol|lambda|%",
-						"%config.runtime.nonstandardSymbol?.%",
-						"%config.runtime.nonstandardSymbol?.(%",
-						"%config.runtime.nonstandardSymbol?.[%",
-						"%config.runtime.nonstandardSymbol??%",
-						"%config.runtime.nonstandardSymbol.ternary%",
-						"%config.runtime.nonstandardSymbol~>>%",
-						"%config.runtime.nonstandardSymbol~>>=%",
-						"%config.runtime.nonstandardSymbol..=%",
-						"%config.runtime.nonstandardSymbol~=%",
-						"%config.runtime.nonstandardSymbol.const%",
-						"%config.runtime.nonstandardSymbol->%",
-						"%config.runtime.nonstandardSymbol.number_underscore%",
-						"%config.runtime.nonstandardSymbol?(%",
-						"%config.runtime.nonstandardSymbol?[%",
-						"%config.runtime.nonstandardSymbol?:%"
-					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.runtime.path": {
@@ -3211,64 +2616,60 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.runtime.path%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.runtime.pathStrict": {
 					"default": false,
 					"markdownDescription": "%config.runtime.pathStrict%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.runtime.plugin": {
+					"anyOf": [
+						{
+							"type": "string"
+						},
+						{
+							"items": {
+								"type": "string"
+							},
+							"type": "array"
+						}
+					],
 					"markdownDescription": "%config.runtime.plugin%",
-					"scope": "resource",
+					"scope": "window",
 					"type": [
 						"string",
 						"array"
 					]
 				},
 				"Lua.runtime.pluginArgs": {
+					"anyOf": [
+						{
+							"items": {
+								"type": "string"
+							},
+							"type": "array"
+						},
+						{
+							"additionalProperties": {
+								"type": "string"
+							},
+							"type": "object"
+						}
+					],
 					"markdownDescription": "%config.runtime.pluginArgs%",
-					"scope": "resource",
+					"scope": "window",
 					"type": [
 						"array",
 						"object"
 					]
 				},
-				"Lua.runtime.special": {
-					"additionalProperties": false,
-					"default": {},
-					"markdownDescription": "%config.runtime.special%",
-					"patternProperties": {
-						".*": {
-							"default": "require",
-							"enum": [
-								"_G",
-								"rawset",
-								"rawget",
-								"setmetatable",
-								"require",
-								"dofile",
-								"loadfile",
-								"pcall",
-								"xpcall",
-								"assert",
-								"error",
-								"type",
-								"os.exit"
-							],
-							"type": "string"
-						}
-					},
-					"scope": "resource",
-					"title": "special",
-					"type": "object"
-				},
 				"Lua.runtime.unicodeName": {
 					"default": false,
 					"markdownDescription": "%config.runtime.unicodeName%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.runtime.version": {
@@ -3282,45 +2683,37 @@
 						"LuaJIT"
 					],
 					"markdownDescription": "%config.runtime.version%",
-					"markdownEnumDescriptions": [
-						"%config.runtime.version.Lua 5.1%",
-						"%config.runtime.version.Lua 5.2%",
-						"%config.runtime.version.Lua 5.3%",
-						"%config.runtime.version.Lua 5.4%",
-						"%config.runtime.version.Lua 5.5%",
-						"%config.runtime.version.LuaJIT%"
-					],
-					"scope": "resource",
+					"scope": "window",
 					"type": "string"
 				},
 				"Lua.semantic.annotation": {
 					"default": true,
 					"markdownDescription": "%config.semantic.annotation%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.semantic.enable": {
 					"default": true,
 					"markdownDescription": "%config.semantic.enable%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.semantic.keyword": {
 					"default": false,
 					"markdownDescription": "%config.semantic.keyword%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.semantic.variable": {
 					"default": true,
 					"markdownDescription": "%config.semantic.variable%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.signatureHelp.enable": {
 					"default": true,
 					"markdownDescription": "%config.signatureHelp.enable%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.spell.dict": {
@@ -3329,53 +2722,42 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.spell.dict%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.type.castNumberToInteger": {
 					"default": true,
 					"markdownDescription": "%config.type.castNumberToInteger%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.type.checkTableShape": {
 					"default": false,
 					"markdownDescription": "%config.type.checkTableShape%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
-				},
-				"Lua.type.inferParamType": {
-					"default": false,
-					"markdownDescription": "%config.type.inferParamType%",
-					"scope": "resource",
-					"type": "boolean"
-				},
-				"Lua.type.inferTableSize": {
-					"default": 10,
-					"markdownDescription": "%config.type.inferTableSize%",
-					"scope": "resource",
-					"type": "integer"
-				},
-				"Lua.type.maxUnionVariants": {
-					"default": 0,
-					"markdownDescription": "%config.type.maxUnionVariants%",
-					"scope": "resource",
-					"type": "integer"
 				},
 				"Lua.type.weakNilCheck": {
 					"default": false,
 					"markdownDescription": "%config.type.weakNilCheck%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.type.weakUnionCheck": {
 					"default": false,
 					"markdownDescription": "%config.type.weakUnionCheck%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.typeFormat.config": {
-					"additionalProperties": false,
+					"additionalProperties": {
+						"type": "string"
+					},
+					"default": {
+						"auto_complete_end": "true",
+						"auto_complete_table_sep": "true",
+						"format_line": "true"
+					},
 					"markdownDescription": "%config.typeFormat.config%",
 					"properties": {
 						"auto_complete_end": {
@@ -3394,38 +2776,43 @@
 							"type": "string"
 						}
 					},
-					"scope": "resource",
+					"scope": "window",
 					"title": "config",
 					"type": "object"
 				},
 				"Lua.window.progressBar": {
 					"default": true,
 					"markdownDescription": "%config.window.progressBar%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.window.statusBar": {
 					"default": true,
 					"markdownDescription": "%config.window.statusBar%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.workspace.checkThirdParty": {
+					"anyOf": [
+						{
+							"enum": [
+								"Ask",
+								"Apply",
+								"ApplyInMemory",
+								"Disable"
+							],
+							"type": "string"
+						},
+						{
+							"type": "boolean"
+						}
+					],
 					"markdownDescription": "%config.workspace.checkThirdParty%",
-					"scope": "resource",
+					"scope": "window",
 					"type": [
 						"string",
 						"boolean"
 					]
-				},
-				"Lua.workspace.dofileRoots": {
-					"default": [],
-					"items": {
-						"type": "string"
-					},
-					"markdownDescription": "%config.workspace.dofileRoots%",
-					"scope": "resource",
-					"type": "array"
 				},
 				"Lua.workspace.ignoreDir": {
 					"default": [
@@ -3435,13 +2822,13 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.workspace.ignoreDir%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.workspace.ignoreSubmodules": {
 					"default": true,
 					"markdownDescription": "%config.workspace.ignoreSubmodules%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.workspace.library": {
@@ -3450,25 +2837,34 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.workspace.library%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				},
 				"Lua.workspace.maxPreload": {
 					"default": 5000,
 					"markdownDescription": "%config.workspace.maxPreload%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "integer"
 				},
 				"Lua.workspace.preloadFileSize": {
 					"default": 500,
 					"markdownDescription": "%config.workspace.preloadFileSize%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "integer"
+				},
+				"Lua.workspace.shared": {
+					"default": [],
+					"items": {
+						"type": "string"
+					},
+					"markdownDescription": "%config.workspace.shared%",
+					"scope": "window",
+					"type": "array"
 				},
 				"Lua.workspace.useGitIgnore": {
 					"default": true,
 					"markdownDescription": "%config.workspace.useGitIgnore%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "boolean"
 				},
 				"Lua.workspace.userThirdParty": {
@@ -3477,7 +2873,7 @@
 						"type": "string"
 					},
 					"markdownDescription": "%config.workspace.userThirdParty%",
-					"scope": "resource",
+					"scope": "window",
 					"type": "array"
 				}
 			},
@@ -3684,5 +3080,10 @@
 	"sponsor": {
 		"url": "https://github.com/LuaLS/lua-language-server/issues/484"
 	},
-	"version": "3.19.4"
+	"scripts": {
+		"sync": "node package/release.mjs sync",
+		"package": "node package/release.mjs package",
+		"release": "node package/release.mjs release"
+	},
+	"version": "4.0.0"
 }

@@ -1,22 +1,20 @@
 name: build
 
 permissions:
-  contents: write
+  contents: read
 
 on:
   push:
     branches:
       - master
+      - '4.0.0'
+      - 'codex/v4-release'
     tags:
-      - "*"
+      - '*'
   pull_request:
     branches:
       - master
-
-env:
-  PROJECT: vscode-lua
-  BIN_DIR: server/bin
-  PKG_SUFFIX: vsix
+      - '4.0.0'
 
 jobs:
   compile:
@@ -24,99 +22,90 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-22.04,     target: linux,   platform: linux-x64    }
-          - { os: ubuntu-24.04-arm, target: linux,   platform: linux-arm64  }
-          - { os: macos-latest,     target: darwin,  platform: darwin-x64   }
-          - { os: macos-latest,     target: darwin,  platform: darwin-arm64 }
-          - { os: windows-latest,   target: windows, platform: win32-x64    }
-          #- { os: windows-latest, target: windows, platform: win32-ia32   } # 不再支持32位
+          - { os: ubuntu-22.04,     platform: linux-x64    }
+          - { os: ubuntu-24.04-arm, platform: linux-arm64  }
+          - { os: macos-latest,     platform: darwin-x64   }
+          - { os: macos-latest,     platform: darwin-arm64 }
+          - { os: windows-latest,   platform: win32-x64    }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - uses: actboy168/setup-luamake@master
 
-      - name: Install zig
-        if: matrix.target == 'linux'
-        run:
-          sudo snap install zig --classic --beta
-
-      - name: Prepare zig wrapper
-        if: matrix.target == 'linux'
-        working-directory: ./server
-        run: chmod +x zig-cc-wrapper.sh
-
-      - name: Build
-        working-directory: ./server
-        env:
-          USE_ZIG: ${{ matrix.target == 'linux' && '1' || '0' }}
+      - name: Build and test LuaLS
+        working-directory: server
         run: luamake -platform ${{ matrix.platform }}
 
-      - name: Setting up workflow variables
-        id: vars
-        shell: bash
-        run: |
-          # Package version
-          if [[ $GITHUB_REF = refs/tags/* ]]; then
-            PKG_VERSION=${GITHUB_REF##*/}
-          else
-            PKG_VERSION=${GITHUB_SHA:0:7}
-          fi
-
-          # Package name w/ version
-          PKG_BASENAME="${{ env.PROJECT }}-${PKG_VERSION}-${{ matrix.platform }}"
-
-          # Full name of the tarball asset
-          PKG_NAME="${PKG_BASENAME}.${PKG_SUFFIX}"
-
-          echo PKG_BASENAME=${PKG_BASENAME} >> $GITHUB_OUTPUT
-          echo PKG_NAME=${PKG_NAME} >> $GITHUB_OUTPUT
-
-      - name: Compile client
-        shell: bash
-        run: |
-          npm install -g typescript
-          cd client
-          npm ci
-          npm run build
-          cd ..
-
-      - name: Build Addon Manager WebVue
-        shell: bash
-        run: |
-          cd client/webvue
-          npm ci
-          npm run build
-          cd ../..
-
-      - name: Pack vsix
-        id: pack
-        shell: bash
+      - name: Package extension
         run: |
           npm install -g @vscode/vsce
-          vsce package -o ${{ steps.vars.outputs.PKG_NAME }} -t ${{ matrix.platform }}
+          npm run package -- --target ${{ matrix.platform }}
+
+      - name: Test the server from the VSIX
+        shell: bash
+        run: |
+          unzip -q publish/*.vsix -d publish/verify
+          test -f publish/verify/extension/client/out/src/extension.js
+          test -f publish/verify/extension/client/webvue/build/index.html
+          test -f publish/verify/extension/setting/schema.json
+          cd publish/verify/extension/server
+          chmod +x bin/luals*
+          node "$GITHUB_WORKSPACE/server/test/lsp/stdio-completion.mjs"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.vars.outputs.PKG_BASENAME }}
-          path: ${{ steps.vars.outputs.PKG_NAME }}
+          name: vscode-lua-${{ matrix.platform }}
+          path: publish/*.vsix
+          if-no-files-found: error
 
-      - name: Publish release assets
-        uses: softprops/action-gh-release@v1
-        if: startsWith(github.ref, 'refs/tags/')
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: compile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vscode-lua-*
+          path: publish
+          merge-multiple: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check release packages
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for platform in linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64; do
+            test -s "publish/vscode-lua-$version-$platform.vsix"
+          done
+          npm install -g @vscode/vsce ovsx
+
+      - uses: softprops/action-gh-release@v1
         with:
           generate_release_notes: true
-          files: |
-            ${{ steps.vars.outputs.PKG_NAME }}
+          fail_on_unmatched_files: true
+          files: publish/*.vsix
 
-      - name: Publish to VSCode Market
-        if: startsWith(github.ref, 'refs/tags/')
-        run: vsce publish -i ${{ steps.vars.outputs.PKG_NAME }} -p ${{ secrets.VSCE_TOKEN }}
+      - name: Publish to Visual Studio Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_TOKEN }}
+        run: vsce publish --packagePath publish/*.vsix
 
-      - name: Publish to Open VSX Registry
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_TOKEN }}
         run: |
-          npm install -g ovsx
-          ovsx publish -i ${{ steps.vars.outputs.PKG_NAME }} -p ${{ secrets.OVSX_TOKEN }}
+          for file in publish/*.vsix; do
+            ovsx publish --packagePath "$file"
+          done
