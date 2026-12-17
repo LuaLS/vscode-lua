@@ -49,15 +49,18 @@ jobs:
           npm run package -- --target ${{ matrix.platform }}
 
       - name: Test the server from the VSIX
-        shell: bash
+        shell: pwsh
         run: |
-          unzip -q publish/*.vsix -d publish/verify
-          test -f publish/verify/extension/client/out/src/extension.js
-          test -f publish/verify/extension/client/webvue/build/index.html
-          test -f publish/verify/extension/setting/schema.json
-          cd publish/verify/extension/server
-          chmod +x bin/luals*
-          node "$GITHUB_WORKSPACE/server/test/lsp/stdio-completion.mjs"
+          $package = Get-Item -Path publish/*.vsix
+          $destination = Join-Path $PWD 'publish/verify'
+          [IO.Compression.ZipFile]::ExtractToDirectory($package.FullName, $destination)
+          $extension = Join-Path $destination 'extension'
+          foreach ($file in 'client/out/src/extension.js', 'client/webvue/build/index.html', 'setting/schema.json') {
+            if (!(Test-Path -LiteralPath (Join-Path $extension $file))) { throw "Missing $file" }
+          }
+          Set-Location -LiteralPath (Join-Path $extension 'server')
+          if (!$IsWindows) { chmod +x bin/luals }
+          node (Join-Path $env:GITHUB_WORKSPACE 'server/test/lsp/stdio-completion.mjs')
 
       - uses: actions/upload-artifact@v4
         with:
