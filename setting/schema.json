@@ -897,7 +897,7 @@
         },
         "Lua.docScriptPath": {
             "default": "",
-            "description": "Path to the custom documentation script.",
+            "description": "Compatibility only. V4 does not run documentation scripts. Use --doc to export doc.json for post-processing.",
             "type": "string"
         },
         "Lua.format.defaultConfig": {
@@ -1806,7 +1806,7 @@
                     "type": "boolean"
                 }
             ],
-            "description": "How to apply detected third-party library settings.",
+            "description": "Compatibility only. V4 does not detect third-party libraries automatically. Add library paths to workspace.library.",
             "type": [
                 "string",
                 "boolean"
@@ -1868,7 +1868,7 @@
         },
         "Lua.workspace.userThirdParty": {
             "default": [],
-            "description": "Directories containing custom third-party library settings.",
+            "description": "Compatibility only. V4 does not scan third-party settings directories. Add library paths to workspace.library.",
             "items": {
                 "type": "string"
             },

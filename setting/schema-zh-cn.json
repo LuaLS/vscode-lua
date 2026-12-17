@@ -897,7 +897,7 @@
         },
         "Lua.docScriptPath": {
             "default": "",
-            "description": "自定义文档脚本路径。",
+            "description": "仅兼容旧配置。V4 不执行文档脚本，可用 --doc 导出 doc.json 后自行处理。",
             "type": "string"
         },
         "Lua.format.defaultConfig": {
@@ -1806,7 +1806,7 @@
                     "type": "boolean"
                 }
             ],
-            "description": "检测到第三方库配置时的处理方式。",
+            "description": "仅兼容旧配置。V4 不自动检测第三方库，请通过 workspace.library 添加库目录。",
             "type": [
                 "string",
                 "boolean"
@@ -1868,7 +1868,7 @@
         },
         "Lua.workspace.userThirdParty": {
             "default": [],
-            "description": "存放自定义第三方库配置的目录。",
+            "description": "仅兼容旧配置。V4 不扫描第三方配置目录，请通过 workspace.library 添加库目录。",
             "items": {
                 "type": "string"
             },
