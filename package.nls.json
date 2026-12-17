@@ -1,5 +1,6 @@
 {
     "command.addon_manager.open": "Lua: Open Addon Manager ...",
+    "command.copyV4Prompt": "Lua: Copy a V4 Setup or Migration Prompt...",
     "command.exportDocument": "Lua: Export Document ...",
     "command.reloadFFIMeta": "Lua: Reload luajit ffi meta",
     "command.startServer": "Lua: Restart Language Server",

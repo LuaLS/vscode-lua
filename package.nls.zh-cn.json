@@ -1,5 +1,6 @@
 {
     "command.addon_manager.open": "Lua: 打开插件管理器...",
+    "command.copyV4Prompt": "Lua: 复制 V4 配置或迁移咒语...",
     "command.exportDocument": "Lua: 导出文档...",
     "command.reloadFFIMeta": "Lua: 重新生成luajit的FFI模块C语言元数据",
     "command.startServer": "Lua: 重启语言服务器",

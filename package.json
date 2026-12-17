@@ -34,6 +34,10 @@
 				"title": "%command.addon_manager.open%"
 			},
 			{
+				"command": "lua.copyV4Prompt",
+				"title": "%command.copyV4Prompt%"
+			},
+			{
 				"command": "lua.exportDocument",
 				"title": "%command.exportDocument%"
 			},

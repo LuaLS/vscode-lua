@@ -1,4 +1,6 @@
 import * as path from 'path';
+import { exportDocument } from './exportDocument';
+import { copyV4Prompt } from './v4Prompt';
 import * as os from 'os';
 import * as fs from 'fs';
 import * as vscode from 'vscode';
@@ -25,7 +27,34 @@ import {
 export let defaultClient: LuaClient | null;
 let outputChannel: vscode.OutputChannel | undefined;
 
+async function getCommand(context: ExtensionContext, config: vscode.WorkspaceConfiguration) {
+    const executablePath = config.get("Lua.misc.executablePath");
+
+    if (typeof executablePath !== "string")
+        throw new Error("Lua.misc.executablePath must be a string!");
+
+    if (executablePath && executablePath !== "") {
+        return executablePath;
+    }
+
+    const platform = os.platform();
+    const legacy = { win32: 'bin-Windows', linux: 'bin-Linux', darwin: 'bin-macOS' };
+    if (platform !== 'win32' && platform !== 'linux' && platform !== 'darwin') {
+        throw new Error(`Unsupported operating system "${platform}"!`);
+    }
+    const dir = fs.existsSync(context.asAbsolutePath('server/bin')) ? 'bin' : legacy[platform];
+    const file = platform === 'win32' ? 'luals.exe' : 'luals';
+    const command = context.asAbsolutePath(path.join('server', dir, file));
+    if (platform !== 'win32') {
+        const { mode } = await fs.promises.stat(command);
+        const permissions = (mode & 0o755) | 0o500;
+        if ((mode & 0o777) !== permissions) await fs.promises.chmod(command, permissions);
+    }
+    return command;
+}
+
 function registerCustomCommands(context: ExtensionContext) {
+    context.subscriptions.push(Commands.registerCommand('lua.copyV4Prompt', copyV4Prompt));
     context.subscriptions.push(Commands.registerCommand('lua.config', (changes) => {
         const propMap: Record<string, Record<string, unknown>> = {};
 
@@ -58,28 +87,30 @@ function registerCustomCommands(context: ExtensionContext) {
     }));
 
     context.subscriptions.push(Commands.registerCommand('lua.exportDocument', async () => {
-        if (!defaultClient) {
+        const folders = Workspace.workspaceFolders;
+        if (!folders?.length) {
+            void window.showErrorMessage('Open a Lua workspace folder before exporting documentation.');
             return;
         }
-        const outputs = await vscode.window.showOpenDialog({
-            defaultUri: vscode.Uri.joinPath(
-                context.extensionUri,
-                'server',
-                'log',
-            ),
-            openLabel: "Export to this folder",
+        const project = folders.length === 1 ? folders[0] : await window.showWorkspaceFolderPick({
+            placeHolder: 'Select the Lua project to export',
+        });
+        if (!project) return;
+        const [output] = await window.showOpenDialog({
+            defaultUri: project.uri,
+            openLabel: 'Export doc.json and doc.md here',
             canSelectFiles: false,
             canSelectFolders: true,
             canSelectMany: false,
-        });
-        const output = outputs?.[0];
-        if (!output) {
-            return;
+        }) ?? [];
+        if (!output) return;
+        try {
+            const command = await getCommand(context, Workspace.getConfiguration(undefined, project));
+            await exportDocument(command, project.uri.fsPath, output.fsPath);
+            void window.showInformationMessage('Exported doc.json and doc.md to ' + output.fsPath);
+        } catch (error) {
+            void window.showErrorMessage('Lua documentation export failed. ' + (error instanceof Error ? error.message : String(error)));
         }
-        defaultClient.client?.sendRequest(ExecuteCommandRequest.type, {
-            command: 'lua.exportDocument',
-            arguments: [output.toString()],
-        });
     }));
 
     context.subscriptions.push(Commands.registerCommand('lua.reloadFFIMeta', async () => {
@@ -149,7 +180,7 @@ class LuaClient extends Disposable {
             documentSelector: this.documentSelector,
             progressOnInitialization: true,
             markdown: {
-                isTrusted: true,
+                isTrusted: { enabledCommands: ['extension.lua.doc'] },
                 supportHtml: true,
             },
             outputChannel: outputChannel,
@@ -174,7 +205,7 @@ class LuaClient extends Disposable {
             vscode.workspace.workspaceFolders?.[0]
         );
         const commandParam = config.get("Lua.misc.parameters");
-        const command = await this.getCommand(config);
+        const command = await getCommand(this.context, config);
 
         if (!Array.isArray(commandParam))
             throw new Error("Lua.misc.parameters must be an Array!");
@@ -219,66 +250,6 @@ class LuaClient extends Disposable {
         this.statusBar();
         this.languageConfiguration();
         this.provideHover();
-    }
-
-    private async getCommand(config: vscode.WorkspaceConfiguration) {
-        const executablePath = config.get("Lua.misc.executablePath");
-
-        if (typeof executablePath !== "string")
-            throw new Error("Lua.misc.executablePath must be a string!");
-
-        if (executablePath && executablePath !== "") {
-            return executablePath;
-        }
-
-        const platform: string = os.platform();
-        let command: string;
-        let binDir: string | undefined;
-
-        if (
-            (
-                await fs.promises.stat(
-                    this.context.asAbsolutePath("server/bin")
-                )
-            ).isDirectory()
-        ) {
-            binDir = "bin";
-        }
-
-        switch (platform) {
-            case "win32":
-                command = this.context.asAbsolutePath(
-                    path.join(
-                        "server",
-                        binDir ? binDir : "bin-Windows",
-                        "luals.exe"
-                    )
-                );
-                break;
-            case "linux":
-                command = this.context.asAbsolutePath(
-                    path.join(
-                        "server",
-                        binDir ? binDir : "bin-Linux",
-                        "luals"
-                    )
-                );
-                await fs.promises.chmod(command, "777");
-                break;
-            case "darwin":
-                command = this.context.asAbsolutePath(
-                    path.join(
-                        "server",
-                        binDir ? binDir : "bin-macOS",
-                        "luals"
-                    )
-                );
-                await fs.promises.chmod(command, "777");
-                break;
-            default:
-                throw new Error(`Unsupported operating system "${platform}"!`);
-        }
-        return command;
     }
 
     // Generated by Copilot
