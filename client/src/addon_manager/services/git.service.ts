@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import simpleGit from "simple-git";
+import { simpleGit } from "simple-git";
 import filesystem from "./filesystem.service";
 import { createChildLogger } from "./logging.service";
 import { REPOSITORY_NAME, REPOSITORY, getStorageUri } from "../config";
