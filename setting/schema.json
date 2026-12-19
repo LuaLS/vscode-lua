@@ -138,6 +138,7 @@
                             "doc-invalid-operator",
                             "doc-missing-global",
                             "doc-missing-local-export",
+                            "doc-type-argument-count",
                             "doc-undefined-class",
                             "doc-undefined-name",
                             "doc-undefined-param",
@@ -166,6 +167,9 @@
                             "syntax-ambiguous-call",
                             "syntax-branch-after-else",
                             "syntax-break-outside-loop",
+                            "syntax-continue-outside-loop",
+                            "syntax-declare-const",
+                            "syntax-expected-arrow",
                             "syntax-expected-attribute-name",
                             "syntax-expected-call-arguments",
                             "syntax-expected-cat-attribute-end",
@@ -182,6 +186,8 @@
                             "syntax-expected-close-brace",
                             "syntax-expected-close-bracket",
                             "syntax-expected-close-paren",
+                            "syntax-expected-close-pipe",
+                            "syntax-expected-colon",
                             "syntax-expected-do",
                             "syntax-expected-end",
                             "syntax-expected-equals",
@@ -226,6 +232,7 @@
                             "syntax-varargs-outside-function",
                             "trailing-space",
                             "type-assign-mismatch",
+                            "type-assumed-initialized",
                             "type-cast-local",
                             "type-cast-mismatch",
                             "type-inject-field",
@@ -448,6 +455,9 @@
                 "doc-missing-local-export": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
+                "doc-type-argument-count": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
                 "doc-undefined-class": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
@@ -527,6 +537,9 @@
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "type-assign-mismatch": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "type-assumed-initialized": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "type-cast-local": {
@@ -677,6 +690,9 @@
                 "doc-missing-local-export": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
+                "doc-type-argument-count": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
                 "doc-undefined-class": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
@@ -756,6 +772,9 @@
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "type-assign-mismatch": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "type-assumed-initialized": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "type-cast-local": {
@@ -1457,6 +1476,11 @@
             "title": "builtin",
             "type": "object"
         },
+        "Lua.runtime.enableLuaJITExtensions": {
+            "default": false,
+            "description": "Enable LuaJIT syntax extensions when runtime.version is LuaJIT. Individual extensions can also be enabled through runtime.nonstandardSymbol. Enabling conflicting syntax extensions together results in undefined behavior.",
+            "type": "boolean"
+        },
         "Lua.runtime.fileEncoding": {
             "default": "utf8",
             "description": "Encoding used to read Lua files from disk.",
@@ -1491,7 +1515,7 @@
         },
         "Lua.runtime.nonstandardSymbol": {
             "default": [],
-            "description": "Additional syntax supported by your Lua runtime.",
+            "description": "Additional syntax supported by your Lua runtime. Enabling conflicting syntax extensions together results in undefined behavior.",
             "items": {
                 "enum": [
                     "...",
@@ -1559,6 +1583,12 @@
                     "?.",
                     "+ ?.",
                     "- ?.",
+                    "?.(",
+                    "+ ?.(",
+                    "- ?.(",
+                    "?.[",
+                    "+ ?.[",
+                    "- ?.[",
                     "?:",
                     "+ ?:",
                     "- ?:",
@@ -1567,7 +1597,34 @@
                     "- ?[",
                     "?(",
                     "+ ?(",
-                    "- ?("
+                    "- ?(",
+                    "??",
+                    "+ ??",
+                    "- ??",
+                    "ternary",
+                    "+ ternary",
+                    "- ternary",
+                    "~>>",
+                    "+ ~>>",
+                    "- ~>>",
+                    "~>>=",
+                    "+ ~>>=",
+                    "- ~>>=",
+                    "..=",
+                    "+ ..=",
+                    "- ..=",
+                    "~=",
+                    "+ ~=",
+                    "- ~=",
+                    "const",
+                    "+ const",
+                    "- const",
+                    "->",
+                    "+ ->",
+                    "- ->",
+                    "number_underscore",
+                    "+ number_underscore",
+                    "- number_underscore"
                 ],
                 "type": "string"
             },
@@ -1811,6 +1868,14 @@
                 "string",
                 "boolean"
             ]
+        },
+        "Lua.workspace.dofileRoots": {
+            "default": [],
+            "description": "Search directories for dofile and loadfile, in order. Relative paths start at the declaring configuration. The project root is searched last.",
+            "items": {
+                "type": "string"
+            },
+            "type": "array"
         },
         "Lua.workspace.folders": {
             "default": [],
@@ -2103,6 +2168,9 @@
                         },
                         "runtime.builtin": {
                             "$ref": "#/definitions/Lua.runtime.builtin"
+                        },
+                        "runtime.enableLuaJITExtensions": {
+                            "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
                         },
                         "runtime.fileEncoding": {
                             "$ref": "#/definitions/Lua.runtime.fileEncoding"
@@ -2430,6 +2498,9 @@
                 },
                 "^Lua\\.runtime\\.builtin$": {
                     "$ref": "#/definitions/Lua.runtime.builtin"
+                },
+                "^Lua\\.runtime\\.enableLuaJITExtensions$": {
+                    "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
                 },
                 "^Lua\\.runtime\\.fileEncoding$": {
                     "$ref": "#/definitions/Lua.runtime.fileEncoding"
@@ -2978,6 +3049,9 @@
                         "builtin": {
                             "$ref": "#/definitions/Lua.runtime.builtin"
                         },
+                        "enableLuaJITExtensions": {
+                            "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
+                        },
                         "fileEncoding": {
                             "$ref": "#/definitions/Lua.runtime.fileEncoding"
                         },
@@ -3013,6 +3087,9 @@
                 },
                 "runtime.builtin": {
                     "$ref": "#/definitions/Lua.runtime.builtin"
+                },
+                "runtime.enableLuaJITExtensions": {
+                    "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
                 },
                 "runtime.fileEncoding": {
                     "$ref": "#/definitions/Lua.runtime.fileEncoding"
@@ -3449,6 +3526,9 @@
                 "runtime.builtin": {
                     "$ref": "#/definitions/Lua.runtime.builtin"
                 },
+                "runtime.enableLuaJITExtensions": {
+                    "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
+                },
                 "runtime.fileEncoding": {
                     "$ref": "#/definitions/Lua.runtime.fileEncoding"
                 },
@@ -3541,6 +3621,9 @@
                 },
                 "workspace.checkThirdParty": {
                     "$ref": "#/definitions/Lua.workspace.checkThirdParty"
+                },
+                "workspace.dofileRoots": {
+                    "$ref": "#/definitions/Lua.workspace.dofileRoots"
                 },
                 "workspace.folders": {
                     "$ref": "#/definitions/Lua.workspace.folders"
@@ -3785,6 +3868,9 @@
         "^Lua\\.runtime\\.builtin$": {
             "$ref": "#/definitions/Lua.runtime.builtin"
         },
+        "^Lua\\.runtime\\.enableLuaJITExtensions$": {
+            "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
+        },
         "^Lua\\.runtime\\.fileEncoding$": {
             "$ref": "#/definitions/Lua.runtime.fileEncoding"
         },
@@ -3886,6 +3972,9 @@
         },
         "^Lua\\.workspace\\.checkThirdParty$": {
             "$ref": "#/definitions/Lua.workspace.checkThirdParty"
+        },
+        "^Lua\\.workspace\\.dofileRoots$": {
+            "$ref": "#/definitions/Lua.workspace.dofileRoots"
         },
         "^Lua\\.workspace\\.folders$": {
             "$ref": "#/definitions/Lua.workspace.folders"
@@ -4347,6 +4436,9 @@
                 "builtin": {
                     "$ref": "#/definitions/Lua.runtime.builtin"
                 },
+                "enableLuaJITExtensions": {
+                    "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
+                },
                 "fileEncoding": {
                     "$ref": "#/definitions/Lua.runtime.fileEncoding"
                 },
@@ -4382,6 +4474,9 @@
         },
         "runtime.builtin": {
             "$ref": "#/definitions/Lua.runtime.builtin"
+        },
+        "runtime.enableLuaJITExtensions": {
+            "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
         },
         "runtime.fileEncoding": {
             "$ref": "#/definitions/Lua.runtime.fileEncoding"
@@ -4544,6 +4639,9 @@
                 "checkThirdParty": {
                     "$ref": "#/definitions/Lua.workspace.checkThirdParty"
                 },
+                "dofileRoots": {
+                    "$ref": "#/definitions/Lua.workspace.dofileRoots"
+                },
                 "folders": {
                     "$ref": "#/definitions/Lua.workspace.folders"
                 },
@@ -4576,6 +4674,9 @@
         },
         "workspace.checkThirdParty": {
             "$ref": "#/definitions/Lua.workspace.checkThirdParty"
+        },
+        "workspace.dofileRoots": {
+            "$ref": "#/definitions/Lua.workspace.dofileRoots"
         },
         "workspace.folders": {
             "$ref": "#/definitions/Lua.workspace.folders"

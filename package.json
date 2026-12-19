@@ -207,6 +207,7 @@
 									"doc-invalid-operator",
 									"doc-missing-global",
 									"doc-missing-local-export",
+									"doc-type-argument-count",
 									"doc-undefined-class",
 									"doc-undefined-name",
 									"doc-undefined-param",
@@ -235,6 +236,9 @@
 									"syntax-ambiguous-call",
 									"syntax-branch-after-else",
 									"syntax-break-outside-loop",
+									"syntax-continue-outside-loop",
+									"syntax-declare-const",
+									"syntax-expected-arrow",
 									"syntax-expected-attribute-name",
 									"syntax-expected-call-arguments",
 									"syntax-expected-cat-attribute-end",
@@ -251,6 +255,8 @@
 									"syntax-expected-close-brace",
 									"syntax-expected-close-bracket",
 									"syntax-expected-close-paren",
+									"syntax-expected-close-pipe",
+									"syntax-expected-colon",
 									"syntax-expected-do",
 									"syntax-expected-end",
 									"syntax-expected-equals",
@@ -295,6 +301,7 @@
 									"syntax-varargs-outside-function",
 									"trailing-space",
 									"type-assign-mismatch",
+									"type-assumed-initialized",
 									"type-cast-local",
 									"type-cast-mismatch",
 									"type-inject-field",
@@ -619,6 +626,17 @@
 							],
 							"type": "string"
 						},
+						"doc-type-argument-count": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
 						"doc-undefined-class": {
 							"enum": [
 								"Any",
@@ -906,6 +924,17 @@
 							"type": "string"
 						},
 						"type-assign-mismatch": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-assumed-initialized": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1416,6 +1445,19 @@
 							],
 							"type": "string"
 						},
+						"doc-type-argument-count": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
 						"doc-undefined-class": {
 							"enum": [
 								"Error",
@@ -1755,6 +1797,19 @@
 							"type": "string"
 						},
 						"type-assign-mismatch": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-assumed-initialized": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -2548,6 +2603,12 @@
 					"title": "builtin",
 					"type": "object"
 				},
+				"Lua.runtime.enableLuaJITExtensions": {
+					"default": false,
+					"markdownDescription": "%config.runtime.enableLuaJITExtensions%",
+					"scope": "window",
+					"type": "boolean"
+				},
 				"Lua.runtime.fileEncoding": {
 					"default": "utf8",
 					"enum": [
@@ -2601,9 +2662,20 @@
 							"continue",
 							"|lambda|",
 							"?.",
+							"?.(",
+							"?.[",
 							"?:",
 							"?[",
-							"?("
+							"?(",
+							"??",
+							"ternary",
+							"~>>",
+							"~>>=",
+							"..=",
+							"~=",
+							"const",
+							"->",
+							"number_underscore"
 						],
 						"type": "string"
 					},
@@ -2817,6 +2889,15 @@
 						"string",
 						"boolean"
 					]
+				},
+				"Lua.workspace.dofileRoots": {
+					"default": [],
+					"items": {
+						"type": "string"
+					},
+					"markdownDescription": "%config.workspace.dofileRoots%",
+					"scope": "window",
+					"type": "array"
 				},
 				"Lua.workspace.ignoreDir": {
 					"default": [
