@@ -24,8 +24,19 @@ import {
     TransportKind,
 } from 'vscode-languageclient/node';
 
-export let defaultClient: LuaClient | null;
+export let defaultClient: LuaClient | null = null;
 let outputChannel: vscode.OutputChannel | undefined;
+
+// LanguageClient cannot be stopped while it is starting. Commands, document
+// opens and trust changes must all wait for the previous transition to finish.
+let lifecycle = Promise.resolve();
+
+function scheduleClient(action: () => Promise<void>): Promise<void> {
+    const result = lifecycle.then(action);
+    // Keep the queue usable after a failed start. The caller still sees the error.
+    lifecycle = result.catch(() => {});
+    return result;
+}
 
 async function getCommand(context: ExtensionContext, config: vscode.WorkspaceConfiguration) {
     const executablePath = config.get("Lua.misc.executablePath");
@@ -42,15 +53,26 @@ async function getCommand(context: ExtensionContext, config: vscode.WorkspaceCon
     if (platform !== 'win32' && platform !== 'linux' && platform !== 'darwin') {
         throw new Error(`Unsupported operating system "${platform}"!`);
     }
-    const dir = fs.existsSync(context.asAbsolutePath('server/bin')) ? 'bin' : legacy[platform];
-    const file = platform === 'win32' ? 'luals.exe' : 'luals';
-    const command = context.asAbsolutePath(path.join('server', dir, file));
-    if (platform !== 'win32') {
-        const { mode } = await fs.promises.stat(command);
-        const permissions = (mode & 0o755) | 0o500;
-        if ((mode & 0o777) !== permissions) await fs.promises.chmod(command, permissions);
+    const suffix = platform === 'win32' ? '.exe' : '';
+    for (const name of ['luals', 'lua-language-server']) {
+        for (const dir of ['bin', legacy[platform]]) {
+            const command = context.asAbsolutePath(path.join('server', dir, name + suffix));
+            let file: fs.Stats;
+            try {
+                file = await fs.promises.stat(command);
+            } catch (error) {
+                if ((error as NodeJS.ErrnoException).code === 'ENOENT') continue;
+                throw error;
+            }
+            if (!file.isFile()) continue;
+            if (platform !== 'win32') {
+                const permissions = (file.mode & 0o755) | 0o500;
+                if ((file.mode & 0o777) !== permissions) await fs.promises.chmod(command, permissions);
+            }
+            return command;
+        }
     }
-    return command;
+    throw new Error(`LuaLS executable not found in server/bin or server/${legacy[platform]}`);
 }
 
 function registerCustomCommands(context: ExtensionContext) {
@@ -119,14 +141,11 @@ function registerCustomCommands(context: ExtensionContext) {
         })
     }))
 
-    context.subscriptions.push(Commands.registerCommand('lua.startServer', async () => {
-        deactivate();
-        createClient(context);
-    }));
+    context.subscriptions.push(Commands.registerCommand('lua.startServer', () =>
+        scheduleClient(() => restartClient(context))
+    ));
 
-    context.subscriptions.push(Commands.registerCommand('lua.stopServer', async () => {
-        deactivate();
-    }));
+    context.subscriptions.push(Commands.registerCommand('lua.stopServer', deactivate));
 
     context.subscriptions.push(Commands.registerCommand('lua.showReferences', (uri: string, position: Record<string, number>, locations: any[]) => {
         vscode.commands.executeCommand(
@@ -148,10 +167,35 @@ function registerCustomCommands(context: ExtensionContext) {
     }));
 }
 
-/** Creates a new {@link LuaClient} and starts it. */
-export const createClient = (context: ExtensionContext) => {
-    defaultClient = new LuaClient(context, [{ language: 'lua' }])
-    defaultClient.start();
+async function startClient(context: ExtensionContext) {
+    const client = new LuaClient(context, [{ language: 'lua' }]);
+    defaultClient = client;
+    try {
+        await client.start();
+    } catch (error) {
+        await stopClient();
+        throw error;
+    }
+}
+
+async function stopClient() {
+    const client = defaultClient;
+    defaultClient = null;
+    await client?.stop();
+}
+
+async function restartClient(context: ExtensionContext) {
+    await stopClient();
+    await startClient(context);
+}
+
+/** Ensure document and add-on requests share the same running client. */
+export function createClient(context: ExtensionContext) {
+    return scheduleClient(async () => {
+        if (!defaultClient) {
+            await startClient(context);
+        }
+    });
 }
 
 class LuaClient extends Disposable {
@@ -233,19 +277,16 @@ class LuaClient extends Disposable {
             clientOptions
         );
         this.client = client;
-        this.disposables.push(client);
-
-        // Reinitialize with the new trust state, even if trust changes during startup.
-        const started = client.start();
         if (!Workspace.isTrusted) {
-            this.disposables.push(Workspace.onDidGrantWorkspaceTrust(async () => {
-                await started;
-                if (client.isRunning()) {
-                    await client.restart();
-                }
-            }));
+            this.disposables.push(Workspace.onDidGrantWorkspaceTrust(() =>
+                scheduleClient(async () => {
+                    if (defaultClient === this && client.isRunning()) {
+                        await restartClient(this.context);
+                    }
+                }).catch(error => console.error('LuaLS trust restart failed', error))
+            ));
         }
-        await started;
+        await client.start();
         this.onCommand();
         this.statusBar();
         this.languageConfiguration();
@@ -272,8 +313,11 @@ class LuaClient extends Disposable {
     }
 
     async stop() {
-        this.client?.stop();
         this.dispose();
+        // dispose() already stops the language client and waits for shutdown.
+        if (this.client?.isRunning()) {
+            await this.client.dispose();
+        }
     }
 
     private statusBar() {
@@ -419,27 +463,26 @@ export function activate(context: ExtensionContext) {
 
         // Untitled files go to a default client.
         if (!defaultClient) {
-            createClient(context);
-            return;
+            createClient(context).catch(error => console.error('LuaLS startup failed', error));
         }
     }
 
-    Workspace.onDidOpenTextDocument(didOpenTextDocument);
-    Workspace.textDocuments.forEach(didOpenTextDocument);
+    context.subscriptions.push(Workspace.onDidOpenTextDocument(didOpenTextDocument));
+    const opened = Workspace.textDocuments.find(document => document.languageId === 'lua');
+    if (opened) {
+        didOpenTextDocument(opened);
+    }
 }
 
-export async function deactivate() {
-    if (defaultClient) {
-        defaultClient.stop();
-        defaultClient.dispose();
-        defaultClient = null;
-    }
-    // 清理输出通道
-    if (outputChannel) {
-        outputChannel.dispose();
-        outputChannel = undefined;
-    }
-    return undefined;
+export function deactivate() {
+    return scheduleClient(async () => {
+        try {
+            await stopClient();
+        } finally {
+            outputChannel?.dispose();
+            outputChannel = undefined;
+        }
+    });
 }
 vscode.SyntaxTokenType.String
 export async function reportAPIDoc(params: unknown) {
