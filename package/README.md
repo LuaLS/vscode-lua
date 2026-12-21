@@ -23,7 +23,7 @@ npm run package
 
 ## 发布通道
 
-- `4.0.x` 使用扩展标签 `v4.0.x-preview`。五个平台的 VSIX 都带预发布标记，只发布到 Visual Studio Marketplace。跳过 GitHub Release 和 Open VSX，不创建服务端标签。
+- `4.0.x` 使用扩展标签 `v4.0.x-preview`。五个平台的 VSIX 都带预发布标记。CI 将同一批包发布到 Visual Studio Marketplace 预发布通道和扩展仓库的 GitHub Pre-release。GitHub 的 Latest 和 Open VSX 保留正式版。预览期间不创建服务端标签。
 - 从 `4.1.0` 开始使用正式标签 `v4.1.0`。正式版同时发布到 GitHub Release、Visual Studio Marketplace 和 Open VSX。
 - 发布通道由 `server/VERSION` 决定。构建拒绝不匹配的标签。每个平台都会在解包后重新生成并比对设置、英中语言文件、Schema 和语义着色映射，检查扩展身份、目标平台、版本和预发布标记，再启动包内服务验证补全。
 

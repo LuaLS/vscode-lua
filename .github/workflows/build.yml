@@ -134,8 +134,8 @@ jobs:
           if [[ "$GITHUB_REF_NAME" != *-preview ]]; then npm install -g ovsx; fi
 
       - uses: softprops/action-gh-release@v1
-        if: "!endsWith(github.ref_name, '-preview')"
         with:
+          prerelease: ${{ endsWith(github.ref_name, '-preview') }}
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: publish/*.vsix
