@@ -92,12 +92,6 @@
 					"scope": "window",
 					"type": "boolean"
 				},
-				"Lua.completion.autoRequire": {
-					"default": true,
-					"markdownDescription": "%config.completion.autoRequire%",
-					"scope": "window",
-					"type": "boolean"
-				},
 				"Lua.completion.callSnippet": {
 					"default": "Disable",
 					"enum": [
@@ -2178,12 +2172,6 @@
 					"scope": "window",
 					"type": "string"
 				},
-				"Lua.docScriptPath": {
-					"default": "",
-					"markdownDescription": "%config.docScriptPath%",
-					"scope": "window",
-					"type": "string"
-				},
 				"Lua.format.defaultConfig": {
 					"additionalProperties": {
 						"type": "string"
@@ -2274,20 +2262,14 @@
 					"scope": "window",
 					"type": "boolean"
 				},
-				"Lua.hover.enumsLimit": {
-					"default": 5,
-					"markdownDescription": "%config.hover.enumsLimit%",
+				"Lua.hover.maxTypes": {
+					"default": 10,
+					"markdownDescription": "%config.hover.maxTypes%",
 					"scope": "window",
 					"type": "integer"
 				},
-				"Lua.hover.expandAlias": {
-					"default": true,
-					"markdownDescription": "%config.hover.expandAlias%",
-					"scope": "window",
-					"type": "boolean"
-				},
 				"Lua.hover.previewFields": {
-					"default": 10,
+					"default": 20,
 					"markdownDescription": "%config.hover.previewFields%",
 					"scope": "window",
 					"type": "integer"
@@ -2336,33 +2318,6 @@
 					"markdownDescription": "%config.misc.parameters%",
 					"scope": "window",
 					"type": "array"
-				},
-				"Lua.nameStyle.config": {
-					"additionalProperties": {
-						"anyOf": [
-							{
-								"type": "string"
-							},
-							{
-								"items": {
-									"additionalProperties": {
-										"type": "string"
-									},
-									"type": "object"
-								},
-								"type": "array"
-							}
-						],
-						"type": [
-							"string",
-							"array"
-						]
-					},
-					"default": {},
-					"markdownDescription": "%config.nameStyle.config%",
-					"scope": "window",
-					"title": "config",
-					"type": "object"
 				},
 				"Lua.runtime.builtin": {
 					"additionalProperties": {
@@ -2631,12 +2586,6 @@
 					"title": "libraryVersions",
 					"type": "object"
 				},
-				"Lua.runtime.meta": {
-					"default": "${version} ${language} ${encoding}",
-					"markdownDescription": "%config.runtime.meta%",
-					"scope": "window",
-					"type": "string"
-				},
 				"Lua.runtime.nonstandardSymbol": {
 					"default": [],
 					"items": {
@@ -2701,47 +2650,6 @@
 					"scope": "window",
 					"type": "boolean"
 				},
-				"Lua.runtime.plugin": {
-					"anyOf": [
-						{
-							"type": "string"
-						},
-						{
-							"items": {
-								"type": "string"
-							},
-							"type": "array"
-						}
-					],
-					"markdownDescription": "%config.runtime.plugin%",
-					"scope": "window",
-					"type": [
-						"string",
-						"array"
-					]
-				},
-				"Lua.runtime.pluginArgs": {
-					"anyOf": [
-						{
-							"items": {
-								"type": "string"
-							},
-							"type": "array"
-						},
-						{
-							"additionalProperties": {
-								"type": "string"
-							},
-							"type": "object"
-						}
-					],
-					"markdownDescription": "%config.runtime.pluginArgs%",
-					"scope": "window",
-					"type": [
-						"array",
-						"object"
-					]
-				},
 				"Lua.runtime.unicodeName": {
 					"default": false,
 					"markdownDescription": "%config.runtime.unicodeName%",
@@ -2792,24 +2700,9 @@
 					"scope": "window",
 					"type": "boolean"
 				},
-				"Lua.spell.dict": {
-					"default": [],
-					"items": {
-						"type": "string"
-					},
-					"markdownDescription": "%config.spell.dict%",
-					"scope": "window",
-					"type": "array"
-				},
 				"Lua.type.castNumberToInteger": {
 					"default": true,
 					"markdownDescription": "%config.type.castNumberToInteger%",
-					"scope": "window",
-					"type": "boolean"
-				},
-				"Lua.type.checkTableShape": {
-					"default": false,
-					"markdownDescription": "%config.type.checkTableShape%",
 					"scope": "window",
 					"type": "boolean"
 				},
@@ -2867,28 +2760,6 @@
 					"markdownDescription": "%config.window.statusBar%",
 					"scope": "window",
 					"type": "boolean"
-				},
-				"Lua.workspace.checkThirdParty": {
-					"anyOf": [
-						{
-							"enum": [
-								"Ask",
-								"Apply",
-								"ApplyInMemory",
-								"Disable"
-							],
-							"type": "string"
-						},
-						{
-							"type": "boolean"
-						}
-					],
-					"markdownDescription": "%config.workspace.checkThirdParty%",
-					"scope": "window",
-					"type": [
-						"string",
-						"boolean"
-					]
 				},
 				"Lua.workspace.dofileRoots": {
 					"default": [],
@@ -2951,15 +2822,6 @@
 					"markdownDescription": "%config.workspace.useGitIgnore%",
 					"scope": "window",
 					"type": "boolean"
-				},
-				"Lua.workspace.userThirdParty": {
-					"default": [],
-					"items": {
-						"type": "string"
-					},
-					"markdownDescription": "%config.workspace.userThirdParty%",
-					"scope": "window",
-					"type": "array"
 				}
 			},
 			"title": "Lua",

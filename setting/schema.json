@@ -34,7 +34,8 @@
         },
         "Lua.completion.autoRequire": {
             "default": true,
-            "description": "Suggest modules and insert the corresponding `require` automatically.",
+            "description": "Automatic imports are unavailable in this preview. Type `require` to complete module paths.",
+            "doNotSuggest": true,
             "type": "boolean"
         },
         "Lua.completion.callSnippet": {
@@ -101,7 +102,7 @@
                 "Disable"
             ],
             "enumDescriptions": [
-                "Always suggest words.",
+                "Suggest words only when semantic completion has no results (same as Fallback).",
                 "Suggest words only when semantic completion has no results.",
                 "Do not suggest words."
             ],
@@ -916,7 +917,10 @@
         },
         "Lua.docScriptPath": {
             "default": "",
+            "deprecated": true,
+            "deprecationMessage": "Compatibility only. V4 does not run documentation scripts. Use --doc to export doc.json for post-processing.",
             "description": "Compatibility only. V4 does not run documentation scripts. Use --doc to export doc.json for post-processing.",
+            "doNotSuggest": true,
             "type": "string"
         },
         "Lua.format.defaultConfig": {
@@ -1005,34 +1009,37 @@
             "description": "Show information on hover.",
             "type": "boolean"
         },
-        "Lua.hover.enumsLimit": {
-            "default": 5,
-            "description": "Maximum number of types to display on hover.",
-            "type": "integer"
-        },
         "Lua.hover.expandAlias": {
             "default": true,
-            "description": "Expand type aliases on hover.",
+            "deprecated": true,
+            "deprecationMessage": "Type aliases expand on demand. This setting has no effect in V4.",
+            "description": "Type aliases expand on demand. This setting has no effect in V4.",
+            "doNotSuggest": true,
             "type": "boolean"
         },
-        "Lua.hover.previewFields": {
+        "Lua.hover.maxTypes": {
             "default": 10,
-            "description": "Maximum number of fields to preview on hover.",
+            "description": "Maximum number of union members to show on hover. The limit excludes `nil`. Set to `-1` to show all members.",
+            "type": "integer"
+        },
+        "Lua.hover.previewFields": {
+            "default": 20,
+            "description": "Maximum number of fields to preview on hover. Set to `0` to disable previews or `-1` to show all fields.",
             "type": "integer"
         },
         "Lua.hover.viewNumber": {
             "default": true,
-            "description": "Show numeric values on hover.",
+            "description": "Show the decimal equivalent of numbers written in hexadecimal, scientific notation, or similar formats on hover.",
             "type": "boolean"
         },
         "Lua.hover.viewString": {
             "default": true,
-            "description": "Preview string contents on hover.",
+            "description": "Preview strings with escape sequences decoded on hover.",
             "type": "boolean"
         },
         "Lua.hover.viewStringMax": {
             "default": 1000,
-            "description": "Maximum length of a string preview.",
+            "description": "Maximum length of a string preview in UTF-8 bytes.",
             "type": "integer"
         },
         "Lua.language.completeAnnotation": {
@@ -1087,7 +1094,8 @@
                 ]
             },
             "default": {},
-            "description": "Naming style rules.",
+            "description": "Naming checks are unavailable in this preview. LuaLS ignores these rules.",
+            "doNotSuggest": true,
             "title": "config",
             "type": "object"
         },
@@ -1510,7 +1518,10 @@
         },
         "Lua.runtime.meta": {
             "default": "${version} ${language} ${encoding}",
-            "description": "Directory name template for the generated standard library definitions.",
+            "deprecated": true,
+            "deprecationMessage": "V4 names the generated library folders. Set the root directory with --meta-path.",
+            "description": "V4 names the generated library folders. Set the root directory with --meta-path.",
+            "doNotSuggest": true,
             "type": "string"
         },
         "Lua.runtime.nonstandardSymbol": {
@@ -1658,7 +1669,10 @@
                     "type": "array"
                 }
             ],
+            "deprecated": true,
+            "deprecationMessage": "Retained for compatibility. V4 does not load plugins.",
             "description": "Retained for compatibility. V4 does not load plugins.",
+            "doNotSuggest": true,
             "type": [
                 "string",
                 "array"
@@ -1679,7 +1693,10 @@
                     "type": "object"
                 }
             ],
+            "deprecated": true,
+            "deprecationMessage": "Legacy plugin arguments. V4 ignores this setting.",
             "description": "Legacy plugin arguments. V4 ignores this setting.",
+            "doNotSuggest": true,
             "type": [
                 "array",
                 "object"
@@ -1730,7 +1747,8 @@
         },
         "Lua.spell.dict": {
             "default": [],
-            "description": "Additional words for the spelling dictionary.",
+            "description": "The spelling check is unavailable in this preview. LuaLS ignores this word list.",
+            "doNotSuggest": true,
             "items": {
                 "type": "string"
             },
@@ -1743,7 +1761,10 @@
         },
         "Lua.type.checkTableShape": {
             "default": false,
-            "description": "Check the structure of tables against the target type.",
+            "deprecated": true,
+            "deprecationMessage": "V4 ignores this setting. Use a record or a class marked `shape` to match fields.",
+            "description": "V4 ignores this setting. Use a record or a class marked `shape` to match fields.",
+            "doNotSuggest": true,
             "type": "boolean"
         },
         "Lua.type.inferParamType": {
@@ -1863,7 +1884,10 @@
                     "type": "boolean"
                 }
             ],
+            "deprecated": true,
+            "deprecationMessage": "Compatibility only. V4 does not detect third-party libraries automatically. Add library paths to workspace.library.",
             "description": "Compatibility only. V4 does not detect third-party libraries automatically. Add library paths to workspace.library.",
+            "doNotSuggest": true,
             "type": [
                 "string",
                 "boolean"
@@ -1933,7 +1957,10 @@
         },
         "Lua.workspace.userThirdParty": {
             "default": [],
+            "deprecated": true,
+            "deprecationMessage": "Compatibility only. V4 does not scan third-party settings directories. Add library paths to workspace.library.",
             "description": "Compatibility only. V4 does not scan third-party settings directories. Add library paths to workspace.library.",
+            "doNotSuggest": true,
             "items": {
                 "type": "string"
             },
@@ -1945,11 +1972,61 @@
                 "^Lua$": {
                     "additionalProperties": false,
                     "patternProperties": {
+                        "^completion\\.autoRequire$": {
+                            "$ref": "#/definitions/Lua.completion.autoRequire"
+                        },
                         "^diagnostics\\.groupFileStatus$": {
                             "$ref": "#/definitions/Lua.diagnostics.groupFileStatus"
                         },
                         "^diagnostics\\.groupSeverity$": {
                             "$ref": "#/definitions/Lua.diagnostics.groupSeverity"
+                        },
+                        "^docScriptPath$": {
+                            "$ref": "#/definitions/Lua.docScriptPath"
+                        },
+                        "^hover\\.enumsLimit$": {
+                            "$ref": "#/definitions/Lua.hover.maxTypes"
+                        },
+                        "^hover\\.expandAlias$": {
+                            "$ref": "#/definitions/Lua.hover.expandAlias"
+                        },
+                        "^nameStyle$": {
+                            "additionalProperties": false,
+                            "patternProperties": {
+                                "^config$": {
+                                    "$ref": "#/definitions/Lua.nameStyle.config"
+                                }
+                            },
+                            "properties": {},
+                            "type": "object"
+                        },
+                        "^nameStyle\\.config$": {
+                            "$ref": "#/definitions/Lua.nameStyle.config"
+                        },
+                        "^runtime\\.meta$": {
+                            "$ref": "#/definitions/Lua.runtime.meta"
+                        },
+                        "^runtime\\.plugin$": {
+                            "$ref": "#/definitions/Lua.runtime.plugin"
+                        },
+                        "^runtime\\.pluginArgs$": {
+                            "$ref": "#/definitions/Lua.runtime.pluginArgs"
+                        },
+                        "^spell$": {
+                            "additionalProperties": false,
+                            "patternProperties": {
+                                "^dict$": {
+                                    "$ref": "#/definitions/Lua.spell.dict"
+                                }
+                            },
+                            "properties": {},
+                            "type": "object"
+                        },
+                        "^spell\\.dict$": {
+                            "$ref": "#/definitions/Lua.spell.dict"
+                        },
+                        "^type\\.checkTableShape$": {
+                            "$ref": "#/definitions/Lua.type.checkTableShape"
                         },
                         "^type\\.inferParamType$": {
                             "$ref": "#/definitions/Lua.type.inferParamType"
@@ -1959,6 +2036,12 @@
                         },
                         "^type\\.maxUnionVariants$": {
                             "$ref": "#/definitions/Lua.type.maxUnionVariants"
+                        },
+                        "^workspace\\.checkThirdParty$": {
+                            "$ref": "#/definitions/Lua.workspace.checkThirdParty"
+                        },
+                        "^workspace\\.userThirdParty$": {
+                            "$ref": "#/definitions/Lua.workspace.userThirdParty"
                         }
                     },
                     "properties": {
@@ -1988,9 +2071,6 @@
                         },
                         "completion": {
                             "$ref": "#/definitions/rule/properties/completion"
-                        },
-                        "completion.autoRequire": {
-                            "$ref": "#/definitions/Lua.completion.autoRequire"
                         },
                         "completion.callSnippet": {
                             "$ref": "#/definitions/Lua.completion.callSnippet"
@@ -2076,9 +2156,6 @@
                         "doc.regengine": {
                             "$ref": "#/definitions/Lua.doc.regengine"
                         },
-                        "docScriptPath": {
-                            "$ref": "#/definitions/Lua.docScriptPath"
-                        },
                         "format": {
                             "$ref": "#/definitions/rule/properties/format"
                         },
@@ -2121,11 +2198,8 @@
                         "hover.enable": {
                             "$ref": "#/definitions/Lua.hover.enable"
                         },
-                        "hover.enumsLimit": {
-                            "$ref": "#/definitions/Lua.hover.enumsLimit"
-                        },
-                        "hover.expandAlias": {
-                            "$ref": "#/definitions/Lua.hover.expandAlias"
+                        "hover.maxTypes": {
+                            "$ref": "#/definitions/Lua.hover.maxTypes"
                         },
                         "hover.previewFields": {
                             "$ref": "#/definitions/Lua.hover.previewFields"
@@ -2157,12 +2231,6 @@
                         "misc.parameters": {
                             "$ref": "#/definitions/Lua.misc.parameters"
                         },
-                        "nameStyle": {
-                            "$ref": "#/definitions/rule/properties/nameStyle"
-                        },
-                        "nameStyle.config": {
-                            "$ref": "#/definitions/Lua.nameStyle.config"
-                        },
                         "runtime": {
                             "$ref": "#/definitions/rule/properties/runtime"
                         },
@@ -2178,9 +2246,6 @@
                         "runtime.libraryVersions": {
                             "$ref": "#/definitions/Lua.runtime.libraryVersions"
                         },
-                        "runtime.meta": {
-                            "$ref": "#/definitions/Lua.runtime.meta"
-                        },
                         "runtime.nonstandardSymbol": {
                             "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
                         },
@@ -2189,12 +2254,6 @@
                         },
                         "runtime.pathStrict": {
                             "$ref": "#/definitions/Lua.runtime.pathStrict"
-                        },
-                        "runtime.plugin": {
-                            "$ref": "#/definitions/Lua.runtime.plugin"
-                        },
-                        "runtime.pluginArgs": {
-                            "$ref": "#/definitions/Lua.runtime.pluginArgs"
                         },
                         "runtime.unicodeName": {
                             "$ref": "#/definitions/Lua.runtime.unicodeName"
@@ -2223,20 +2282,11 @@
                         "signatureHelp.enable": {
                             "$ref": "#/definitions/Lua.signatureHelp.enable"
                         },
-                        "spell": {
-                            "$ref": "#/definitions/rule/properties/spell"
-                        },
-                        "spell.dict": {
-                            "$ref": "#/definitions/Lua.spell.dict"
-                        },
                         "type": {
                             "$ref": "#/definitions/rule/properties/type"
                         },
                         "type.castNumberToInteger": {
                             "$ref": "#/definitions/Lua.type.castNumberToInteger"
-                        },
-                        "type.checkTableShape": {
-                            "$ref": "#/definitions/Lua.type.checkTableShape"
                         },
                         "type.weakNilCheck": {
                             "$ref": "#/definitions/Lua.type.weakNilCheck"
@@ -2262,9 +2312,6 @@
                         "workspace": {
                             "$ref": "#/definitions/rule/properties/workspace"
                         },
-                        "workspace.checkThirdParty": {
-                            "$ref": "#/definitions/Lua.workspace.checkThirdParty"
-                        },
                         "workspace.ignoreDir": {
                             "$ref": "#/definitions/Lua.workspace.ignoreDir"
                         },
@@ -2279,9 +2326,6 @@
                         },
                         "workspace.useGitIgnore": {
                             "$ref": "#/definitions/Lua.workspace.useGitIgnore"
-                        },
-                        "workspace.userThirdParty": {
-                            "$ref": "#/definitions/Lua.workspace.userThirdParty"
                         }
                     },
                     "type": "object"
@@ -2452,10 +2496,13 @@
                     "$ref": "#/definitions/Lua.hover.enable"
                 },
                 "^Lua\\.hover\\.enumsLimit$": {
-                    "$ref": "#/definitions/Lua.hover.enumsLimit"
+                    "$ref": "#/definitions/Lua.hover.maxTypes"
                 },
                 "^Lua\\.hover\\.expandAlias$": {
                     "$ref": "#/definitions/Lua.hover.expandAlias"
+                },
+                "^Lua\\.hover\\.maxTypes$": {
+                    "$ref": "#/definitions/Lua.hover.maxTypes"
                 },
                 "^Lua\\.hover\\.previewFields$": {
                     "$ref": "#/definitions/Lua.hover.previewFields"
@@ -2488,7 +2535,14 @@
                     "$ref": "#/definitions/Lua.misc.parameters"
                 },
                 "^Lua\\.nameStyle$": {
-                    "$ref": "#/definitions/rule/properties/nameStyle"
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^config$": {
+                            "$ref": "#/definitions/Lua.nameStyle.config"
+                        }
+                    },
+                    "properties": {},
+                    "type": "object"
                 },
                 "^Lua\\.nameStyle\\.config$": {
                     "$ref": "#/definitions/Lua.nameStyle.config"
@@ -2554,7 +2608,14 @@
                     "$ref": "#/definitions/Lua.signatureHelp.enable"
                 },
                 "^Lua\\.spell$": {
-                    "$ref": "#/definitions/rule/properties/spell"
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^dict$": {
+                            "$ref": "#/definitions/Lua.spell.dict"
+                        }
+                    },
+                    "properties": {},
+                    "type": "object"
                 },
                 "^Lua\\.spell\\.dict$": {
                     "$ref": "#/definitions/Lua.spell.dict"
@@ -2622,11 +2683,61 @@
                 "^Lua\\.workspace\\.userThirdParty$": {
                     "$ref": "#/definitions/Lua.workspace.userThirdParty"
                 },
+                "^completion\\.autoRequire$": {
+                    "$ref": "#/definitions/Lua.completion.autoRequire"
+                },
                 "^diagnostics\\.groupFileStatus$": {
                     "$ref": "#/definitions/Lua.diagnostics.groupFileStatus"
                 },
                 "^diagnostics\\.groupSeverity$": {
                     "$ref": "#/definitions/Lua.diagnostics.groupSeverity"
+                },
+                "^docScriptPath$": {
+                    "$ref": "#/definitions/Lua.docScriptPath"
+                },
+                "^hover\\.enumsLimit$": {
+                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                },
+                "^hover\\.expandAlias$": {
+                    "$ref": "#/definitions/Lua.hover.expandAlias"
+                },
+                "^nameStyle$": {
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^config$": {
+                            "$ref": "#/definitions/Lua.nameStyle.config"
+                        }
+                    },
+                    "properties": {},
+                    "type": "object"
+                },
+                "^nameStyle\\.config$": {
+                    "$ref": "#/definitions/Lua.nameStyle.config"
+                },
+                "^runtime\\.meta$": {
+                    "$ref": "#/definitions/Lua.runtime.meta"
+                },
+                "^runtime\\.plugin$": {
+                    "$ref": "#/definitions/Lua.runtime.plugin"
+                },
+                "^runtime\\.pluginArgs$": {
+                    "$ref": "#/definitions/Lua.runtime.pluginArgs"
+                },
+                "^spell$": {
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^dict$": {
+                            "$ref": "#/definitions/Lua.spell.dict"
+                        }
+                    },
+                    "properties": {},
+                    "type": "object"
+                },
+                "^spell\\.dict$": {
+                    "$ref": "#/definitions/Lua.spell.dict"
+                },
+                "^type\\.checkTableShape$": {
+                    "$ref": "#/definitions/Lua.type.checkTableShape"
                 },
                 "^type\\.inferParamType$": {
                     "$ref": "#/definitions/Lua.type.inferParamType"
@@ -2636,6 +2747,12 @@
                 },
                 "^type\\.maxUnionVariants$": {
                     "$ref": "#/definitions/Lua.type.maxUnionVariants"
+                },
+                "^workspace\\.checkThirdParty$": {
+                    "$ref": "#/definitions/Lua.workspace.checkThirdParty"
+                },
+                "^workspace\\.userThirdParty$": {
+                    "$ref": "#/definitions/Lua.workspace.userThirdParty"
                 }
             },
             "properties": {
@@ -2686,10 +2803,12 @@
                 },
                 "completion": {
                     "additionalProperties": false,
-                    "properties": {
-                        "autoRequire": {
+                    "patternProperties": {
+                        "^autoRequire$": {
                             "$ref": "#/definitions/Lua.completion.autoRequire"
-                        },
+                        }
+                    },
+                    "properties": {
                         "callSnippet": {
                             "$ref": "#/definitions/Lua.completion.callSnippet"
                         },
@@ -2719,9 +2838,6 @@
                         }
                     },
                     "type": "object"
-                },
-                "completion.autoRequire": {
-                    "$ref": "#/definitions/Lua.completion.autoRequire"
                 },
                 "completion.callSnippet": {
                     "$ref": "#/definitions/Lua.completion.callSnippet"
@@ -2872,9 +2988,6 @@
                 "doc.regengine": {
                     "$ref": "#/definitions/Lua.doc.regengine"
                 },
-                "docScriptPath": {
-                    "$ref": "#/definitions/Lua.docScriptPath"
-                },
                 "format": {
                     "additionalProperties": false,
                     "properties": {
@@ -2949,15 +3062,20 @@
                 },
                 "hover": {
                     "additionalProperties": false,
+                    "patternProperties": {
+                        "^enumsLimit$": {
+                            "$ref": "#/definitions/Lua.hover.maxTypes"
+                        },
+                        "^expandAlias$": {
+                            "$ref": "#/definitions/Lua.hover.expandAlias"
+                        }
+                    },
                     "properties": {
                         "enable": {
                             "$ref": "#/definitions/Lua.hover.enable"
                         },
-                        "enumsLimit": {
-                            "$ref": "#/definitions/Lua.hover.enumsLimit"
-                        },
-                        "expandAlias": {
-                            "$ref": "#/definitions/Lua.hover.expandAlias"
+                        "maxTypes": {
+                            "$ref": "#/definitions/Lua.hover.maxTypes"
                         },
                         "previewFields": {
                             "$ref": "#/definitions/Lua.hover.previewFields"
@@ -2977,11 +3095,8 @@
                 "hover.enable": {
                     "$ref": "#/definitions/Lua.hover.enable"
                 },
-                "hover.enumsLimit": {
-                    "$ref": "#/definitions/Lua.hover.enumsLimit"
-                },
-                "hover.expandAlias": {
-                    "$ref": "#/definitions/Lua.hover.expandAlias"
+                "hover.maxTypes": {
+                    "$ref": "#/definitions/Lua.hover.maxTypes"
                 },
                 "hover.previewFields": {
                     "$ref": "#/definitions/Lua.hover.previewFields"
@@ -3031,20 +3146,19 @@
                 "misc.parameters": {
                     "$ref": "#/definitions/Lua.misc.parameters"
                 },
-                "nameStyle": {
-                    "additionalProperties": false,
-                    "properties": {
-                        "config": {
-                            "$ref": "#/definitions/Lua.nameStyle.config"
-                        }
-                    },
-                    "type": "object"
-                },
-                "nameStyle.config": {
-                    "$ref": "#/definitions/Lua.nameStyle.config"
-                },
                 "runtime": {
                     "additionalProperties": false,
+                    "patternProperties": {
+                        "^meta$": {
+                            "$ref": "#/definitions/Lua.runtime.meta"
+                        },
+                        "^plugin$": {
+                            "$ref": "#/definitions/Lua.runtime.plugin"
+                        },
+                        "^pluginArgs$": {
+                            "$ref": "#/definitions/Lua.runtime.pluginArgs"
+                        }
+                    },
                     "properties": {
                         "builtin": {
                             "$ref": "#/definitions/Lua.runtime.builtin"
@@ -3058,9 +3172,6 @@
                         "libraryVersions": {
                             "$ref": "#/definitions/Lua.runtime.libraryVersions"
                         },
-                        "meta": {
-                            "$ref": "#/definitions/Lua.runtime.meta"
-                        },
                         "nonstandardSymbol": {
                             "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
                         },
@@ -3069,12 +3180,6 @@
                         },
                         "pathStrict": {
                             "$ref": "#/definitions/Lua.runtime.pathStrict"
-                        },
-                        "plugin": {
-                            "$ref": "#/definitions/Lua.runtime.plugin"
-                        },
-                        "pluginArgs": {
-                            "$ref": "#/definitions/Lua.runtime.pluginArgs"
                         },
                         "unicodeName": {
                             "$ref": "#/definitions/Lua.runtime.unicodeName"
@@ -3097,9 +3202,6 @@
                 "runtime.libraryVersions": {
                     "$ref": "#/definitions/Lua.runtime.libraryVersions"
                 },
-                "runtime.meta": {
-                    "$ref": "#/definitions/Lua.runtime.meta"
-                },
                 "runtime.nonstandardSymbol": {
                     "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
                 },
@@ -3108,12 +3210,6 @@
                 },
                 "runtime.pathStrict": {
                     "$ref": "#/definitions/Lua.runtime.pathStrict"
-                },
-                "runtime.plugin": {
-                    "$ref": "#/definitions/Lua.runtime.plugin"
-                },
-                "runtime.pluginArgs": {
-                    "$ref": "#/definitions/Lua.runtime.pluginArgs"
                 },
                 "runtime.unicodeName": {
                     "$ref": "#/definitions/Lua.runtime.unicodeName"
@@ -3163,21 +3259,12 @@
                 "signatureHelp.enable": {
                     "$ref": "#/definitions/Lua.signatureHelp.enable"
                 },
-                "spell": {
-                    "additionalProperties": false,
-                    "properties": {
-                        "dict": {
-                            "$ref": "#/definitions/Lua.spell.dict"
-                        }
-                    },
-                    "type": "object"
-                },
-                "spell.dict": {
-                    "$ref": "#/definitions/Lua.spell.dict"
-                },
                 "type": {
                     "additionalProperties": false,
                     "patternProperties": {
+                        "^checkTableShape$": {
+                            "$ref": "#/definitions/Lua.type.checkTableShape"
+                        },
                         "^inferParamType$": {
                             "$ref": "#/definitions/Lua.type.inferParamType"
                         },
@@ -3192,9 +3279,6 @@
                         "castNumberToInteger": {
                             "$ref": "#/definitions/Lua.type.castNumberToInteger"
                         },
-                        "checkTableShape": {
-                            "$ref": "#/definitions/Lua.type.checkTableShape"
-                        },
                         "weakNilCheck": {
                             "$ref": "#/definitions/Lua.type.weakNilCheck"
                         },
@@ -3206,9 +3290,6 @@
                 },
                 "type.castNumberToInteger": {
                     "$ref": "#/definitions/Lua.type.castNumberToInteger"
-                },
-                "type.checkTableShape": {
-                    "$ref": "#/definitions/Lua.type.checkTableShape"
                 },
                 "type.weakNilCheck": {
                     "$ref": "#/definitions/Lua.type.weakNilCheck"
@@ -3248,10 +3329,15 @@
                 },
                 "workspace": {
                     "additionalProperties": false,
-                    "properties": {
-                        "checkThirdParty": {
+                    "patternProperties": {
+                        "^checkThirdParty$": {
                             "$ref": "#/definitions/Lua.workspace.checkThirdParty"
                         },
+                        "^userThirdParty$": {
+                            "$ref": "#/definitions/Lua.workspace.userThirdParty"
+                        }
+                    },
+                    "properties": {
                         "ignoreDir": {
                             "$ref": "#/definitions/Lua.workspace.ignoreDir"
                         },
@@ -3266,15 +3352,9 @@
                         },
                         "useGitIgnore": {
                             "$ref": "#/definitions/Lua.workspace.useGitIgnore"
-                        },
-                        "userThirdParty": {
-                            "$ref": "#/definitions/Lua.workspace.userThirdParty"
                         }
                     },
                     "type": "object"
-                },
-                "workspace.checkThirdParty": {
-                    "$ref": "#/definitions/Lua.workspace.checkThirdParty"
                 },
                 "workspace.ignoreDir": {
                     "$ref": "#/definitions/Lua.workspace.ignoreDir"
@@ -3290,9 +3370,6 @@
                 },
                 "workspace.useGitIgnore": {
                     "$ref": "#/definitions/Lua.workspace.useGitIgnore"
-                },
-                "workspace.userThirdParty": {
-                    "$ref": "#/definitions/Lua.workspace.userThirdParty"
                 }
             },
             "type": "object"
@@ -3302,11 +3379,61 @@
         "^Lua$": {
             "additionalProperties": false,
             "patternProperties": {
+                "^completion\\.autoRequire$": {
+                    "$ref": "#/definitions/Lua.completion.autoRequire"
+                },
                 "^diagnostics\\.groupFileStatus$": {
                     "$ref": "#/definitions/Lua.diagnostics.groupFileStatus"
                 },
                 "^diagnostics\\.groupSeverity$": {
                     "$ref": "#/definitions/Lua.diagnostics.groupSeverity"
+                },
+                "^docScriptPath$": {
+                    "$ref": "#/definitions/Lua.docScriptPath"
+                },
+                "^hover\\.enumsLimit$": {
+                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                },
+                "^hover\\.expandAlias$": {
+                    "$ref": "#/definitions/Lua.hover.expandAlias"
+                },
+                "^nameStyle$": {
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^config$": {
+                            "$ref": "#/definitions/Lua.nameStyle.config"
+                        }
+                    },
+                    "properties": {},
+                    "type": "object"
+                },
+                "^nameStyle\\.config$": {
+                    "$ref": "#/definitions/Lua.nameStyle.config"
+                },
+                "^runtime\\.meta$": {
+                    "$ref": "#/definitions/Lua.runtime.meta"
+                },
+                "^runtime\\.plugin$": {
+                    "$ref": "#/definitions/Lua.runtime.plugin"
+                },
+                "^runtime\\.pluginArgs$": {
+                    "$ref": "#/definitions/Lua.runtime.pluginArgs"
+                },
+                "^spell$": {
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^dict$": {
+                            "$ref": "#/definitions/Lua.spell.dict"
+                        }
+                    },
+                    "properties": {},
+                    "type": "object"
+                },
+                "^spell\\.dict$": {
+                    "$ref": "#/definitions/Lua.spell.dict"
+                },
+                "^type\\.checkTableShape$": {
+                    "$ref": "#/definitions/Lua.type.checkTableShape"
                 },
                 "^type\\.inferParamType$": {
                     "$ref": "#/definitions/Lua.type.inferParamType"
@@ -3316,6 +3443,12 @@
                 },
                 "^type\\.maxUnionVariants$": {
                     "$ref": "#/definitions/Lua.type.maxUnionVariants"
+                },
+                "^workspace\\.checkThirdParty$": {
+                    "$ref": "#/definitions/Lua.workspace.checkThirdParty"
+                },
+                "^workspace\\.userThirdParty$": {
+                    "$ref": "#/definitions/Lua.workspace.userThirdParty"
                 }
             },
             "properties": {
@@ -3345,9 +3478,6 @@
                 },
                 "completion": {
                     "$ref": "#/properties/completion"
-                },
-                "completion.autoRequire": {
-                    "$ref": "#/definitions/Lua.completion.autoRequire"
                 },
                 "completion.callSnippet": {
                     "$ref": "#/definitions/Lua.completion.callSnippet"
@@ -3433,9 +3563,6 @@
                 "doc.regengine": {
                     "$ref": "#/definitions/Lua.doc.regengine"
                 },
-                "docScriptPath": {
-                    "$ref": "#/definitions/Lua.docScriptPath"
-                },
                 "format": {
                     "$ref": "#/properties/format"
                 },
@@ -3478,11 +3605,8 @@
                 "hover.enable": {
                     "$ref": "#/definitions/Lua.hover.enable"
                 },
-                "hover.enumsLimit": {
-                    "$ref": "#/definitions/Lua.hover.enumsLimit"
-                },
-                "hover.expandAlias": {
-                    "$ref": "#/definitions/Lua.hover.expandAlias"
+                "hover.maxTypes": {
+                    "$ref": "#/definitions/Lua.hover.maxTypes"
                 },
                 "hover.previewFields": {
                     "$ref": "#/definitions/Lua.hover.previewFields"
@@ -3514,12 +3638,6 @@
                 "misc.parameters": {
                     "$ref": "#/definitions/Lua.misc.parameters"
                 },
-                "nameStyle": {
-                    "$ref": "#/properties/nameStyle"
-                },
-                "nameStyle.config": {
-                    "$ref": "#/definitions/Lua.nameStyle.config"
-                },
                 "runtime": {
                     "$ref": "#/properties/runtime"
                 },
@@ -3535,9 +3653,6 @@
                 "runtime.libraryVersions": {
                     "$ref": "#/definitions/Lua.runtime.libraryVersions"
                 },
-                "runtime.meta": {
-                    "$ref": "#/definitions/Lua.runtime.meta"
-                },
                 "runtime.nonstandardSymbol": {
                     "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
                 },
@@ -3546,12 +3661,6 @@
                 },
                 "runtime.pathStrict": {
                     "$ref": "#/definitions/Lua.runtime.pathStrict"
-                },
-                "runtime.plugin": {
-                    "$ref": "#/definitions/Lua.runtime.plugin"
-                },
-                "runtime.pluginArgs": {
-                    "$ref": "#/definitions/Lua.runtime.pluginArgs"
                 },
                 "runtime.unicodeName": {
                     "$ref": "#/definitions/Lua.runtime.unicodeName"
@@ -3580,20 +3689,11 @@
                 "signatureHelp.enable": {
                     "$ref": "#/definitions/Lua.signatureHelp.enable"
                 },
-                "spell": {
-                    "$ref": "#/properties/spell"
-                },
-                "spell.dict": {
-                    "$ref": "#/definitions/Lua.spell.dict"
-                },
                 "type": {
                     "$ref": "#/properties/type"
                 },
                 "type.castNumberToInteger": {
                     "$ref": "#/definitions/Lua.type.castNumberToInteger"
-                },
-                "type.checkTableShape": {
-                    "$ref": "#/definitions/Lua.type.checkTableShape"
                 },
                 "type.weakNilCheck": {
                     "$ref": "#/definitions/Lua.type.weakNilCheck"
@@ -3618,9 +3718,6 @@
                 },
                 "workspace": {
                     "$ref": "#/properties/workspace"
-                },
-                "workspace.checkThirdParty": {
-                    "$ref": "#/definitions/Lua.workspace.checkThirdParty"
                 },
                 "workspace.dofileRoots": {
                     "$ref": "#/definitions/Lua.workspace.dofileRoots"
@@ -3648,9 +3745,6 @@
                 },
                 "workspace.useGitIgnore": {
                     "$ref": "#/definitions/Lua.workspace.useGitIgnore"
-                },
-                "workspace.userThirdParty": {
-                    "$ref": "#/definitions/Lua.workspace.userThirdParty"
                 }
             },
             "type": "object"
@@ -3821,10 +3915,13 @@
             "$ref": "#/definitions/Lua.hover.enable"
         },
         "^Lua\\.hover\\.enumsLimit$": {
-            "$ref": "#/definitions/Lua.hover.enumsLimit"
+            "$ref": "#/definitions/Lua.hover.maxTypes"
         },
         "^Lua\\.hover\\.expandAlias$": {
             "$ref": "#/definitions/Lua.hover.expandAlias"
+        },
+        "^Lua\\.hover\\.maxTypes$": {
+            "$ref": "#/definitions/Lua.hover.maxTypes"
         },
         "^Lua\\.hover\\.previewFields$": {
             "$ref": "#/definitions/Lua.hover.previewFields"
@@ -3857,7 +3954,14 @@
             "$ref": "#/definitions/Lua.misc.parameters"
         },
         "^Lua\\.nameStyle$": {
-            "$ref": "#/properties/nameStyle"
+            "additionalProperties": false,
+            "patternProperties": {
+                "^config$": {
+                    "$ref": "#/definitions/Lua.nameStyle.config"
+                }
+            },
+            "properties": {},
+            "type": "object"
         },
         "^Lua\\.nameStyle\\.config$": {
             "$ref": "#/definitions/Lua.nameStyle.config"
@@ -3923,7 +4027,14 @@
             "$ref": "#/definitions/Lua.signatureHelp.enable"
         },
         "^Lua\\.spell$": {
-            "$ref": "#/properties/spell"
+            "additionalProperties": false,
+            "patternProperties": {
+                "^dict$": {
+                    "$ref": "#/definitions/Lua.spell.dict"
+                }
+            },
+            "properties": {},
+            "type": "object"
         },
         "^Lua\\.spell\\.dict$": {
             "$ref": "#/definitions/Lua.spell.dict"
@@ -4006,11 +4117,61 @@
         "^\\[.+\\]$": {
             "$ref": "#/definitions/rule"
         },
+        "^completion\\.autoRequire$": {
+            "$ref": "#/definitions/Lua.completion.autoRequire"
+        },
         "^diagnostics\\.groupFileStatus$": {
             "$ref": "#/definitions/Lua.diagnostics.groupFileStatus"
         },
         "^diagnostics\\.groupSeverity$": {
             "$ref": "#/definitions/Lua.diagnostics.groupSeverity"
+        },
+        "^docScriptPath$": {
+            "$ref": "#/definitions/Lua.docScriptPath"
+        },
+        "^hover\\.enumsLimit$": {
+            "$ref": "#/definitions/Lua.hover.maxTypes"
+        },
+        "^hover\\.expandAlias$": {
+            "$ref": "#/definitions/Lua.hover.expandAlias"
+        },
+        "^nameStyle$": {
+            "additionalProperties": false,
+            "patternProperties": {
+                "^config$": {
+                    "$ref": "#/definitions/Lua.nameStyle.config"
+                }
+            },
+            "properties": {},
+            "type": "object"
+        },
+        "^nameStyle\\.config$": {
+            "$ref": "#/definitions/Lua.nameStyle.config"
+        },
+        "^runtime\\.meta$": {
+            "$ref": "#/definitions/Lua.runtime.meta"
+        },
+        "^runtime\\.plugin$": {
+            "$ref": "#/definitions/Lua.runtime.plugin"
+        },
+        "^runtime\\.pluginArgs$": {
+            "$ref": "#/definitions/Lua.runtime.pluginArgs"
+        },
+        "^spell$": {
+            "additionalProperties": false,
+            "patternProperties": {
+                "^dict$": {
+                    "$ref": "#/definitions/Lua.spell.dict"
+                }
+            },
+            "properties": {},
+            "type": "object"
+        },
+        "^spell\\.dict$": {
+            "$ref": "#/definitions/Lua.spell.dict"
+        },
+        "^type\\.checkTableShape$": {
+            "$ref": "#/definitions/Lua.type.checkTableShape"
         },
         "^type\\.inferParamType$": {
             "$ref": "#/definitions/Lua.type.inferParamType"
@@ -4020,6 +4181,12 @@
         },
         "^type\\.maxUnionVariants$": {
             "$ref": "#/definitions/Lua.type.maxUnionVariants"
+        },
+        "^workspace\\.checkThirdParty$": {
+            "$ref": "#/definitions/Lua.workspace.checkThirdParty"
+        },
+        "^workspace\\.userThirdParty$": {
+            "$ref": "#/definitions/Lua.workspace.userThirdParty"
         }
     },
     "properties": {
@@ -4073,10 +4240,12 @@
         },
         "completion": {
             "additionalProperties": false,
-            "properties": {
-                "autoRequire": {
+            "patternProperties": {
+                "^autoRequire$": {
                     "$ref": "#/definitions/Lua.completion.autoRequire"
-                },
+                }
+            },
+            "properties": {
                 "callSnippet": {
                     "$ref": "#/definitions/Lua.completion.callSnippet"
                 },
@@ -4106,9 +4275,6 @@
                 }
             },
             "type": "object"
-        },
-        "completion.autoRequire": {
-            "$ref": "#/definitions/Lua.completion.autoRequire"
         },
         "completion.callSnippet": {
             "$ref": "#/definitions/Lua.completion.callSnippet"
@@ -4259,9 +4425,6 @@
         "doc.regengine": {
             "$ref": "#/definitions/Lua.doc.regengine"
         },
-        "docScriptPath": {
-            "$ref": "#/definitions/Lua.docScriptPath"
-        },
         "format": {
             "additionalProperties": false,
             "properties": {
@@ -4336,15 +4499,20 @@
         },
         "hover": {
             "additionalProperties": false,
+            "patternProperties": {
+                "^enumsLimit$": {
+                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                },
+                "^expandAlias$": {
+                    "$ref": "#/definitions/Lua.hover.expandAlias"
+                }
+            },
             "properties": {
                 "enable": {
                     "$ref": "#/definitions/Lua.hover.enable"
                 },
-                "enumsLimit": {
-                    "$ref": "#/definitions/Lua.hover.enumsLimit"
-                },
-                "expandAlias": {
-                    "$ref": "#/definitions/Lua.hover.expandAlias"
+                "maxTypes": {
+                    "$ref": "#/definitions/Lua.hover.maxTypes"
                 },
                 "previewFields": {
                     "$ref": "#/definitions/Lua.hover.previewFields"
@@ -4364,11 +4532,8 @@
         "hover.enable": {
             "$ref": "#/definitions/Lua.hover.enable"
         },
-        "hover.enumsLimit": {
-            "$ref": "#/definitions/Lua.hover.enumsLimit"
-        },
-        "hover.expandAlias": {
-            "$ref": "#/definitions/Lua.hover.expandAlias"
+        "hover.maxTypes": {
+            "$ref": "#/definitions/Lua.hover.maxTypes"
         },
         "hover.previewFields": {
             "$ref": "#/definitions/Lua.hover.previewFields"
@@ -4418,20 +4583,19 @@
         "misc.parameters": {
             "$ref": "#/definitions/Lua.misc.parameters"
         },
-        "nameStyle": {
-            "additionalProperties": false,
-            "properties": {
-                "config": {
-                    "$ref": "#/definitions/Lua.nameStyle.config"
-                }
-            },
-            "type": "object"
-        },
-        "nameStyle.config": {
-            "$ref": "#/definitions/Lua.nameStyle.config"
-        },
         "runtime": {
             "additionalProperties": false,
+            "patternProperties": {
+                "^meta$": {
+                    "$ref": "#/definitions/Lua.runtime.meta"
+                },
+                "^plugin$": {
+                    "$ref": "#/definitions/Lua.runtime.plugin"
+                },
+                "^pluginArgs$": {
+                    "$ref": "#/definitions/Lua.runtime.pluginArgs"
+                }
+            },
             "properties": {
                 "builtin": {
                     "$ref": "#/definitions/Lua.runtime.builtin"
@@ -4445,9 +4609,6 @@
                 "libraryVersions": {
                     "$ref": "#/definitions/Lua.runtime.libraryVersions"
                 },
-                "meta": {
-                    "$ref": "#/definitions/Lua.runtime.meta"
-                },
                 "nonstandardSymbol": {
                     "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
                 },
@@ -4456,12 +4617,6 @@
                 },
                 "pathStrict": {
                     "$ref": "#/definitions/Lua.runtime.pathStrict"
-                },
-                "plugin": {
-                    "$ref": "#/definitions/Lua.runtime.plugin"
-                },
-                "pluginArgs": {
-                    "$ref": "#/definitions/Lua.runtime.pluginArgs"
                 },
                 "unicodeName": {
                     "$ref": "#/definitions/Lua.runtime.unicodeName"
@@ -4484,9 +4639,6 @@
         "runtime.libraryVersions": {
             "$ref": "#/definitions/Lua.runtime.libraryVersions"
         },
-        "runtime.meta": {
-            "$ref": "#/definitions/Lua.runtime.meta"
-        },
         "runtime.nonstandardSymbol": {
             "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
         },
@@ -4495,12 +4647,6 @@
         },
         "runtime.pathStrict": {
             "$ref": "#/definitions/Lua.runtime.pathStrict"
-        },
-        "runtime.plugin": {
-            "$ref": "#/definitions/Lua.runtime.plugin"
-        },
-        "runtime.pluginArgs": {
-            "$ref": "#/definitions/Lua.runtime.pluginArgs"
         },
         "runtime.unicodeName": {
             "$ref": "#/definitions/Lua.runtime.unicodeName"
@@ -4550,21 +4696,12 @@
         "signatureHelp.enable": {
             "$ref": "#/definitions/Lua.signatureHelp.enable"
         },
-        "spell": {
-            "additionalProperties": false,
-            "properties": {
-                "dict": {
-                    "$ref": "#/definitions/Lua.spell.dict"
-                }
-            },
-            "type": "object"
-        },
-        "spell.dict": {
-            "$ref": "#/definitions/Lua.spell.dict"
-        },
         "type": {
             "additionalProperties": false,
             "patternProperties": {
+                "^checkTableShape$": {
+                    "$ref": "#/definitions/Lua.type.checkTableShape"
+                },
                 "^inferParamType$": {
                     "$ref": "#/definitions/Lua.type.inferParamType"
                 },
@@ -4579,9 +4716,6 @@
                 "castNumberToInteger": {
                     "$ref": "#/definitions/Lua.type.castNumberToInteger"
                 },
-                "checkTableShape": {
-                    "$ref": "#/definitions/Lua.type.checkTableShape"
-                },
                 "weakNilCheck": {
                     "$ref": "#/definitions/Lua.type.weakNilCheck"
                 },
@@ -4593,9 +4727,6 @@
         },
         "type.castNumberToInteger": {
             "$ref": "#/definitions/Lua.type.castNumberToInteger"
-        },
-        "type.checkTableShape": {
-            "$ref": "#/definitions/Lua.type.checkTableShape"
         },
         "type.weakNilCheck": {
             "$ref": "#/definitions/Lua.type.weakNilCheck"
@@ -4635,10 +4766,15 @@
         },
         "workspace": {
             "additionalProperties": false,
-            "properties": {
-                "checkThirdParty": {
+            "patternProperties": {
+                "^checkThirdParty$": {
                     "$ref": "#/definitions/Lua.workspace.checkThirdParty"
                 },
+                "^userThirdParty$": {
+                    "$ref": "#/definitions/Lua.workspace.userThirdParty"
+                }
+            },
+            "properties": {
                 "dofileRoots": {
                     "$ref": "#/definitions/Lua.workspace.dofileRoots"
                 },
@@ -4665,15 +4801,9 @@
                 },
                 "useGitIgnore": {
                     "$ref": "#/definitions/Lua.workspace.useGitIgnore"
-                },
-                "userThirdParty": {
-                    "$ref": "#/definitions/Lua.workspace.userThirdParty"
                 }
             },
             "type": "object"
-        },
-        "workspace.checkThirdParty": {
-            "$ref": "#/definitions/Lua.workspace.checkThirdParty"
         },
         "workspace.dofileRoots": {
             "$ref": "#/definitions/Lua.workspace.dofileRoots"
@@ -4701,9 +4831,6 @@
         },
         "workspace.useGitIgnore": {
             "$ref": "#/definitions/Lua.workspace.useGitIgnore"
-        },
-        "workspace.userThirdParty": {
-            "$ref": "#/definitions/Lua.workspace.userThirdParty"
         }
     },
     "title": "LuaLS",
