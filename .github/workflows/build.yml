@@ -9,7 +9,6 @@ on:
       - master
       - main
       - '4.0.0'
-      - 'codex/v4-release'
     tags:
       - '*'
   pull_request:

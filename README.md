@@ -1,6 +1,6 @@
 # lua-language-server
 
-[LuaLS 4.0 migration guide](https://github.com/LuaLS/lua-language-server/blob/4.0.0/doc/v4/README.md) · [Extension packaging and release](https://github.com/LuaLS/vscode-lua/blob/codex/v4-release/package/README.md)
+[LuaLS 4.0 migration guide](https://github.com/LuaLS/lua-language-server/blob/4.0.0/doc/v4/README.md) · [Extension packaging and release](https://github.com/LuaLS/vscode-lua/blob/main/package/README.md)
 
 ![build](https://img.shields.io/github/actions/workflow/status/LuaLS/lua-language-server/.github%2Fworkflows%2Fbuild.yml)
 ![Version (including pre-releases)](https://img.shields.io/visual-studio-marketplace/v/sumneko.lua)
