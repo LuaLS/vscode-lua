@@ -32,5 +32,5 @@ export function activate(context: vscode.ExtensionContext) {
 }
 
 export function deactivate() {
-    languageserver.deactivate();
+    return languageserver.deactivate();
 }
