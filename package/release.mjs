@@ -62,22 +62,32 @@ function generate(version) {
     })
 }
 
-function sync(version, write) {
+function sync(version, destination, verify = false) {
     const changed = []
     for (const [file, value] of generate(version)) {
-        if (existsSync(file) && isDeepStrictEqual(value, json(file))) continue
+        if (destination !== root && file === 'package-lock.json') continue
+        const path = join(destination, file)
+        if (existsSync(path) && isDeepStrictEqual(value, json(path))) continue
         changed.push(file)
-        if (write) {
+        if (!verify) {
             const indent = file === 'package.json' || file === 'package-lock.json' ? '\t' : 4
-            writeFileSync(file, JSON.stringify(value, null, indent).replaceAll('\n', '\r\n') + '\r\n')
+            mkdirSync(dirname(path), { recursive: true })
+            writeFileSync(path, JSON.stringify(value, null, indent).replaceAll('\n', '\r\n') + '\r\n')
         }
     }
-    if (!changed.length) return
-    if (!write) throw new Error('Run npm run sync and review changes to ' + changed.join(', '))
-    console.log('Updated ' + changed.join(', '))
+    if (verify && changed.length) throw new Error('VSIX configuration mismatch: ' + changed.join(', '))
+    if (changed.length) console.log('Generated ' + changed.join(', '))
 }
 
-function pack(version, target) {
+function preview(version) {
+    return /^4\.0\.\d+$/.test(version)
+}
+
+function releaseTag(version) {
+    return 'v' + version + (preview(version) ? '-preview' : '')
+}
+
+function pack(version, target, extensionVersion) {
     if (!targets.includes(target)) throw new Error('Unsupported VSIX target: ' + target)
     const [platform, arch] = target.split('-')
     if (platform !== process.platform) throw new Error('Build on the target operating system')
@@ -89,8 +99,7 @@ function pack(version, target) {
     temporary('vsix-', stage => {
         const copy = name => cpSync(name, join(stage, name), { recursive: true })
         for (const name of [
-            'package.json', 'README.md', 'LICENSE', 'changelog.md', '.vscodeignore', 'images/logo.png',
-            'setting/schema.json', 'setting/schema-zh-cn.json',
+            'README.md', 'LICENSE', 'changelog.md', '.vscodeignore', 'images/logo.png',
             'server/main.lua', 'server/VERSION', 'server/LICENSE', 'server/changelog.md',
             'server/locale', 'server/script', 'server/meta/template', 'server/meta/spell',
             'server/bin/main.lua', host,
@@ -100,6 +109,7 @@ function pack(version, target) {
         for (const name of readdirSync(root)) {
             if (/^package\.nls(?:\.[\w-]+)?\.json$/.test(name)) copy(name)
         }
+        sync(extensionVersion, stage)
         if (process.platform === 'win32') {
             for (const dll of readdirSync('server/bin')) {
                 if (/^(?:msvcp|vcruntime|concrt)\d+(?:_\d+|_atomic_wait|_codecvt_ids|_threads)?\.dll$/i.test(dll)) {
@@ -125,7 +135,8 @@ function pack(version, target) {
         }
         npm('--prefix', join(stage, 'client'), 'prune', '--omit=dev', '--ignore-scripts', ...install)
         run(process.execPath, [process.env.npm_execpath, 'exec', '--offline', '--no', '--',
-            'vsce', 'package', '--no-dependencies', '-t', target, '-o', file], false, stage)
+            'vsce', 'package', '--no-dependencies', '-t', target, '-o', file,
+            ...(preview(extensionVersion) ? ['--pre-release'] : [])], false, stage)
     })
     console.log('VSIX: ' + file)
 }
@@ -133,12 +144,14 @@ function pack(version, target) {
 function release(version, publish) {
     const git = (...args) => run('git', args, true)
     const commit = git('rev-parse', 'HEAD')
-    const tag = 'v' + version
+    const tag = releaseTag(version)
     console.log('Extension commit ' + commit + ', tag ' + tag)
     if (!/^\d+\.\d+\.\d+$/.test(version)) {
         throw new Error('Marketplace releases require a stable server/VERSION. Use npm run package for a local build.')
     }
-    if (git('status', '--porcelain', '--untracked-files=no', '--ignore-submodules=untracked')) {
+    if (git('diff', '--cached', '--name-only')
+        || git('status', '--porcelain', '--untracked-files=no', '--ignore-submodules=untracked',
+            '--', '.', ':(exclude)client/3rd/vscode-lua-doc')) {
         throw new Error('Commit the reviewed changes and verify the submodule revisions first.')
     }
     if (git('ls-remote', '--tags', 'origin', 'refs/tags/' + tag)) {
@@ -155,20 +168,22 @@ function release(version, publish) {
 function main([command, ...args]) {
     const publish = command === 'release' && args.length === 1 && args[0] === '--publish'
     const target = command === 'package' && args.length === 2 && args[0] === '--target'
-    if (!['sync', 'package', 'release'].includes(command) || args.length && !publish && !target) {
-        throw new Error('Usage: npm run sync | npm run package [-- --target platform] | npm run release [-- --publish]')
+    const verify = command === 'verify' && args.length === 1
+    if (!verify && (!['sync', 'package', 'release'].includes(command) || args.length && !publish && !target)) {
+        throw new Error('Usage: npm run sync | npm run package [-- --target platform] | npm run release [-- --publish] | node package/release.mjs verify <directory>')
     }
     const version = read('server/VERSION').trim()
     const match = /^(\d+\.\d+\.\d+)(?:-[\w.-]+)?(?:\+[\w.-]+)?$/.exec(version)
     if (!match) throw new Error('Invalid server/VERSION')
     const tag = process.env.GITHUB_REF?.match(/^refs\/tags\/(.+)$/)?.[1]
-    if (tag && (version !== match[1] || tag.replace(/^v/, '') !== version)) {
-        throw new Error('Release tag ' + tag + ' does not match a stable server/VERSION: ' + version)
+    if (tag && (version !== match[1] || tag !== releaseTag(version))) {
+        throw new Error('Unexpected release tag ' + tag + ' for server/VERSION ' + version)
     }
     if (run(host, ['--version'], true) !== version) throw new Error('Server executable version mismatch')
     console.log('LuaLS ' + version + ', extension ' + match[1])
-    sync(match[1], command === 'sync')
-    if (command === 'package') pack(version, target ? args[1] : process.platform + '-' + process.arch)
+    if (verify) return sync(match[1], resolve(args[0]), true)
+    if (command === 'sync') sync(match[1], root)
+    if (command === 'package') pack(version, target ? args[1] : process.platform + '-' + process.arch, match[1])
     if (command === 'release') release(version, publish)
 }
 
