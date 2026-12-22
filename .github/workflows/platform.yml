@@ -1,0 +1,168 @@
+name: Platform build and release
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        required: true
+      platform:
+        type: string
+        required: true
+    secrets:
+      VSCE_TOKEN:
+        required: false
+      OVSX_TOKEN:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ${{ inputs.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actboy168/setup-luamake@master
+
+      - name: Build and test LuaLS
+        working-directory: server
+        run: luamake -platform ${{ inputs.platform }}
+
+      - name: Package extension
+        run: |
+          npm install -g @vscode/vsce
+          npm run package -- --target ${{ inputs.platform }}
+
+      - name: Test the server from the VSIX
+        shell: pwsh
+        run: |
+          $phase = 'Extract VSIX'
+          try {
+            $package = Get-Item -Path publish/*.vsix
+            $destination = Join-Path $env:RUNNER_TEMP 'verify-vsix'
+            [IO.Compression.ZipFile]::ExtractToDirectory($package.FullName, $destination)
+            $extension = Join-Path $destination 'extension'
+            $phase = 'Verify VSIX identity and release channel'
+            [xml]$manifest = Get-Content -LiteralPath (Join-Path $destination 'extension.vsixmanifest') -Raw
+            $metadata = $manifest.PackageManifest.Metadata
+            $identity = $metadata.Identity
+            $expected = (Get-Content 'server/VERSION' -Raw).Trim() -replace '[-+].*$', ''
+            $preview = $expected -match '^4\.0\.'
+            $marked = @($metadata.Properties.Property | Where-Object { $_.Id -eq 'Microsoft.VisualStudio.Code.PreRelease' -and $_.Value -eq 'true' }).Count -gt 0
+            if ($identity.Id -ne 'lua' -or $identity.Publisher -ne 'sumneko' -or $identity.Version -ne $expected -or $identity.TargetPlatform -ne '${{ inputs.platform }}' -or $marked -ne $preview) {
+              throw 'Unexpected extension identity, target, version or pre-release flag'
+            }
+            $phase = 'Verify generated settings, translations, schemas and changelogs'
+            node package/release.mjs verify $extension
+            if ($LASTEXITCODE -ne 0) { throw 'Generated files do not match the packaged extension' }
+            $phase = 'Check package contents'
+            foreach ($file in 'client/out/src/extension.js', 'client/webvue/build/index.html', 'setting/schema.json') {
+              if (!(Test-Path -LiteralPath (Join-Path $extension $file))) { throw "Missing $file" }
+            }
+            Set-Location -LiteralPath (Join-Path $extension 'server')
+            if ($IsWindows) {
+              $env:TEMP = $env:RUNNER_TEMP
+              $env:TMP = $env:RUNNER_TEMP
+              $binary = './bin/luals.exe'
+            } else {
+              $binary = './bin/luals'
+              chmod +x $binary
+            }
+            $phase = 'Start packaged LuaLS'
+            $version = & $binary --version
+            if ($LASTEXITCODE -ne 0 -or $version -ne (Get-Content VERSION -Raw).Trim()) {
+              throw "Unexpected version $version (exit $LASTEXITCODE)"
+            }
+            $phase = 'Test stdio completion'
+            $result = node (Join-Path $env:GITHUB_WORKSPACE 'server/test/lsp/stdio-completion.mjs') 2>&1
+            $result | Write-Output
+            if ($LASTEXITCODE -ne 0) { throw ($result -join ' ') }
+          } catch {
+            $message = $_.Exception.Message -replace '[\r\n]+', ' '
+            Write-Output "::error title=$($phase)::$($message.Substring(0, [Math]::Min(1200, $message.Length)))"
+            throw
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vscode-lua-${{ inputs.platform }}
+          path: publish/*.vsix
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: compile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      PLATFORM: ${{ inputs.platform }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vscode-lua-${{ inputs.platform }}
+          path: publish
+
+      - name: Check platform package
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          version="${version%-preview}"
+          file="publish/vscode-lua-$version-$PLATFORM.vsix"
+          test -s "$file"
+          echo "VSIX=$file" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub release asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          preview=false
+          flags=(--verify-tag --generate-notes)
+          if [[ "$tag" == *-preview ]]; then
+            preview=true
+            flags+=(--prerelease --latest=false)
+          fi
+          if ! gh release view "$tag" --json tagName > /dev/null; then
+            gh release create "$tag" "${flags[@]}" || gh release view "$tag" --json tagName
+          fi
+          state=$(gh release view "$tag" --json isDraft,isPrerelease --jq '[.isDraft, .isPrerelease] | @tsv')
+          [[ "$state" == $'false\t'"$preview" ]]
+          if ! gh release upload "$tag" "$VSIX"; then
+            gh release download "$tag" --pattern "${VSIX##*/}" --dir publish --clobber
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install publishing tools
+        shell: bash
+        run: |
+          npm install -g @vscode/vsce
+          if [[ "$GITHUB_REF_NAME" != *-preview ]]; then npm install -g ovsx; fi
+
+      - name: Publish to Visual Studio Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_TOKEN }}
+        shell: bash
+        run: |
+          flags=(--skip-duplicate)
+          if [[ "$GITHUB_REF_NAME" == *-preview ]]; then flags+=(--pre-release); fi
+          vsce publish "${flags[@]}" --packagePath "$VSIX"
+
+      - name: Publish to Open VSX
+        if: "!endsWith(github.ref_name, '-preview')"
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_TOKEN }}
+        run: ovsx publish --skip-duplicate --packagePath "$VSIX"
