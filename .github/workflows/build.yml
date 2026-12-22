@@ -26,7 +26,6 @@ jobs:
           - { os: ubuntu-22.04,     platform: linux-x64    }
           - { os: ubuntu-24.04-arm, platform: linux-arm64  }
           - { os: macos-15-intel,   platform: darwin-x64   }
-          - { os: macos-15,         platform: darwin-arm64 }
           - { os: windows-latest,   platform: win32-x64    }
     runs-on: ${{ matrix.os }}
     steps:
@@ -106,7 +105,9 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: >-
+      ${{ !cancelled() && startsWith(github.ref, 'refs/tags/') &&
+      (needs.compile.result == 'success' || endsWith(github.ref_name, '-preview')) }}
     needs: compile
     runs-on: ubuntu-latest
     permissions:
@@ -127,9 +128,24 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           version="${version%-preview}"
+          count=0
           for platform in linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64; do
-            test -s "publish/vscode-lua-$version-$platform.vsix"
+            file="publish/vscode-lua-$version-$platform.vsix"
+            if [[ -s "$file" ]]; then
+              count=$((count + 1))
+            elif [[ "$GITHUB_REF_NAME" == *-preview ]]; then
+              echo "::warning::No verified preview package for $platform"
+            else
+              echo "::error::Missing $file"
+              exit 1
+            fi
           done
+          shopt -s nullglob
+          packages=(publish/*.vsix)
+          if (( count == 0 || count != ${#packages[@]} )); then
+            echo "::error::Empty or unexpected release package list"
+            exit 1
+          fi
           npm install -g @vscode/vsce
           if [[ "$GITHUB_REF_NAME" != *-preview ]]; then npm install -g ovsx; fi
 
