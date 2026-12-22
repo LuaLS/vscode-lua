@@ -23,18 +23,18 @@
             "type": "string"
         },
         "Lua.codeLens.enable": {
-            "default": false,
+            "default": true,
             "description": "Enable CodeLens.",
             "type": "boolean"
         },
         "Lua.codeLens.metaprogram": {
             "default": true,
-            "description": "Show cumulative CPU and wall time for metaprograms in CodeLens.",
+            "description": "Show metaprogram execution counts, CPU time and wall time in CodeLens.",
             "type": "boolean"
         },
         "Lua.completion.autoRequire": {
             "default": true,
-            "description": "Automatic imports are unavailable in this preview. Type `require` to complete module paths.",
+            "description": "(Not yet restored) Automatic imports are unavailable. Type `require` to complete module paths.",
             "doNotSuggest": true,
             "type": "boolean"
         },
@@ -140,6 +140,7 @@
                             "doc-missing-global",
                             "doc-missing-local-export",
                             "doc-type-argument-count",
+                            "doc-type-argument-mismatch",
                             "doc-undefined-class",
                             "doc-undefined-name",
                             "doc-undefined-param",
@@ -315,8 +316,8 @@
             },
             "default": {},
             "deprecated": true,
-            "deprecationMessage": "Set which files to check for each group. `Fallback` uses the individual rule.",
-            "description": "Set which files to check for each group. `Fallback` uses the individual rule.",
+            "deprecationMessage": "(Deprecated) Set the file scope by diagnostic group. Existing settings still work. Use `diagnostics.neededFileStatus` for individual rules.",
+            "description": "(Deprecated) Set the file scope by diagnostic group. Existing settings still work. Use `diagnostics.neededFileStatus` for individual rules.",
             "doNotSuggest": true,
             "title": "groupFileStatus",
             "type": "object"
@@ -341,8 +342,8 @@
             },
             "default": {},
             "deprecated": true,
-            "deprecationMessage": "Set severity by diagnostic group. `Fallback` uses the individual rule.",
-            "description": "Set severity by diagnostic group. `Fallback` uses the individual rule.",
+            "deprecationMessage": "(Deprecated) Set severity by diagnostic group. Existing settings still work. Use `diagnostics.severity` for individual rules.",
+            "description": "(Deprecated) Set severity by diagnostic group. Existing settings still work. Use `diagnostics.severity` for individual rules.",
             "doNotSuggest": true,
             "title": "groupSeverity",
             "type": "object"
@@ -397,7 +398,7 @@
                 ]
             },
             "default": {},
-            "description": "Set which files to check for each diagnostic. Append `!` to override the group setting.",
+            "description": "Set which files to check for each diagnostic. Append `!` to override a group setting at the same level (for compatibility only). Use wildcards like `type-*` in new settings.",
             "properties": {
                 "ambiguity-1": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
@@ -457,6 +458,9 @@
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "doc-type-argument-count": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "doc-type-argument-mismatch": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "doc-undefined-class": {
@@ -632,7 +636,7 @@
                 ]
             },
             "default": {},
-            "description": "Set severity by diagnostic code. Append `!` to override the group setting.",
+            "description": "Set severity by diagnostic code. Append `!` to override a group setting at the same level (for compatibility only). Use wildcards like `type-*` in new settings.",
             "properties": {
                 "ambiguity-1": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
@@ -692,6 +696,9 @@
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "doc-type-argument-count": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "doc-type-argument-mismatch": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "doc-undefined-class": {
@@ -918,8 +925,8 @@
         "Lua.docScriptPath": {
             "default": "",
             "deprecated": true,
-            "deprecationMessage": "Compatibility only. V4 does not run documentation scripts. Use --doc to export doc.json for post-processing.",
-            "description": "Compatibility only. V4 does not run documentation scripts. Use --doc to export doc.json for post-processing.",
+            "deprecationMessage": "(Deprecated) V4 no longer runs documentation scripts. Use `--doc` to export `doc.json` for post-processing.",
+            "description": "(Deprecated) V4 no longer runs documentation scripts. Use `--doc` to export `doc.json` for post-processing.",
             "doNotSuggest": true,
             "type": "string"
         },
@@ -965,7 +972,7 @@
             "type": "boolean"
         },
         "Lua.hint.enable": {
-            "default": false,
+            "default": true,
             "description": "Show inlay hints.",
             "type": "boolean"
         },
@@ -1009,11 +1016,17 @@
             "description": "Show information on hover.",
             "type": "boolean"
         },
+        "Lua.hover.enumsLimit": {
+            "default": 10,
+            "description": "(Deprecated) Use `hover.maxTypes` to limit the number of types shown on hover.",
+            "doNotSuggest": true,
+            "type": "integer"
+        },
         "Lua.hover.expandAlias": {
             "default": true,
             "deprecated": true,
-            "deprecationMessage": "Type aliases expand on demand. This setting has no effect in V4.",
-            "description": "Type aliases expand on demand. This setting has no effect in V4.",
+            "deprecationMessage": "(Deprecated) Expand aliases on demand in hovers. This switch has no effect.",
+            "description": "(Deprecated) Expand aliases on demand in hovers. This switch has no effect.",
             "doNotSuggest": true,
             "type": "boolean"
         },
@@ -1043,8 +1056,8 @@
             "type": "integer"
         },
         "Lua.language.completeAnnotation": {
-            "default": true,
-            "description": "Complete annotations while typing.",
+            "default": false,
+            "description": "Continue the current Lua annotation or documentation comment prefix when you press Enter.",
             "type": "boolean"
         },
         "Lua.language.fixIndent": {
@@ -1094,7 +1107,7 @@
                 ]
             },
             "default": {},
-            "description": "Naming checks are unavailable in this preview. LuaLS ignores these rules.",
+            "description": "(Not yet restored) Naming checks are unavailable. LuaLS ignores these rules.",
             "doNotSuggest": true,
             "title": "config",
             "type": "object"
@@ -1519,8 +1532,8 @@
         "Lua.runtime.meta": {
             "default": "${version} ${language} ${encoding}",
             "deprecated": true,
-            "deprecationMessage": "V4 names the generated library folders. Set the root directory with --meta-path.",
-            "description": "V4 names the generated library folders. Set the root directory with --meta-path.",
+            "deprecationMessage": "(Deprecated) V4 names the generated library folders automatically. Set the root directory with `--meta-path`.",
+            "description": "(Deprecated) V4 names the generated library folders automatically. Set the root directory with `--meta-path`.",
             "doNotSuggest": true,
             "type": "string"
         },
@@ -1670,8 +1683,8 @@
                 }
             ],
             "deprecated": true,
-            "deprecationMessage": "Retained for compatibility. V4 does not load plugins.",
-            "description": "Retained for compatibility. V4 does not load plugins.",
+            "deprecationMessage": "(Deprecated) V4 no longer loads plugins.",
+            "description": "(Deprecated) V4 no longer loads plugins.",
             "doNotSuggest": true,
             "type": [
                 "string",
@@ -1694,8 +1707,8 @@
                 }
             ],
             "deprecated": true,
-            "deprecationMessage": "Legacy plugin arguments. V4 ignores this setting.",
-            "description": "Legacy plugin arguments. V4 ignores this setting.",
+            "deprecationMessage": "(Deprecated) V4 ignores plugin arguments because it no longer loads plugins.",
+            "description": "(Deprecated) V4 ignores plugin arguments because it no longer loads plugins.",
             "doNotSuggest": true,
             "type": [
                 "array",
@@ -1708,7 +1721,7 @@
             "type": "boolean"
         },
         "Lua.runtime.version": {
-            "default": "Lua 5.4",
+            "default": "Lua 5.5",
             "description": "Lua version for the project workspace.",
             "enum": [
                 "Lua 5.1",
@@ -1747,7 +1760,7 @@
         },
         "Lua.spell.dict": {
             "default": [],
-            "description": "The spelling check is unavailable in this preview. LuaLS ignores this word list.",
+            "description": "(Not yet restored) Spell checking is unavailable. LuaLS ignores this word list.",
             "doNotSuggest": true,
             "items": {
                 "type": "string"
@@ -1762,32 +1775,32 @@
         "Lua.type.checkTableShape": {
             "default": false,
             "deprecated": true,
-            "deprecationMessage": "V4 ignores this setting. Use a record or a class marked `shape` to match fields.",
-            "description": "V4 ignores this setting. Use a record or a class marked `shape` to match fields.",
+            "deprecationMessage": "(Deprecated) Use a record or a class marked `shape` to match fields.",
+            "description": "(Deprecated) Use a record or a class marked `shape` to match fields.",
             "doNotSuggest": true,
             "type": "boolean"
         },
         "Lua.type.inferParamType": {
             "default": false,
             "deprecated": true,
-            "deprecationMessage": "Parameter inference is automatic. This setting has no effect in V4.",
-            "description": "Parameter inference is automatic. This setting has no effect in V4.",
+            "deprecationMessage": "(Deprecated) V4 infers parameter types automatically. This switch has no effect.",
+            "description": "(Deprecated) V4 infers parameter types automatically. This switch has no effect.",
             "doNotSuggest": true,
             "type": "boolean"
         },
         "Lua.type.inferTableSize": {
             "default": 10,
             "deprecated": true,
-            "deprecationMessage": "LuaLS manages the inference budget automatically. This legacy setting has no effect.",
-            "description": "LuaLS manages the inference budget automatically. This legacy setting has no effect.",
+            "deprecationMessage": "(Deprecated) V4 manages the table inference budget automatically and ignores this setting.",
+            "description": "(Deprecated) V4 manages the table inference budget automatically and ignores this setting.",
             "doNotSuggest": true,
             "type": "integer"
         },
         "Lua.type.maxUnionVariants": {
             "default": 0,
             "deprecated": true,
-            "deprecationMessage": "LuaLS manages the inference budget automatically. This legacy setting has no effect.",
-            "description": "LuaLS manages the inference budget automatically. This legacy setting has no effect.",
+            "deprecationMessage": "(Deprecated) V4 manages the union inference budget automatically and ignores this setting.",
+            "description": "(Deprecated) V4 manages the union inference budget automatically and ignores this setting.",
             "doNotSuggest": true,
             "type": "integer"
         },
@@ -1885,8 +1898,8 @@
                 }
             ],
             "deprecated": true,
-            "deprecationMessage": "Compatibility only. V4 does not detect third-party libraries automatically. Add library paths to workspace.library.",
-            "description": "Compatibility only. V4 does not detect third-party libraries automatically. Add library paths to workspace.library.",
+            "deprecationMessage": "(Deprecated) V4 no longer detects third-party libraries automatically. Add library paths to `workspace.library`.",
+            "description": "(Deprecated) V4 no longer detects third-party libraries automatically. Add library paths to `workspace.library`.",
             "doNotSuggest": true,
             "type": [
                 "string",
@@ -1958,8 +1971,8 @@
         "Lua.workspace.userThirdParty": {
             "default": [],
             "deprecated": true,
-            "deprecationMessage": "Compatibility only. V4 does not scan third-party settings directories. Add library paths to workspace.library.",
-            "description": "Compatibility only. V4 does not scan third-party settings directories. Add library paths to workspace.library.",
+            "deprecationMessage": "(Deprecated) V4 no longer scans third-party configuration directories. Add library paths to `workspace.library`.",
+            "description": "(Deprecated) V4 no longer scans third-party configuration directories. Add library paths to `workspace.library`.",
             "doNotSuggest": true,
             "items": {
                 "type": "string"
@@ -1985,7 +1998,7 @@
                             "$ref": "#/definitions/Lua.docScriptPath"
                         },
                         "^hover\\.enumsLimit$": {
-                            "$ref": "#/definitions/Lua.hover.maxTypes"
+                            "$ref": "#/definitions/Lua.hover.enumsLimit"
                         },
                         "^hover\\.expandAlias$": {
                             "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -2496,7 +2509,7 @@
                     "$ref": "#/definitions/Lua.hover.enable"
                 },
                 "^Lua\\.hover\\.enumsLimit$": {
-                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                    "$ref": "#/definitions/Lua.hover.enumsLimit"
                 },
                 "^Lua\\.hover\\.expandAlias$": {
                     "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -2696,7 +2709,7 @@
                     "$ref": "#/definitions/Lua.docScriptPath"
                 },
                 "^hover\\.enumsLimit$": {
-                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                    "$ref": "#/definitions/Lua.hover.enumsLimit"
                 },
                 "^hover\\.expandAlias$": {
                     "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -3064,7 +3077,7 @@
                     "additionalProperties": false,
                     "patternProperties": {
                         "^enumsLimit$": {
-                            "$ref": "#/definitions/Lua.hover.maxTypes"
+                            "$ref": "#/definitions/Lua.hover.enumsLimit"
                         },
                         "^expandAlias$": {
                             "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -3392,7 +3405,7 @@
                     "$ref": "#/definitions/Lua.docScriptPath"
                 },
                 "^hover\\.enumsLimit$": {
-                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                    "$ref": "#/definitions/Lua.hover.enumsLimit"
                 },
                 "^hover\\.expandAlias$": {
                     "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -3915,7 +3928,7 @@
             "$ref": "#/definitions/Lua.hover.enable"
         },
         "^Lua\\.hover\\.enumsLimit$": {
-            "$ref": "#/definitions/Lua.hover.maxTypes"
+            "$ref": "#/definitions/Lua.hover.enumsLimit"
         },
         "^Lua\\.hover\\.expandAlias$": {
             "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -4130,7 +4143,7 @@
             "$ref": "#/definitions/Lua.docScriptPath"
         },
         "^hover\\.enumsLimit$": {
-            "$ref": "#/definitions/Lua.hover.maxTypes"
+            "$ref": "#/definitions/Lua.hover.enumsLimit"
         },
         "^hover\\.expandAlias$": {
             "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -4501,7 +4514,7 @@
             "additionalProperties": false,
             "patternProperties": {
                 "^enumsLimit$": {
-                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                    "$ref": "#/definitions/Lua.hover.enumsLimit"
                 },
                 "^expandAlias$": {
                     "$ref": "#/definitions/Lua.hover.expandAlias"

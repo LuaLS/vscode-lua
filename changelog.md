@@ -1,9 +1,41 @@
 # Changelog
 
+## 4.0.1 (Preview)
+`2026-12-22`
+
+### Maybe types
+
+A `~` after a type means LuaLS is making a guess.
+
+```lua
+local function parseHex(s)
+    local digits = s:sub(2)        -- s: string~
+    local n = tonumber(digits, 16) -- n: integer | nil~
+    return n
+end
+```
+
+You get string completions and parameter hints for `s`. A table with its own `sub` method still works. LuaLS can also guess a class from a unique method name.
+
+For `n`, only `nil` is a guess. You can use `n` as an integer without a warning. Other type checks still apply. Conversion can still fail at runtime.
+
+[Using `~` in your own annotations](https://github.com/LuaLS/lua-language-server/blob/main/doc/v4/type-system.en.md#inferred-hints)
+
+### Other changes
+
+* `BREAKING` In metaprogramming aliases, replace `c` with `lua`. You can use `T` directly instead of `lua.args.T`.
+* `CHANGED` Lua 5.5 is now the default. Set `Lua.runtime.version` if you use another version.
+* `CHANGED` CodeLens and inlay hints are on by default. Turn on `Lua.language.completeAnnotation` to continue doc comments on Enter.
+* `CHANGED` Warnings now cover unopened files. Standard library version warnings now use `version-mismatch`.
+* `CHANGED` Type guards treat classes as tables by default. For native handles, inherit from `userdata`.
+* `NEW` LuaLS infers array types from appends. Checking a saved result can narrow the original argument.
+* `NEW` Mark table parameters `(readonly)` to catch writes. Expand the hover to see `(readonly)` and `(deferred)`.
+* `FIX` Fixed false warnings and bugs in hover, completion, navigation and workspace diagnostics.
+
 ## 4.0.0 (Preview)
 `2026-12-21`
 
-I rewrote LuaLS. Here are a few things to try.
+LuaLS has been rewritten.
 
 * `NEW` Keep your server and client in one folder. Give each its own globals, types and Lua version.
 * `NEW` The new type system tracks field types after nil checks and infers parameter types for more callbacks.

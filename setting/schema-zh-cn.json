@@ -23,18 +23,18 @@
             "type": "string"
         },
         "Lua.codeLens.enable": {
-            "default": false,
+            "default": true,
             "description": "启用 CodeLens。",
             "type": "boolean"
         },
         "Lua.codeLens.metaprogram": {
             "default": true,
-            "description": "在 CodeLens 中显示元编程累计 CPU 时间和墙钟时间。",
+            "description": "在 CodeLens 中显示元编程的执行次数、CPU 耗时和真实时间。",
             "type": "boolean"
         },
         "Lua.completion.autoRequire": {
             "default": true,
-            "description": "当前预览版暂不自动导入。输入 `require` 后仍可补全模块路径。",
+            "description": "（尚未恢复）暂不自动导入。输入 `require` 后仍可补全模块路径。",
             "doNotSuggest": true,
             "type": "boolean"
         },
@@ -140,6 +140,7 @@
                             "doc-missing-global",
                             "doc-missing-local-export",
                             "doc-type-argument-count",
+                            "doc-type-argument-mismatch",
                             "doc-undefined-class",
                             "doc-undefined-name",
                             "doc-undefined-param",
@@ -315,8 +316,8 @@
             },
             "default": {},
             "deprecated": true,
-            "deprecationMessage": "按分组设置检查范围。`Fallback` 使用各条诊断的设置。",
-            "description": "按分组设置检查范围。`Fallback` 使用各条诊断的设置。",
+            "deprecationMessage": "（废弃）按诊断组设置检查范围。旧配置仍有效，建议改用 `diagnostics.neededFileStatus`。",
+            "description": "（废弃）按诊断组设置检查范围。旧配置仍有效，建议改用 `diagnostics.neededFileStatus`。",
             "doNotSuggest": true,
             "title": "groupFileStatus",
             "type": "object"
@@ -341,8 +342,8 @@
             },
             "default": {},
             "deprecated": true,
-            "deprecationMessage": "按分组设置严重程度。`Fallback` 使用各条诊断的设置。",
-            "description": "按分组设置严重程度。`Fallback` 使用各条诊断的设置。",
+            "deprecationMessage": "（废弃）按诊断组设置严重程度。旧配置仍有效，建议改用 `diagnostics.severity`。",
+            "description": "（废弃）按诊断组设置严重程度。旧配置仍有效，建议改用 `diagnostics.severity`。",
             "doNotSuggest": true,
             "title": "groupSeverity",
             "type": "object"
@@ -397,7 +398,7 @@
                 ]
             },
             "default": {},
-            "description": "按诊断代码设置检查范围。在值末尾加 `!` 可覆盖分组设置。",
+            "description": "按诊断代码设置检查范围。在值末尾加 `!` 可覆盖同一层的分组设置（仅为兼容旧版，新配置建议用 `type-*` 等通配符）。",
             "properties": {
                 "ambiguity-1": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
@@ -457,6 +458,9 @@
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "doc-type-argument-count": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "doc-type-argument-mismatch": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "doc-undefined-class": {
@@ -632,7 +636,7 @@
                 ]
             },
             "default": {},
-            "description": "按诊断代码设置严重程度。在值末尾加 `!` 可覆盖分组设置。",
+            "description": "按诊断代码设置严重程度。在值末尾加 `!` 可覆盖同一层的分组设置（仅为兼容旧版，新配置建议用 `type-*` 等通配符）。",
             "properties": {
                 "ambiguity-1": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
@@ -692,6 +696,9 @@
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "doc-type-argument-count": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "doc-type-argument-mismatch": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "doc-undefined-class": {
@@ -918,8 +925,8 @@
         "Lua.docScriptPath": {
             "default": "",
             "deprecated": true,
-            "deprecationMessage": "仅兼容旧配置。V4 不执行文档脚本，可用 --doc 导出 doc.json 后自行处理。",
-            "description": "仅兼容旧配置。V4 不执行文档脚本，可用 --doc 导出 doc.json 后自行处理。",
+            "deprecationMessage": "（废弃）V4 不再执行文档脚本。可用 `--doc` 导出 `doc.json` 后自行处理。",
+            "description": "（废弃）V4 不再执行文档脚本。可用 `--doc` 导出 `doc.json` 后自行处理。",
             "doNotSuggest": true,
             "type": "string"
         },
@@ -965,7 +972,7 @@
             "type": "boolean"
         },
         "Lua.hint.enable": {
-            "default": false,
+            "default": true,
             "description": "启用行内提示。",
             "type": "boolean"
         },
@@ -1009,11 +1016,17 @@
             "description": "启用悬浮提示。",
             "type": "boolean"
         },
+        "Lua.hover.enumsLimit": {
+            "default": 10,
+            "description": "（废弃）请改用 `hover.maxTypes` 设置悬浮提示中显示的类型数上限。",
+            "doNotSuggest": true,
+            "type": "integer"
+        },
         "Lua.hover.expandAlias": {
             "default": true,
             "deprecated": true,
-            "deprecationMessage": "别名按需展开。此设置在 V4 中不再生效。",
-            "description": "别名按需展开。此设置在 V4 中不再生效。",
+            "deprecationMessage": "（废弃）悬浮提示中的别名可以按需展开，此开关不再生效。",
+            "description": "（废弃）悬浮提示中的别名可以按需展开，此开关不再生效。",
             "doNotSuggest": true,
             "type": "boolean"
         },
@@ -1043,8 +1056,8 @@
             "type": "integer"
         },
         "Lua.language.completeAnnotation": {
-            "default": true,
-            "description": "输入时补全注解。",
+            "default": false,
+            "description": "在 Lua 注解或文档注释中按回车时，自动续写当前行的前缀。",
             "type": "boolean"
         },
         "Lua.language.fixIndent": {
@@ -1094,7 +1107,7 @@
                 ]
             },
             "default": {},
-            "description": "当前预览版暂不检查命名风格，不读取这些规则。",
+            "description": "（尚未恢复）暂不检查命名风格，保留的规则不会生效。",
             "doNotSuggest": true,
             "title": "config",
             "type": "object"
@@ -1519,8 +1532,8 @@
         "Lua.runtime.meta": {
             "default": "${version} ${language} ${encoding}",
             "deprecated": true,
-            "deprecationMessage": "V4 自动命名标准库子目录。可用 --meta-path 指定生成根目录。",
-            "description": "V4 自动命名标准库子目录。可用 --meta-path 指定生成根目录。",
+            "deprecationMessage": "（废弃）V4 自动命名标准库子目录。可用 `--meta-path` 指定生成根目录。",
+            "description": "（废弃）V4 自动命名标准库子目录。可用 `--meta-path` 指定生成根目录。",
             "doNotSuggest": true,
             "type": "string"
         },
@@ -1670,8 +1683,8 @@
                 }
             ],
             "deprecated": true,
-            "deprecationMessage": "为兼容旧配置保留。V4 不加载插件。",
-            "description": "为兼容旧配置保留。V4 不加载插件。",
+            "deprecationMessage": "（废弃）V4 不再加载插件。",
+            "description": "（废弃）V4 不再加载插件。",
             "doNotSuggest": true,
             "type": [
                 "string",
@@ -1694,8 +1707,8 @@
                 }
             ],
             "deprecated": true,
-            "deprecationMessage": "旧版插件参数。V4 忽略此项。",
-            "description": "旧版插件参数。V4 忽略此项。",
+            "deprecationMessage": "（废弃）V4 不再加载插件，忽略此参数。",
+            "description": "（废弃）V4 不再加载插件，忽略此参数。",
             "doNotSuggest": true,
             "type": [
                 "array",
@@ -1708,7 +1721,7 @@
             "type": "boolean"
         },
         "Lua.runtime.version": {
-            "default": "Lua 5.4",
+            "default": "Lua 5.5",
             "description": "项目工作区使用的 Lua 版本。",
             "enum": [
                 "Lua 5.1",
@@ -1747,7 +1760,7 @@
         },
         "Lua.spell.dict": {
             "default": [],
-            "description": "当前预览版暂不检查拼写，不读取此词典。",
+            "description": "（尚未恢复）暂不检查拼写，保留的词典不会生效。",
             "doNotSuggest": true,
             "items": {
                 "type": "string"
@@ -1762,32 +1775,32 @@
         "Lua.type.checkTableShape": {
             "default": false,
             "deprecated": true,
-            "deprecationMessage": "V4 忽略此项。需要按字段匹配时，使用记录类型或带 `shape` 标记的类。",
-            "description": "V4 忽略此项。需要按字段匹配时，使用记录类型或带 `shape` 标记的类。",
+            "deprecationMessage": "（废弃）需要按字段匹配时，请使用记录类型或带 `shape` 标记的类。",
+            "description": "（废弃）需要按字段匹配时，请使用记录类型或带 `shape` 标记的类。",
             "doNotSuggest": true,
             "type": "boolean"
         },
         "Lua.type.inferParamType": {
             "default": false,
             "deprecated": true,
-            "deprecationMessage": "参数类型已自动推断。此设置在 V4 中不再生效。",
-            "description": "参数类型已自动推断。此设置在 V4 中不再生效。",
+            "deprecationMessage": "（废弃）V4 自动推断参数类型，此开关不再生效。",
+            "description": "（废弃）V4 自动推断参数类型，此开关不再生效。",
             "doNotSuggest": true,
             "type": "boolean"
         },
         "Lua.type.inferTableSize": {
             "default": 10,
             "deprecated": true,
-            "deprecationMessage": "推断预算由 LuaLS 统一管理，旧设置不再生效。",
-            "description": "推断预算由 LuaLS 统一管理，旧设置不再生效。",
+            "deprecationMessage": "（废弃）V4 自动管理表类型的推断预算，忽略此项。",
+            "description": "（废弃）V4 自动管理表类型的推断预算，忽略此项。",
             "doNotSuggest": true,
             "type": "integer"
         },
         "Lua.type.maxUnionVariants": {
             "default": 0,
             "deprecated": true,
-            "deprecationMessage": "推断预算由 LuaLS 统一管理，旧设置不再生效。",
-            "description": "推断预算由 LuaLS 统一管理，旧设置不再生效。",
+            "deprecationMessage": "（废弃）V4 自动管理联合类型的推断预算，忽略此项。",
+            "description": "（废弃）V4 自动管理联合类型的推断预算，忽略此项。",
             "doNotSuggest": true,
             "type": "integer"
         },
@@ -1885,8 +1898,8 @@
                 }
             ],
             "deprecated": true,
-            "deprecationMessage": "仅兼容旧配置。V4 不自动检测第三方库，请通过 workspace.library 添加库目录。",
-            "description": "仅兼容旧配置。V4 不自动检测第三方库，请通过 workspace.library 添加库目录。",
+            "deprecationMessage": "（废弃）V4 不再自动检测第三方库。请通过 `workspace.library` 添加库目录。",
+            "description": "（废弃）V4 不再自动检测第三方库。请通过 `workspace.library` 添加库目录。",
             "doNotSuggest": true,
             "type": [
                 "string",
@@ -1958,8 +1971,8 @@
         "Lua.workspace.userThirdParty": {
             "default": [],
             "deprecated": true,
-            "deprecationMessage": "仅兼容旧配置。V4 不扫描第三方配置目录，请通过 workspace.library 添加库目录。",
-            "description": "仅兼容旧配置。V4 不扫描第三方配置目录，请通过 workspace.library 添加库目录。",
+            "deprecationMessage": "（废弃）V4 不再扫描第三方配置目录。请通过 `workspace.library` 添加库目录。",
+            "description": "（废弃）V4 不再扫描第三方配置目录。请通过 `workspace.library` 添加库目录。",
             "doNotSuggest": true,
             "items": {
                 "type": "string"
@@ -1985,7 +1998,7 @@
                             "$ref": "#/definitions/Lua.docScriptPath"
                         },
                         "^hover\\.enumsLimit$": {
-                            "$ref": "#/definitions/Lua.hover.maxTypes"
+                            "$ref": "#/definitions/Lua.hover.enumsLimit"
                         },
                         "^hover\\.expandAlias$": {
                             "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -2496,7 +2509,7 @@
                     "$ref": "#/definitions/Lua.hover.enable"
                 },
                 "^Lua\\.hover\\.enumsLimit$": {
-                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                    "$ref": "#/definitions/Lua.hover.enumsLimit"
                 },
                 "^Lua\\.hover\\.expandAlias$": {
                     "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -2696,7 +2709,7 @@
                     "$ref": "#/definitions/Lua.docScriptPath"
                 },
                 "^hover\\.enumsLimit$": {
-                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                    "$ref": "#/definitions/Lua.hover.enumsLimit"
                 },
                 "^hover\\.expandAlias$": {
                     "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -3064,7 +3077,7 @@
                     "additionalProperties": false,
                     "patternProperties": {
                         "^enumsLimit$": {
-                            "$ref": "#/definitions/Lua.hover.maxTypes"
+                            "$ref": "#/definitions/Lua.hover.enumsLimit"
                         },
                         "^expandAlias$": {
                             "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -3392,7 +3405,7 @@
                     "$ref": "#/definitions/Lua.docScriptPath"
                 },
                 "^hover\\.enumsLimit$": {
-                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                    "$ref": "#/definitions/Lua.hover.enumsLimit"
                 },
                 "^hover\\.expandAlias$": {
                     "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -3915,7 +3928,7 @@
             "$ref": "#/definitions/Lua.hover.enable"
         },
         "^Lua\\.hover\\.enumsLimit$": {
-            "$ref": "#/definitions/Lua.hover.maxTypes"
+            "$ref": "#/definitions/Lua.hover.enumsLimit"
         },
         "^Lua\\.hover\\.expandAlias$": {
             "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -4130,7 +4143,7 @@
             "$ref": "#/definitions/Lua.docScriptPath"
         },
         "^hover\\.enumsLimit$": {
-            "$ref": "#/definitions/Lua.hover.maxTypes"
+            "$ref": "#/definitions/Lua.hover.enumsLimit"
         },
         "^hover\\.expandAlias$": {
             "$ref": "#/definitions/Lua.hover.expandAlias"
@@ -4501,7 +4514,7 @@
             "additionalProperties": false,
             "patternProperties": {
                 "^enumsLimit$": {
-                    "$ref": "#/definitions/Lua.hover.maxTypes"
+                    "$ref": "#/definitions/Lua.hover.enumsLimit"
                 },
                 "^expandAlias$": {
                     "$ref": "#/definitions/Lua.hover.expandAlias"

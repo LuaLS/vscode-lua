@@ -68,7 +68,7 @@ jobs:
             if ($identity.Id -ne 'lua' -or $identity.Publisher -ne 'sumneko' -or $identity.Version -ne $expected -or $identity.TargetPlatform -ne '${{ matrix.platform }}' -or $marked -ne $preview) {
               throw 'Unexpected extension identity, target, version or pre-release flag'
             }
-            $phase = 'Verify generated settings, translations and schemas'
+            $phase = 'Verify generated settings, translations, schemas and changelogs'
             node package/release.mjs verify $extension
             if ($LASTEXITCODE -ne 0) { throw 'Generated files do not match the packaged extension' }
             $phase = 'Check package contents'

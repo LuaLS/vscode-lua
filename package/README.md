@@ -1,6 +1,6 @@
 # 发布 VS Code 扩展
 
-从扩展仓库根目录运行命令。服务端是 `server` 子模块，版本来源为 `server/VERSION`。`npm run sync` 只更新扩展文件，不会更新子模块或修改服务端版本。
+从扩展仓库根目录运行命令。服务端是 `server` 子模块，版本来源为 `server/VERSION`。变更日志只维护 `server/changelog.md`，扩展根目录的 `changelog.md` 由 `npm run sync` 同步。`npm run sync` 只更新扩展文件，不会更新子模块或修改服务端版本。
 
 ## 日常开发
 
@@ -18,14 +18,14 @@ npm run package
 需要 Node.js 24、npm、Git、tar 和 PATH 中的 `vsce`（由 `@vscode/vsce` 提供）。已有宿主时可直接打包。
 
 - `npm run sync` 调用宿主的 `--build-config` 更新 VS Code 设置、英中译文、两份目录 Schema 和清单版本。更新语义着色映射，保留扩展命令和手写译文。需要同步仓库内的文件时才单独运行。
-- `npm run package` 在独立临时目录中重新生成设置、英中语言文件、目录 Schema 和语义着色映射，再按两个锁文件安装依赖并构建客户端、Addon 管理界面。Lua 手册取自扩展 Git 索引锁定的文档子模块提交。输出在 `publish/`，不提交、不打标签、不发布。交叉编译时显式传入目标，例如 `npm run package -- --target darwin-x64`，宿主须已为该目标构建。
+- `npm run package` 在独立临时目录中重新生成设置、英中语言文件、目录 Schema 和语义着色映射，将服务端变更日志写入包内的 `changelog.md` 和 `server/changelog.md`，再按两个锁文件安装依赖并构建客户端、Addon 管理界面。Lua 手册取自扩展 Git 索引锁定的文档子模块提交。输出在 `publish/`，不提交、不打标签、不发布。交叉编译时显式传入目标，例如 `npm run package -- --target darwin-x64`，宿主须已为该目标构建。
 - [市场版本规则](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#prerelease-extensions)仅接受三段数字。开发版 `4.0.0-dev` 的本地 VSIX 文件名保留完整版本，扩展元数据为 `4.0.0`，包内服务仍显示 `4.0.0-dev`。开发版不能通过正式发布检查。
 
 ## 发布通道
 
 - `4.0.x` 使用扩展标签 `v4.0.x-preview`。五个平台的 VSIX 都带预发布标记。CI 将同一批包发布到 Visual Studio Marketplace 预发布通道和扩展仓库的 GitHub Pre-release。GitHub 的 Latest 和 Open VSX 保留正式版。预览期间不创建服务端标签。
 - 从 `4.1.0` 开始使用正式标签 `v4.1.0`。正式版同时发布到 GitHub Release、Visual Studio Marketplace 和 Open VSX。
-- 发布通道由 `server/VERSION` 决定。构建拒绝不匹配的标签。每个平台都会在解包后重新生成并比对设置、英中语言文件、Schema 和语义着色映射，检查扩展身份、目标平台、版本和预发布标记，再启动包内服务验证补全。
+- 发布通道由 `server/VERSION` 决定。构建拒绝不匹配的标签。每个平台都会在解包后重新生成并比对设置、英中语言文件、Schema 和语义着色映射，核对两份日志与服务端源文件完全一致，检查扩展身份、目标平台、版本和预发布标记，再启动包内服务验证补全。
 
 ## 发布步骤
 

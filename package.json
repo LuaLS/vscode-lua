@@ -81,7 +81,7 @@
 					"type": "string"
 				},
 				"Lua.codeLens.enable": {
-					"default": false,
+					"default": true,
 					"markdownDescription": "%config.codeLens.enable%",
 					"scope": "window",
 					"type": "boolean"
@@ -202,6 +202,7 @@
 									"doc-missing-global",
 									"doc-missing-local-export",
 									"doc-type-argument-count",
+									"doc-type-argument-mismatch",
 									"doc-undefined-class",
 									"doc-undefined-name",
 									"doc-undefined-param",
@@ -621,6 +622,17 @@
 							"type": "string"
 						},
 						"doc-type-argument-count": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"doc-type-argument-mismatch": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1452,6 +1464,19 @@
 							],
 							"type": "string"
 						},
+						"doc-type-argument-mismatch": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
 						"doc-undefined-class": {
 							"enum": [
 								"Error",
@@ -2212,7 +2237,7 @@
 					"type": "boolean"
 				},
 				"Lua.hint.enable": {
-					"default": false,
+					"default": true,
 					"markdownDescription": "%config.hint.enable%",
 					"scope": "window",
 					"type": "boolean"
@@ -2293,7 +2318,7 @@
 					"type": "integer"
 				},
 				"Lua.language.completeAnnotation": {
-					"default": true,
+					"default": false,
 					"markdownDescription": "%config.language.completeAnnotation%",
 					"scope": "window",
 					"type": "boolean"
@@ -2657,7 +2682,7 @@
 					"type": "boolean"
 				},
 				"Lua.runtime.version": {
-					"default": "Lua 5.4",
+					"default": "Lua 5.5",
 					"enum": [
 						"Lua 5.1",
 						"Lua 5.2",
@@ -3032,5 +3057,5 @@
 		"package": "node package/release.mjs package",
 		"release": "node package/release.mjs release"
 	},
-	"version": "4.0.0"
+	"version": "4.0.1"
 }
