@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.0.2 (Preview)
+`2026-12-23`
+
+* `NEW` Use `Is<T, C>` to narrow an object by class name or tag in both branches of a type test.
+* `NEW` Repeated function declarations in one `@meta` file now work as overloads for globals and table fields.
+* `NEW` In Lua 5.3–5.5, `ipairs` can infer element types from userdata classes with an integer index.
+* `CHG` Loops over fixed lists keep up to 32 distinct literal values as a union.
+* `CHG` Plain tables and shapes can match a class by field. Enable `Lua.type.strictClassCheck` to require class identity for existing values.
+* `CHG` String literals and `<const>` strings can match string-based classes. A matching literal after `or` keeps the class of the left side.
+* `CHG` A plain `userdata` value can be used where a class derived from `userdata` is expected.
+* `FIX` Restored V3 support for trailing `...` in `@return` and multiple return types in nested `fun` types. Wrap the function type in parentheses if the next type belongs to the outer list.
+* `FIX` Fixed missing types in modules, callbacks, completions and hovers, and several false warnings.
+* `FIX` Fixed missing standard libraries in multi-root workspaces, broken documentation links and a stack overflow during diagnostics.
+
 ## 4.0.1 (Preview)
 `2026-12-22`
 

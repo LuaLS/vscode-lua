@@ -371,5 +371,6 @@
     "config.runtime.libraryVersions": "Versions of libraries used by this workspace. Map each library name to a dotted version string such as `11.4`. Omitted libraries are not checked.",
     "config.workspace.folders": "Project directories relative to the root configuration. A nonempty list creates only the listed workspaces.",
     "config.workspace.shared": "Source directories shared by multiple projects. Each project analyzes them in its own context.",
-    "config.hover.maxTypes": "Maximum number of union members to show on hover. The limit excludes `nil`. Set to `-1` to show all members."
+    "config.hover.maxTypes": "Maximum number of union members to show on hover. The limit excludes `nil`. Set to `-1` to show all members.",
+    "config.type.strictClassCheck": "Require an instance of the target class or a subclass. When disabled, plain tables and shapes can also match by field. Construction and factory returns keep their exceptions."
 }

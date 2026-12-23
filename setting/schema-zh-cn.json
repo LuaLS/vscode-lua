@@ -1804,6 +1804,11 @@
             "doNotSuggest": true,
             "type": "integer"
         },
+        "Lua.type.strictClassCheck": {
+            "default": false,
+            "description": "要求赋给普通类的值具有该类或其子类的身份。关闭时，普通表和 shape 也可以按字段匹配。保留构造和工厂返回时的例外。",
+            "type": "boolean"
+        },
         "Lua.type.weakNilCheck": {
             "default": false,
             "description": "放宽对可能为空的值的检查。",
@@ -2301,6 +2306,9 @@
                         "type.castNumberToInteger": {
                             "$ref": "#/definitions/Lua.type.castNumberToInteger"
                         },
+                        "type.strictClassCheck": {
+                            "$ref": "#/definitions/Lua.type.strictClassCheck"
+                        },
                         "type.weakNilCheck": {
                             "$ref": "#/definitions/Lua.type.weakNilCheck"
                         },
@@ -2656,6 +2664,9 @@
                 },
                 "^Lua\\.type\\.maxUnionVariants$": {
                     "$ref": "#/definitions/Lua.type.maxUnionVariants"
+                },
+                "^Lua\\.type\\.strictClassCheck$": {
+                    "$ref": "#/definitions/Lua.type.strictClassCheck"
                 },
                 "^Lua\\.type\\.weakNilCheck$": {
                     "$ref": "#/definitions/Lua.type.weakNilCheck"
@@ -3292,6 +3303,9 @@
                         "castNumberToInteger": {
                             "$ref": "#/definitions/Lua.type.castNumberToInteger"
                         },
+                        "strictClassCheck": {
+                            "$ref": "#/definitions/Lua.type.strictClassCheck"
+                        },
                         "weakNilCheck": {
                             "$ref": "#/definitions/Lua.type.weakNilCheck"
                         },
@@ -3303,6 +3317,9 @@
                 },
                 "type.castNumberToInteger": {
                     "$ref": "#/definitions/Lua.type.castNumberToInteger"
+                },
+                "type.strictClassCheck": {
+                    "$ref": "#/definitions/Lua.type.strictClassCheck"
                 },
                 "type.weakNilCheck": {
                     "$ref": "#/definitions/Lua.type.weakNilCheck"
@@ -3708,6 +3725,9 @@
                 "type.castNumberToInteger": {
                     "$ref": "#/definitions/Lua.type.castNumberToInteger"
                 },
+                "type.strictClassCheck": {
+                    "$ref": "#/definitions/Lua.type.strictClassCheck"
+                },
                 "type.weakNilCheck": {
                     "$ref": "#/definitions/Lua.type.weakNilCheck"
                 },
@@ -4075,6 +4095,9 @@
         },
         "^Lua\\.type\\.maxUnionVariants$": {
             "$ref": "#/definitions/Lua.type.maxUnionVariants"
+        },
+        "^Lua\\.type\\.strictClassCheck$": {
+            "$ref": "#/definitions/Lua.type.strictClassCheck"
         },
         "^Lua\\.type\\.weakNilCheck$": {
             "$ref": "#/definitions/Lua.type.weakNilCheck"
@@ -4729,6 +4752,9 @@
                 "castNumberToInteger": {
                     "$ref": "#/definitions/Lua.type.castNumberToInteger"
                 },
+                "strictClassCheck": {
+                    "$ref": "#/definitions/Lua.type.strictClassCheck"
+                },
                 "weakNilCheck": {
                     "$ref": "#/definitions/Lua.type.weakNilCheck"
                 },
@@ -4740,6 +4766,9 @@
         },
         "type.castNumberToInteger": {
             "$ref": "#/definitions/Lua.type.castNumberToInteger"
+        },
+        "type.strictClassCheck": {
+            "$ref": "#/definitions/Lua.type.strictClassCheck"
         },
         "type.weakNilCheck": {
             "$ref": "#/definitions/Lua.type.weakNilCheck"

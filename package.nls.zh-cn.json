@@ -371,5 +371,6 @@
     "config.runtime.libraryVersions": "当前工作区使用的库版本。将库名映射到以点分隔的版本字符串，例如 `11.4`。未配置的库不进行版本检查。",
     "config.workspace.folders": "相对根配置文件的项目目录。列表非空时只创建列出的工作区。",
     "config.workspace.shared": "多个项目共享的源码目录。各项目在自己的上下文中分析这些文件。",
-    "config.hover.maxTypes": "悬浮提示中最多显示的联合类型成员数。`nil` 不计入上限，设为 `-1` 显示全部。"
+    "config.hover.maxTypes": "悬浮提示中最多显示的联合类型成员数。`nil` 不计入上限，设为 `-1` 显示全部。",
+    "config.type.strictClassCheck": "要求赋给普通类的值具有该类或其子类的身份。关闭时，普通表和 shape 也可以按字段匹配。保留构造和工厂返回时的例外。"
 }
