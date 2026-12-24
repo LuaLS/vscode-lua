@@ -3063,5 +3063,5 @@
 		"package": "node package/release.mjs package",
 		"release": "node package/release.mjs release"
 	},
-	"version": "4.0.2"
+	"version": "4.0.3"
 }
