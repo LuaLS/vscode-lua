@@ -7,6 +7,7 @@ return {
     ['function.defaultLibrary'] = {'support.function.lua'},
     -- 全局函数 | Global function
     ['function.static'] = {'entity.name.function.lua'},
+    ['function.global'] = {'entity.name.function.lua'},
     -- Class method
     ['method'] = {'entity.name.function.lua'},
     -- Class method declaration

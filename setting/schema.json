@@ -123,29 +123,29 @@
                             "ambiguity-1",
                             "await-in-sync",
                             "cannot-infer-type",
+                            "cats-circle-class",
+                            "cats-duplicate-alias",
+                            "cats-duplicate-field",
+                            "cats-duplicate-param",
+                            "cats-field-no-class",
+                            "cats-incomplete-signature",
+                            "cats-invalid-format-tag",
+                            "cats-invalid-operator",
+                            "cats-missing-global",
+                            "cats-missing-local-export",
+                            "cats-type-argument-count",
+                            "cats-type-argument-mismatch",
+                            "cats-undefined-class",
+                            "cats-undefined-name",
+                            "cats-undefined-param",
+                            "cats-unknown-cast-variable",
+                            "cats-unknown-operator",
                             "close-non-object",
                             "codestyle-check",
                             "count-down-loop",
                             "deprecated",
                             "different-requires",
                             "discard-returns",
-                            "doc-circle-class",
-                            "doc-duplicate-alias",
-                            "doc-duplicate-field",
-                            "doc-duplicate-param",
-                            "doc-field-no-class",
-                            "doc-incomplete-signature",
-                            "doc-invalid-format-tag",
-                            "doc-invalid-operator",
-                            "doc-missing-global",
-                            "doc-missing-local-export",
-                            "doc-type-argument-count",
-                            "doc-type-argument-mismatch",
-                            "doc-undefined-class",
-                            "doc-undefined-name",
-                            "doc-undefined-param",
-                            "doc-unknown-cast-variable",
-                            "doc-unknown-operator",
                             "duplicate-index",
                             "duplicate-set-field",
                             "empty-block",
@@ -409,6 +409,57 @@
                 "cannot-infer-type": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
+                "cats-circle-class": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-duplicate-alias": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-duplicate-field": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-duplicate-param": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-field-no-class": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-incomplete-signature": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-invalid-format-tag": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-invalid-operator": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-missing-global": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-missing-local-export": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-type-argument-count": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-type-argument-mismatch": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-undefined-class": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-undefined-name": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-undefined-param": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-unknown-cast-variable": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-unknown-operator": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
                 "close-non-object": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
@@ -425,57 +476,6 @@
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "discard-returns": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-circle-class": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-duplicate-alias": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-duplicate-field": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-duplicate-param": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-field-no-class": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-incomplete-signature": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-invalid-format-tag": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-invalid-operator": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-missing-global": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-missing-local-export": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-type-argument-count": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-type-argument-mismatch": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-undefined-class": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-undefined-name": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-undefined-param": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-unknown-cast-variable": {
-                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
-                },
-                "doc-unknown-operator": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "duplicate-index": {
@@ -647,6 +647,57 @@
                 "cannot-infer-type": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
+                "cats-circle-class": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-duplicate-alias": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-duplicate-field": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-duplicate-param": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-field-no-class": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-incomplete-signature": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-invalid-format-tag": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-invalid-operator": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-missing-global": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-missing-local-export": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-type-argument-count": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-type-argument-mismatch": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-undefined-class": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-undefined-name": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-undefined-param": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-unknown-cast-variable": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-unknown-operator": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
                 "close-non-object": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
@@ -663,57 +714,6 @@
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "discard-returns": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-circle-class": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-duplicate-alias": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-duplicate-field": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-duplicate-param": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-field-no-class": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-incomplete-signature": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-invalid-format-tag": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-invalid-operator": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-missing-global": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-missing-local-export": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-type-argument-count": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-type-argument-mismatch": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-undefined-class": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-undefined-name": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-undefined-param": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-unknown-cast-variable": {
-                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
-                },
-                "doc-unknown-operator": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "duplicate-index": {
@@ -977,7 +977,7 @@
             "type": "boolean"
         },
         "Lua.hint.paramName": {
-            "default": "All",
+            "default": "Literal",
             "description": "Show parameter names at call sites.",
             "enum": [
                 "All",

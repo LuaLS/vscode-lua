@@ -287,6 +287,14 @@ class LuaClient extends Disposable {
             ));
         }
         await client.start();
+        const reportActive = (editor: vscode.TextEditor | undefined) => {
+            if (!client.isRunning()) return;
+            const document = editor?.document;
+            const textDocument = document?.languageId === 'lua' ? { uri: document.uri.toString() } : undefined;
+            void client.sendNotification('$/activeDocument', { textDocument });
+        };
+        this.disposables.push(window.onDidChangeActiveTextEditor(reportActive));
+        reportActive(window.activeTextEditor);
         this.onCommand();
         this.statusBar();
         this.languageConfiguration();

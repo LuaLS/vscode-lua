@@ -1,6 +1,6 @@
 import { env, window, workspace } from 'vscode';
 
-const guide = 'https://github.com/LuaLS/lua-language-server/blob/4.0.0/doc/v4/';
+const guide = 'https://github.com/LuaLS/lua-language-server/blob/main/doc/';
 
 /** Preview a setup or migration request for the selected folder before copying it. */
 export async function copyV4Prompt(): Promise<void> {

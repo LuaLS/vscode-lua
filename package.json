@@ -185,29 +185,29 @@
 									"ambiguity-1",
 									"await-in-sync",
 									"cannot-infer-type",
+									"cats-circle-class",
+									"cats-duplicate-alias",
+									"cats-duplicate-field",
+									"cats-duplicate-param",
+									"cats-field-no-class",
+									"cats-incomplete-signature",
+									"cats-invalid-format-tag",
+									"cats-invalid-operator",
+									"cats-missing-global",
+									"cats-missing-local-export",
+									"cats-type-argument-count",
+									"cats-type-argument-mismatch",
+									"cats-undefined-class",
+									"cats-undefined-name",
+									"cats-undefined-param",
+									"cats-unknown-cast-variable",
+									"cats-unknown-operator",
 									"close-non-object",
 									"codestyle-check",
 									"count-down-loop",
 									"deprecated",
 									"different-requires",
 									"discard-returns",
-									"doc-circle-class",
-									"doc-duplicate-alias",
-									"doc-duplicate-field",
-									"doc-duplicate-param",
-									"doc-field-no-class",
-									"doc-incomplete-signature",
-									"doc-invalid-format-tag",
-									"doc-invalid-operator",
-									"doc-missing-global",
-									"doc-missing-local-export",
-									"doc-type-argument-count",
-									"doc-type-argument-mismatch",
-									"doc-undefined-class",
-									"doc-undefined-name",
-									"doc-undefined-param",
-									"doc-unknown-cast-variable",
-									"doc-unknown-operator",
 									"duplicate-index",
 									"duplicate-set-field",
 									"empty-block",
@@ -445,6 +445,193 @@
 							],
 							"type": "string"
 						},
+						"cats-circle-class": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-duplicate-alias": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-duplicate-field": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-duplicate-param": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-field-no-class": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-incomplete-signature": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-invalid-format-tag": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-invalid-operator": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-missing-global": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-missing-local-export": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-type-argument-count": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-type-argument-mismatch": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-undefined-class": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-undefined-name": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-undefined-param": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-unknown-cast-variable": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-unknown-operator": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
 						"close-non-object": {
 							"enum": [
 								"Any",
@@ -501,193 +688,6 @@
 							"type": "string"
 						},
 						"discard-returns": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-circle-class": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-duplicate-alias": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-duplicate-field": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-duplicate-param": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-field-no-class": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-incomplete-signature": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-invalid-format-tag": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-invalid-operator": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-missing-global": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-missing-local-export": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-type-argument-count": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-type-argument-mismatch": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-undefined-class": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-undefined-name": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-undefined-param": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-unknown-cast-variable": {
-							"enum": [
-								"Any",
-								"Opened",
-								"None",
-								"Any!",
-								"Opened!",
-								"None!"
-							],
-							"type": "string"
-						},
-						"doc-unknown-operator": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1243,6 +1243,227 @@
 							],
 							"type": "string"
 						},
+						"cats-circle-class": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-duplicate-alias": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-duplicate-field": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-duplicate-param": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-field-no-class": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-incomplete-signature": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-invalid-format-tag": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-invalid-operator": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-missing-global": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-missing-local-export": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-type-argument-count": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-type-argument-mismatch": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-undefined-class": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-undefined-name": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-undefined-param": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-unknown-cast-variable": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-unknown-operator": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
 						"close-non-object": {
 							"enum": [
 								"Error",
@@ -1309,227 +1530,6 @@
 							"type": "string"
 						},
 						"discard-returns": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-circle-class": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-duplicate-alias": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-duplicate-field": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-duplicate-param": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-field-no-class": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-incomplete-signature": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-invalid-format-tag": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-invalid-operator": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-missing-global": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-missing-local-export": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-type-argument-count": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-type-argument-mismatch": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-undefined-class": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-undefined-name": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-undefined-param": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-unknown-cast-variable": {
-							"enum": [
-								"Error",
-								"Warning",
-								"Information",
-								"Hint",
-								"Error!",
-								"Warning!",
-								"Information!",
-								"Hint!"
-							],
-							"type": "string"
-						},
-						"doc-unknown-operator": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -2243,7 +2243,7 @@
 					"type": "boolean"
 				},
 				"Lua.hint.paramName": {
-					"default": "All",
+					"default": "Literal",
 					"enum": [
 						"All",
 						"Literal",
@@ -2939,6 +2939,9 @@
 					"function.defaultLibrary": [
 						"support.function.lua"
 					],
+					"function.global": [
+						"entity.name.function.lua"
+					],
 					"function.static": [
 						"entity.name.function.lua"
 					],
@@ -3063,5 +3066,5 @@
 		"package": "node package/release.mjs package",
 		"release": "node package/release.mjs release"
 	},
-	"version": "4.0.3"
+	"version": "4.0.4"
 }
