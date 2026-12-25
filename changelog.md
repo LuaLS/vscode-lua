@@ -2,6 +2,35 @@
 
 ## Unreleased
 
+* `NEW` Infer type guards through simple local functions, even when they add extra checks with `and`.
+* `NEW` Infer table entries written before a local function is called with the same key.
+* `NEW` When two locals are assigned together, checking one can narrow the other.
+* `NEW` Keep field checks when a function returns an object. You can also combine a class with a record using `&`.
+* `CHG` Allow other code to add keys to unannotated tables stored in instance fields.
+* `FIX` Keep LuaLS running when another window is using the log file.
+* `FIX` Prevent LuaLS from hanging when multiple editor windows start at once on Windows.
+* `FIX` Complete members of a call result without exposing internal signature fields.
+* `FIX` Keep class members when a local class provides the default for a shared field.
+* `FIX` Keep method signatures when another file adds fields to a shared table.
+* `FIX` Resolve methods defined later on global tables when used inside functions.
+* `FIX` Show numeric record keys in brackets.
+* `FIX` Avoid undefined field warnings when setting defaults such as `a.b.c = a.b.c or {}`.
+* `FIX` Resolve module methods defined later when called from nested functions.
+* `FIX` Respect nil checks in inline callbacks when all assignments keep the variable non-nil.
+* `FIX` Respect field nil checks when a closure assigns to an outer variable.
+* `FIX` Infer `self` from the receiver where a method is defined.
+* `FIX` Keep nil checks valid after writing to an unrelated table.
+* `FIX` Prefer fields from more specific base classes in multiple inheritance.
+* `FIX` Keep methods defined later when a module reads its own constants.
+* `FIX` Stop confusing a global table with the class of its last field.
+* `FIX` Keep methods when a local class table is assigned to a global.
+* `FIX` Recognize fields added after `setmetatable` or a generic alias returns an inferred table.
+* `FIX` Keep table value types after a truthiness check on the key.
+* `FIX` Avoid false nil warnings when another method fills a table using variable keys.
+* `FIX` Avoid false nil warnings when a condition flag is reassigned after a nil check.
+* `FIX` Keep the converted type when a value is assigned back to a parameter or local.
+* `FIX` Keep known generic types when another argument cannot be resolved.
+
 ## 4.0.3 (Preview)
 `2026-12-24`
 
