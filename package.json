@@ -244,6 +244,7 @@
 									"syntax-expected-cat-generic-end",
 									"syntax-expected-cat-index-type",
 									"syntax-expected-cat-integer",
+									"syntax-expected-cat-read-source",
 									"syntax-expected-cat-type",
 									"syntax-expected-cat-type-delimiter",
 									"syntax-expected-close-angle",
@@ -304,6 +305,7 @@
 									"type-missing-fields",
 									"type-missing-return-value",
 									"type-need-check-nil",
+									"type-not-indexable",
 									"type-param-mismatch",
 									"type-redundant-return-value",
 									"type-return-mismatch",
@@ -1018,6 +1020,17 @@
 							"type": "string"
 						},
 						"type-need-check-nil": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-not-indexable": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1932,6 +1945,19 @@
 							],
 							"type": "string"
 						},
+						"type-not-indexable": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
 						"type-param-mismatch": {
 							"enum": [
 								"Error",
@@ -2589,6 +2615,12 @@
 					"scope": "window",
 					"type": "boolean"
 				},
+				"Lua.runtime.environment": {
+					"default": "",
+					"markdownDescription": "%config.runtime.environment%",
+					"scope": "window",
+					"type": "string"
+				},
 				"Lua.runtime.fileEncoding": {
 					"default": "utf8",
 					"enum": [
@@ -2634,6 +2666,7 @@
 							"!",
 							"!=",
 							"continue",
+							"in",
 							"|lambda|",
 							"?.",
 							"?.(",
@@ -2656,6 +2689,16 @@
 					"markdownDescription": "%config.runtime.nonstandardSymbol%",
 					"scope": "window",
 					"type": "array"
+				},
+				"Lua.runtime.optionalChainMode": {
+					"default": "nil",
+					"enum": [
+						"nil",
+						"falsy"
+					],
+					"markdownDescription": "%config.runtime.optionalChainMode%",
+					"scope": "window",
+					"type": "string"
 				},
 				"Lua.runtime.path": {
 					"default": [
@@ -2817,6 +2860,17 @@
 					"markdownDescription": "%config.workspace.ignoreSubmodules%",
 					"scope": "window",
 					"type": "boolean"
+				},
+				"Lua.workspace.imports": {
+					"default": [
+						"*"
+					],
+					"items": {
+						"type": "string"
+					},
+					"markdownDescription": "%config.workspace.imports%",
+					"scope": "window",
+					"type": "array"
 				},
 				"Lua.workspace.library": {
 					"default": [],
@@ -3066,5 +3120,5 @@
 		"package": "node package/release.mjs package",
 		"release": "node package/release.mjs release"
 	},
-	"version": "4.0.5"
+	"version": "4.0.6"
 }

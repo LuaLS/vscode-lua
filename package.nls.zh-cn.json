@@ -372,5 +372,8 @@
     "config.workspace.folders": "相对根配置文件的项目目录。列表非空时只创建列出的工作区。",
     "config.workspace.shared": "多个项目共享的源码目录。各项目在自己的上下文中分析这些文件。",
     "config.hover.maxTypes": "悬浮提示中最多显示的联合类型成员数。`nil` 不计入上限，设为 `-1` 显示全部。",
-    "config.type.strictClassCheck": "要求赋给普通类的值具有该类或其子类的身份。关闭时，普通表和 shape 也可以按字段匹配。保留构造和工厂返回时的例外。"
+    "config.type.strictClassCheck": "要求赋给普通类的值具有该类或其子类的身份。关闭时，普通表和 shape 也可以按字段匹配。保留构造和工厂返回时的例外。",
+    "config.runtime.environment": "指定文件初始环境 _ENV 的类型名。可在 .luarc.json 的路径规则中为沙盒文件单独设置。留空使用共享全局环境。",
+    "config.runtime.optionalChainMode": "选择可选链的短路条件。`nil` 仅跳过 nil，`falsy` 也跳过 false。短路时保留原值。请通过 runtime.nonstandardSymbol 单独启用可选链语法。",
+    "config.workspace.imports": "项目可直接使用其公开类型的库。使用 `*` 包含所有库，空列表表示不自动导入其他库。"
 }

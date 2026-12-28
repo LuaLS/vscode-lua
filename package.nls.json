@@ -372,5 +372,8 @@
     "config.workspace.folders": "Project directories relative to the root configuration. A nonempty list creates only the listed workspaces.",
     "config.workspace.shared": "Source directories shared by multiple projects. Each project analyzes them in its own context.",
     "config.hover.maxTypes": "Maximum number of union members to show on hover. The limit excludes `nil`. Set to `-1` to show all members.",
-    "config.type.strictClassCheck": "Require an instance of the target class or a subclass. When disabled, plain tables and shapes can also match by field. Construction and factory returns keep their exceptions."
+    "config.type.strictClassCheck": "Require an instance of the target class or a subclass. When disabled, plain tables and shapes can also match by field. Construction and factory returns keep their exceptions.",
+    "config.runtime.environment": "Set the type name of the initial _ENV for a file. Use path rules in .luarc.json to target sandboxed files. Leave empty for the shared global environment.",
+    "config.runtime.optionalChainMode": "Choose when an optional chain stops. `nil` stops only on nil. `falsy` also stops on false. The chain returns the value that stopped it. Enable the syntax separately in runtime.nonstandardSymbol.",
+    "config.workspace.imports": "Libraries whose public types are visible in the project. Use `*` for all libraries or an empty list for none."
 }

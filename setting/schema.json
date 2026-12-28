@@ -182,6 +182,7 @@
                             "syntax-expected-cat-generic-end",
                             "syntax-expected-cat-index-type",
                             "syntax-expected-cat-integer",
+                            "syntax-expected-cat-read-source",
                             "syntax-expected-cat-type",
                             "syntax-expected-cat-type-delimiter",
                             "syntax-expected-close-angle",
@@ -242,6 +243,7 @@
                             "type-missing-fields",
                             "type-missing-return-value",
                             "type-need-check-nil",
+                            "type-not-indexable",
                             "type-param-mismatch",
                             "type-redundant-return-value",
                             "type-return-mismatch",
@@ -568,6 +570,9 @@
                 "type-need-check-nil": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
+                "type-not-indexable": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
                 "type-param-mismatch": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
@@ -804,6 +809,9 @@
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "type-need-check-nil": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "type-not-indexable": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "type-param-mismatch": {
@@ -1502,6 +1510,11 @@
             "description": "Enable LuaJIT syntax extensions when runtime.version is LuaJIT. Individual extensions can also be enabled through runtime.nonstandardSymbol. Enabling conflicting syntax extensions together results in undefined behavior.",
             "type": "boolean"
         },
+        "Lua.runtime.environment": {
+            "default": "",
+            "description": "Set the type name of the initial _ENV for a file. Use path rules in .luarc.json to target sandboxed files. Leave empty for the shared global environment.",
+            "type": "string"
+        },
         "Lua.runtime.fileEncoding": {
             "default": "utf8",
             "description": "Encoding used to read Lua files from disk.",
@@ -1601,6 +1614,9 @@
                     "continue",
                     "+ continue",
                     "- continue",
+                    "in",
+                    "+ in",
+                    "- in",
                     "|lambda|",
                     "+ |lambda|",
                     "- |lambda|",
@@ -1653,6 +1669,15 @@
                 "type": "string"
             },
             "type": "array"
+        },
+        "Lua.runtime.optionalChainMode": {
+            "default": "nil",
+            "description": "Choose when an optional chain stops. `nil` stops only on nil. `falsy` also stops on false. The chain returns the value that stopped it. Enable the syntax separately in runtime.nonstandardSymbol.",
+            "enum": [
+                "nil",
+                "falsy"
+            ],
+            "type": "string"
         },
         "Lua.runtime.path": {
             "default": [
@@ -1942,13 +1967,61 @@
             "description": "Skip Git submodules when scanning.",
             "type": "boolean"
         },
-        "Lua.workspace.library": {
-            "default": [],
-            "description": "External dependency directories. Relative paths are resolved from the declaring configuration.",
+        "Lua.workspace.imports": {
+            "default": [
+                "*"
+            ],
+            "description": "Libraries whose public types are visible in the project. Use `*` for all libraries or an empty list for none.",
             "items": {
                 "type": "string"
             },
             "type": "array"
+        },
+        "Lua.workspace.library": {
+            "anyOf": [
+                {
+                    "default": [],
+                    "description": "External dependency directories. Relative paths are resolved from the declaring configuration.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                {
+                    "additionalProperties": {
+                        "anyOf": [
+                            {
+                                "minLength": 1,
+                                "type": "string"
+                            },
+                            {
+                                "additionalProperties": false,
+                                "properties": {
+                                    "imports": {
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "type": "array"
+                                    },
+                                    "path": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "path"
+                                ],
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "type": "object"
+                }
+            ],
+            "description": "External dependency directories. Relative paths are resolved from the declaring configuration."
         },
         "Lua.workspace.maxPreload": {
             "default": 5000,
@@ -2258,6 +2331,9 @@
                         "runtime.enableLuaJITExtensions": {
                             "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
                         },
+                        "runtime.environment": {
+                            "$ref": "#/definitions/Lua.runtime.environment"
+                        },
                         "runtime.fileEncoding": {
                             "$ref": "#/definitions/Lua.runtime.fileEncoding"
                         },
@@ -2266,6 +2342,9 @@
                         },
                         "runtime.nonstandardSymbol": {
                             "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
+                        },
+                        "runtime.optionalChainMode": {
+                            "$ref": "#/definitions/Lua.runtime.optionalChainMode"
                         },
                         "runtime.path": {
                             "$ref": "#/definitions/Lua.runtime.path"
@@ -2577,6 +2656,9 @@
                 "^Lua\\.runtime\\.enableLuaJITExtensions$": {
                     "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
                 },
+                "^Lua\\.runtime\\.environment$": {
+                    "$ref": "#/definitions/Lua.runtime.environment"
+                },
                 "^Lua\\.runtime\\.fileEncoding$": {
                     "$ref": "#/definitions/Lua.runtime.fileEncoding"
                 },
@@ -2588,6 +2670,9 @@
                 },
                 "^Lua\\.runtime\\.nonstandardSymbol$": {
                     "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
+                },
+                "^Lua\\.runtime\\.optionalChainMode$": {
+                    "$ref": "#/definitions/Lua.runtime.optionalChainMode"
                 },
                 "^Lua\\.runtime\\.path$": {
                     "$ref": "#/definitions/Lua.runtime.path"
@@ -3190,6 +3275,9 @@
                         "enableLuaJITExtensions": {
                             "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
                         },
+                        "environment": {
+                            "$ref": "#/definitions/Lua.runtime.environment"
+                        },
                         "fileEncoding": {
                             "$ref": "#/definitions/Lua.runtime.fileEncoding"
                         },
@@ -3198,6 +3286,9 @@
                         },
                         "nonstandardSymbol": {
                             "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
+                        },
+                        "optionalChainMode": {
+                            "$ref": "#/definitions/Lua.runtime.optionalChainMode"
                         },
                         "path": {
                             "$ref": "#/definitions/Lua.runtime.path"
@@ -3220,6 +3311,9 @@
                 "runtime.enableLuaJITExtensions": {
                     "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
                 },
+                "runtime.environment": {
+                    "$ref": "#/definitions/Lua.runtime.environment"
+                },
                 "runtime.fileEncoding": {
                     "$ref": "#/definitions/Lua.runtime.fileEncoding"
                 },
@@ -3228,6 +3322,9 @@
                 },
                 "runtime.nonstandardSymbol": {
                     "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
+                },
+                "runtime.optionalChainMode": {
+                    "$ref": "#/definitions/Lua.runtime.optionalChainMode"
                 },
                 "runtime.path": {
                     "$ref": "#/definitions/Lua.runtime.path"
@@ -3677,6 +3774,9 @@
                 "runtime.enableLuaJITExtensions": {
                     "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
                 },
+                "runtime.environment": {
+                    "$ref": "#/definitions/Lua.runtime.environment"
+                },
                 "runtime.fileEncoding": {
                     "$ref": "#/definitions/Lua.runtime.fileEncoding"
                 },
@@ -3685,6 +3785,9 @@
                 },
                 "runtime.nonstandardSymbol": {
                     "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
+                },
+                "runtime.optionalChainMode": {
+                    "$ref": "#/definitions/Lua.runtime.optionalChainMode"
                 },
                 "runtime.path": {
                     "$ref": "#/definitions/Lua.runtime.path"
@@ -3763,6 +3866,9 @@
                 },
                 "workspace.ignoreSubmodules": {
                     "$ref": "#/definitions/Lua.workspace.ignoreSubmodules"
+                },
+                "workspace.imports": {
+                    "$ref": "#/definitions/Lua.workspace.imports"
                 },
                 "workspace.library": {
                     "$ref": "#/definitions/Lua.workspace.library"
@@ -4008,6 +4114,9 @@
         "^Lua\\.runtime\\.enableLuaJITExtensions$": {
             "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
         },
+        "^Lua\\.runtime\\.environment$": {
+            "$ref": "#/definitions/Lua.runtime.environment"
+        },
         "^Lua\\.runtime\\.fileEncoding$": {
             "$ref": "#/definitions/Lua.runtime.fileEncoding"
         },
@@ -4019,6 +4128,9 @@
         },
         "^Lua\\.runtime\\.nonstandardSymbol$": {
             "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
+        },
+        "^Lua\\.runtime\\.optionalChainMode$": {
+            "$ref": "#/definitions/Lua.runtime.optionalChainMode"
         },
         "^Lua\\.runtime\\.path$": {
             "$ref": "#/definitions/Lua.runtime.path"
@@ -4131,6 +4243,9 @@
         },
         "^Lua\\.workspace\\.ignoreSubmodules$": {
             "$ref": "#/definitions/Lua.workspace.ignoreSubmodules"
+        },
+        "^Lua\\.workspace\\.imports$": {
+            "$ref": "#/definitions/Lua.workspace.imports"
         },
         "^Lua\\.workspace\\.library$": {
             "$ref": "#/definitions/Lua.workspace.library"
@@ -4639,6 +4754,9 @@
                 "enableLuaJITExtensions": {
                     "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
                 },
+                "environment": {
+                    "$ref": "#/definitions/Lua.runtime.environment"
+                },
                 "fileEncoding": {
                     "$ref": "#/definitions/Lua.runtime.fileEncoding"
                 },
@@ -4647,6 +4765,9 @@
                 },
                 "nonstandardSymbol": {
                     "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
+                },
+                "optionalChainMode": {
+                    "$ref": "#/definitions/Lua.runtime.optionalChainMode"
                 },
                 "path": {
                     "$ref": "#/definitions/Lua.runtime.path"
@@ -4669,6 +4790,9 @@
         "runtime.enableLuaJITExtensions": {
             "$ref": "#/definitions/Lua.runtime.enableLuaJITExtensions"
         },
+        "runtime.environment": {
+            "$ref": "#/definitions/Lua.runtime.environment"
+        },
         "runtime.fileEncoding": {
             "$ref": "#/definitions/Lua.runtime.fileEncoding"
         },
@@ -4677,6 +4801,9 @@
         },
         "runtime.nonstandardSymbol": {
             "$ref": "#/definitions/Lua.runtime.nonstandardSymbol"
+        },
+        "runtime.optionalChainMode": {
+            "$ref": "#/definitions/Lua.runtime.optionalChainMode"
         },
         "runtime.path": {
             "$ref": "#/definitions/Lua.runtime.path"
@@ -4829,6 +4956,9 @@
                 "ignoreSubmodules": {
                     "$ref": "#/definitions/Lua.workspace.ignoreSubmodules"
                 },
+                "imports": {
+                    "$ref": "#/definitions/Lua.workspace.imports"
+                },
                 "library": {
                     "$ref": "#/definitions/Lua.workspace.library"
                 },
@@ -4858,6 +4988,9 @@
         },
         "workspace.ignoreSubmodules": {
             "$ref": "#/definitions/Lua.workspace.ignoreSubmodules"
+        },
+        "workspace.imports": {
+            "$ref": "#/definitions/Lua.workspace.imports"
         },
         "workspace.library": {
             "$ref": "#/definitions/Lua.workspace.library"
