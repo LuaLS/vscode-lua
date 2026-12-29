@@ -103,7 +103,7 @@ function pack(version, target, extensionVersion) {
     if (actual !== (arch === 'x64' ? 'x86_64' : arch)) {
         throw new Error('Server architecture ' + actual + ' does not match ' + target)
     }
-    const file = join(output, 'vscode-lua-' + version + '-' + target + '.vsix')
+    const base = join(output, 'vscode-lua-' + version + '-' + target)
     temporary('vsix-', stage => {
         const copy = name => cpSync(name, join(stage, name), { recursive: true })
         for (const name of [
@@ -142,11 +142,14 @@ function pack(version, target, extensionVersion) {
             npm('--prefix', dir, 'run', 'build')
         }
         npm('--prefix', join(stage, 'client'), 'prune', '--omit=dev', '--ignore-scripts', ...install)
-        run(process.execPath, [process.env.npm_execpath, 'exec', '--offline', '--no', '--',
+        const vsix = file => run(process.execPath, [process.env.npm_execpath, 'exec', '--offline', '--no', '--',
             'vsce', 'package', '--no-dependencies', '-t', target, '-o', file,
             ...(preview(extensionVersion) ? ['--pre-release'] : [])], false, stage)
+        vsix(base + '.vsix')
+        run(process.execPath, ['package/addons.mjs', stage])
+        vsix(base + '-full.vsix')
     })
-    console.log('VSIX: ' + file)
+    console.log('VSIX: ' + base + '.vsix and ' + base + '-full.vsix')
 }
 
 function release(version, publish) {

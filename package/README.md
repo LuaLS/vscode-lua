@@ -21,9 +21,18 @@ npm run package
 - `npm run package` 在独立临时目录中重新生成设置、英中语言文件、目录 Schema 和语义着色映射，将服务端变更日志写入包内的 `changelog.md` 和 `server/changelog.md`，再按两个锁文件安装依赖并构建客户端、Addon 管理界面。Lua 手册取自扩展 Git 索引锁定的文档子模块提交。输出在 `publish/`，不提交、不打标签、不发布。交叉编译时显式传入目标，例如 `npm run package -- --target darwin-x64`，宿主须已为该目标构建。
 - [市场版本规则](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#prerelease-extensions)仅接受三段数字。开发版 `4.0.0-dev` 的本地 VSIX 文件名保留完整版本，扩展元数据为 `4.0.0`，包内服务仍显示 `4.0.0-dev`。开发版不能通过正式发布检查。
 
+## 打包产物
+
+每个平台只构建一次客户端。两份 VSIX 的扩展 ID 和版本相同，安装时二选一。
+
+- 轻量版 `publish/vscode-lua-<version>-<target>.vsix` 保留原文件名，按需下载声明包。Visual Studio Marketplace 和正式版的 Open VSX 使用轻量版。
+- 全量版 `publish/vscode-lua-<version>-<target>-full.vsix` 在轻量版的基础上附带 `server/addons/<name>.zip`，可离线使用随包提供的声明包。GitHub Releases 同时提供两个版本。
+
+生成全量版需要访问 GitHub。打包脚本按包内 `server/script/addon/index.json` 选择最低版本要求不超过当前服务端版本的最高修订，检查直接依赖是否齐全，从 `LuaLS/LLS-Addons` 的指定发布批次下载归档并核对字节数和 SHA-256。校验失败会中止打包。
+
 ## 发布通道
 
-- `4.0.x` 使用扩展标签 `v4.0.x-preview`。各平台的 VSIX 都带预发布标记。CI 将每个通过验证的包发布到 Visual Studio Marketplace 预发布通道和扩展仓库的 GitHub Pre-release。GitHub 的 Latest 和 Open VSX 保留正式版。预览期间不创建服务端标签。
+- `4.0.x` 使用扩展标签 `v4.0.x-preview`。各平台的 VSIX 都带预发布标记。CI 将轻量版发布到 Visual Studio Marketplace 预发布通道，将轻量版和全量版发布到扩展仓库的 GitHub Pre-release。GitHub 的 Latest 和 Open VSX 保留正式版。预览期间不创建服务端标签。
 - 从 `4.1.0` 开始使用正式标签 `v4.1.0`。正式版同时发布到 GitHub Release、Visual Studio Marketplace 和 Open VSX。
 - 发布通道由 `server/VERSION` 决定。构建拒绝不匹配的标签。每个平台都会在解包后重新生成并比对设置、英中语言文件、Schema 和语义着色映射，核对两份日志与服务端源文件完全一致，检查扩展身份、目标平台、版本和预发布标记，再启动包内服务验证补全。
 

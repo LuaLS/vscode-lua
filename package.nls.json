@@ -375,5 +375,7 @@
     "config.type.strictClassCheck": "Require an instance of the target class or a subclass. When disabled, plain tables and shapes can also match by field. Construction and factory returns keep their exceptions.",
     "config.runtime.environment": "Set the type name of the initial _ENV for a file. Use path rules in .luarc.json to target sandboxed files. Leave empty for the shared global environment.",
     "config.runtime.optionalChainMode": "Choose when an optional chain stops. `nil` stops only on nil. `falsy` also stops on false. The chain returns the value that stopped it. Enable the syntax separately in runtime.nonstandardSymbol.",
-    "config.workspace.imports": "Libraries whose public types are visible in the project. Use `*` for all libraries or an empty list for none."
+    "config.workspace.imports": "Libraries whose public types are visible in the project. Use `*` for all libraries or an empty list for none.",
+    "config.workspace.addonOptions": "Per-package local paths and feature options. A path points to the package directory maintained by the user.",
+    "config.workspace.addons": "Declaration packages enabled for this project. Use `luals addon install` to install missing packages."
 }

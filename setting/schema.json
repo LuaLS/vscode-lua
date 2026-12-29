@@ -1912,6 +1912,47 @@
             "description": "Show the language server in the status bar.",
             "type": "boolean"
         },
+        "Lua.workspace.addonOptions": {
+            "additionalProperties": {
+                "anyOf": [
+                    {
+                        "properties": {
+                            "features": {
+                                "additionalProperties": {
+                                    "type": [
+                                        "string",
+                                        "number",
+                                        "boolean",
+                                        "null"
+                                    ]
+                                },
+                                "type": "object"
+                            },
+                            "path": {
+                                "minLength": 1,
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    {
+                        "type": "null"
+                    }
+                ]
+            },
+            "default": {},
+            "description": "Per-package local paths and feature options. A path points to the package directory maintained by the user.",
+            "title": "addonOptions",
+            "type": "object"
+        },
+        "Lua.workspace.addons": {
+            "default": [],
+            "description": "Declaration packages enabled for this project. Use `luals addon install` to install missing packages.",
+            "items": {
+                "type": "string"
+            },
+            "type": "array"
+        },
         "Lua.workspace.checkThirdParty": {
             "anyOf": [
                 {
@@ -3855,6 +3896,12 @@
                 "workspace": {
                     "$ref": "#/properties/workspace"
                 },
+                "workspace.addonOptions": {
+                    "$ref": "#/definitions/Lua.workspace.addonOptions"
+                },
+                "workspace.addons": {
+                    "$ref": "#/definitions/Lua.workspace.addons"
+                },
                 "workspace.dofileRoots": {
                     "$ref": "#/definitions/Lua.workspace.dofileRoots"
                 },
@@ -4228,6 +4275,12 @@
         },
         "^Lua\\.workspace$": {
             "$ref": "#/properties/workspace"
+        },
+        "^Lua\\.workspace\\.addonOptions$": {
+            "$ref": "#/definitions/Lua.workspace.addonOptions"
+        },
+        "^Lua\\.workspace\\.addons$": {
+            "$ref": "#/definitions/Lua.workspace.addons"
         },
         "^Lua\\.workspace\\.checkThirdParty$": {
             "$ref": "#/definitions/Lua.workspace.checkThirdParty"
@@ -4944,6 +4997,12 @@
                 }
             },
             "properties": {
+                "addonOptions": {
+                    "$ref": "#/definitions/Lua.workspace.addonOptions"
+                },
+                "addons": {
+                    "$ref": "#/definitions/Lua.workspace.addons"
+                },
                 "dofileRoots": {
                     "$ref": "#/definitions/Lua.workspace.dofileRoots"
                 },
@@ -4976,6 +5035,12 @@
                 }
             },
             "type": "object"
+        },
+        "workspace.addonOptions": {
+            "$ref": "#/definitions/Lua.workspace.addonOptions"
+        },
+        "workspace.addons": {
+            "$ref": "#/definitions/Lua.workspace.addons"
         },
         "workspace.dofileRoots": {
             "$ref": "#/definitions/Lua.workspace.dofileRoots"

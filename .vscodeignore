@@ -15,6 +15,7 @@
 !server/bin/*.dll
 !server/locale
 !server/script
+!server/addons/*.zip
 !server/main.lua
 !server/VERSION
 !server/changelog.md

@@ -2835,6 +2835,42 @@
 					"scope": "window",
 					"type": "boolean"
 				},
+				"Lua.workspace.addonOptions": {
+					"additionalProperties": {
+						"properties": {
+							"features": {
+								"additionalProperties": {
+									"type": [
+										"string",
+										"number",
+										"boolean",
+										"null"
+									]
+								},
+								"type": "object"
+							},
+							"path": {
+								"minLength": 1,
+								"type": "string"
+							}
+						},
+						"type": "object"
+					},
+					"default": {},
+					"markdownDescription": "%config.workspace.addonOptions%",
+					"scope": "window",
+					"title": "addonOptions",
+					"type": "object"
+				},
+				"Lua.workspace.addons": {
+					"default": [],
+					"items": {
+						"type": "string"
+					},
+					"markdownDescription": "%config.workspace.addons%",
+					"scope": "window",
+					"type": "array"
+				},
 				"Lua.workspace.dofileRoots": {
 					"default": [],
 					"items": {
@@ -3120,5 +3156,5 @@
 		"package": "node package/release.mjs package",
 		"release": "node package/release.mjs release"
 	},
-	"version": "4.0.7"
+	"version": "4.0.8"
 }

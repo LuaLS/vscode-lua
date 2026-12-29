@@ -45,8 +45,11 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           version="${version%-preview}"
           file="publish/vscode-lua-$version-$PLATFORM.vsix"
+          full="publish/vscode-lua-$version-$PLATFORM-full.vsix"
           test -s "$file"
+          test -s "$full"
           echo "VSIX=$file" >> "$GITHUB_ENV"
+          echo "FULL_VSIX=$full" >> "$GITHUB_ENV"
 
       - name: Publish GitHub release asset
         shell: bash
@@ -66,9 +69,11 @@ jobs:
           fi
           state=$(gh release view "$tag" --json isDraft,isPrerelease --jq '[.isDraft, .isPrerelease] | @tsv')
           [[ "$state" == $'false\t'"$preview" ]]
-          if ! gh release upload "$tag" "$VSIX"; then
-            gh release download "$tag" --pattern "${VSIX##*/}" --dir publish --clobber
-          fi
+          for asset in "$VSIX" "$FULL_VSIX"; do
+            if ! gh release upload "$tag" "$asset"; then
+              gh release download "$tag" --pattern "${asset##*/}" --dir publish --clobber
+            fi
+          done
 
       - uses: actions/setup-node@v4
         with:

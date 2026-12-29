@@ -41,9 +41,12 @@ jobs:
         run: |
           $phase = 'Extract VSIX'
           try {
-            $package = Get-Item -Path publish/*.vsix
+            $package = Get-Item -Path 'publish/*-${{ inputs.platform }}.vsix'
+            $fullPackage = Get-Item -Path 'publish/*-${{ inputs.platform }}-full.vsix'
             $destination = Join-Path $env:RUNNER_TEMP 'verify-vsix'
+            $fullDestination = Join-Path $env:RUNNER_TEMP 'verify-full-vsix'
             [IO.Compression.ZipFile]::ExtractToDirectory($package.FullName, $destination)
+            [IO.Compression.ZipFile]::ExtractToDirectory($fullPackage.FullName, $fullDestination)
             $extension = Join-Path $destination 'extension'
             $phase = 'Verify VSIX identity and release channel'
             [xml]$manifest = Get-Content -LiteralPath (Join-Path $destination 'extension.vsixmanifest') -Raw
@@ -58,6 +61,9 @@ jobs:
             $phase = 'Verify generated settings, translations, schemas and changelogs'
             node package/release.mjs verify $extension
             if ($LASTEXITCODE -ne 0) { throw 'Generated files do not match the packaged extension' }
+            $phase = 'Verify light and full packages offline'
+            node package/verify-addons.mjs $destination $fullDestination
+            if ($LASTEXITCODE -ne 0) { throw 'Addon package verification failed' }
             $phase = 'Check package contents'
             foreach ($file in 'client/out/src/extension.js', 'client/webvue/build/index.html', 'setting/schema.json') {
               if (!(Test-Path -LiteralPath (Join-Path $extension $file))) { throw "Missing $file" }
