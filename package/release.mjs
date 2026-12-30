@@ -32,7 +32,7 @@ function temporary(prefix, action) {
     try {
         return action(dir)
     } finally {
-        if (dirname(dir) === output) rmSync(dir, { recursive: true })
+        if (dirname(dir) === output) rmSync(dir, { recursive: true, maxRetries: 6, retryDelay: 200 })
     }
 }
 

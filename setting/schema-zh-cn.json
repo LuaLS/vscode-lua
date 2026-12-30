@@ -4,17 +4,17 @@
     "definitions": {
         "Lua.addonManager.enable": {
             "default": true,
-            "description": "启用扩展库管理器。",
+            "description": "启用声明包管理器。",
             "type": "boolean"
         },
         "Lua.addonManager.repositoryBranch": {
             "default": "",
-            "description": "扩展库管理器使用的 Git 分支。",
+            "description": "旧版管理器使用的 Git 分支。新版使用 LuaLS 声明包目录，忽略此项。",
             "type": "string"
         },
         "Lua.addonManager.repositoryPath": {
             "default": "",
-            "description": "扩展库管理器使用的仓库。",
+            "description": "旧版管理器使用的 Git 仓库。新版通过 `workspace.addonOptions` 引用本地声明包。",
             "type": "string"
         },
         "Lua.addonRepositoryPath": {

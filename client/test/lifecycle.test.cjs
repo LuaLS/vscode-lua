@@ -64,6 +64,7 @@ function fixture(trusted = true, executable = 'test-server', modules = {}) {
             },
         },
         window: {
+            onDidChangeActiveTextEditor: () => new Disposable(),
             createStatusBarItem: () => new Disposable(),
             createOutputChannel() {
                 const channel = new Disposable(() => { channel.closed = true })

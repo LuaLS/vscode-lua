@@ -3156,5 +3156,5 @@
 		"package": "node package/release.mjs package",
 		"release": "node package/release.mjs release"
 	},
-	"version": "4.0.8"
+	"version": "4.0.9"
 }

@@ -4,17 +4,17 @@
     "definitions": {
         "Lua.addonManager.enable": {
             "default": true,
-            "description": "Enable the addon manager.",
+            "description": "Enable the declaration package manager.",
             "type": "boolean"
         },
         "Lua.addonManager.repositoryBranch": {
             "default": "",
-            "description": "Git branch used by the addon manager.",
+            "description": "Legacy Git branch. The declaration package manager uses the LuaLS catalog and ignores this setting.",
             "type": "string"
         },
         "Lua.addonManager.repositoryPath": {
             "default": "",
-            "description": "Repository used by the addon manager.",
+            "description": "Legacy Git repository. Use `workspace.addonOptions` to reference local packages.",
             "type": "string"
         },
         "Lua.addonRepositoryPath": {

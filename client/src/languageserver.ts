@@ -38,7 +38,7 @@ function scheduleClient(action: () => Promise<void>): Promise<void> {
     return result;
 }
 
-async function getCommand(context: ExtensionContext, config: vscode.WorkspaceConfiguration) {
+export async function getCommand(context: ExtensionContext, config: vscode.WorkspaceConfiguration) {
     const executablePath = config.get("Lua.misc.executablePath");
 
     if (typeof executablePath !== "string")
