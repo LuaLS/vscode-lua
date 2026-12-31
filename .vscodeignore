@@ -20,6 +20,7 @@
 !server/VERSION
 !server/changelog.md
 !server/LICENSE
+!server/meta/metaprogram.lua
 !server/meta/template
 !server/meta/spell
 

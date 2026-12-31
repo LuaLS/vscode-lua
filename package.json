@@ -302,9 +302,11 @@
 									"type-cast-mismatch",
 									"type-inject-field",
 									"type-invalid-format",
+									"type-invalid-operator",
 									"type-missing-fields",
 									"type-missing-return-value",
 									"type-need-check-nil",
+									"type-not-callable",
 									"type-not-indexable",
 									"type-param-mismatch",
 									"type-redundant-return-value",
@@ -997,6 +999,17 @@
 							],
 							"type": "string"
 						},
+						"type-invalid-operator": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
 						"type-missing-fields": {
 							"enum": [
 								"Any",
@@ -1020,6 +1033,17 @@
 							"type": "string"
 						},
 						"type-need-check-nil": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"type-not-callable": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1906,6 +1930,19 @@
 							],
 							"type": "string"
 						},
+						"type-invalid-operator": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
 						"type-missing-fields": {
 							"enum": [
 								"Error",
@@ -1933,6 +1970,19 @@
 							"type": "string"
 						},
 						"type-need-check-nil": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"type-not-callable": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -2669,6 +2719,7 @@
 							"in",
 							"|lambda|",
 							"?.",
+							"?.:",
 							"?.(",
 							"?.[",
 							"?:",
@@ -2882,7 +2933,8 @@
 				},
 				"Lua.workspace.ignoreDir": {
 					"default": [
-						".vscode"
+						".vscode",
+						"CVS"
 					],
 					"items": {
 						"type": "string"
@@ -3156,5 +3208,5 @@
 		"package": "node package/release.mjs package",
 		"release": "node package/release.mjs release"
 	},
-	"version": "4.0.9"
+	"version": "4.0.10"
 }

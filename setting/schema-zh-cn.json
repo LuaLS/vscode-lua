@@ -240,9 +240,11 @@
                             "type-cast-mismatch",
                             "type-inject-field",
                             "type-invalid-format",
+                            "type-invalid-operator",
                             "type-missing-fields",
                             "type-missing-return-value",
                             "type-need-check-nil",
+                            "type-not-callable",
                             "type-not-indexable",
                             "type-param-mismatch",
                             "type-redundant-return-value",
@@ -561,6 +563,9 @@
                 "type-invalid-format": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
+                "type-invalid-operator": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
                 "type-missing-fields": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
@@ -568,6 +573,9 @@
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "type-need-check-nil": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "type-not-callable": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "type-not-indexable": {
@@ -802,6 +810,9 @@
                 "type-invalid-format": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
+                "type-invalid-operator": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
                 "type-missing-fields": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
@@ -809,6 +820,9 @@
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "type-need-check-nil": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "type-not-callable": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "type-not-indexable": {
@@ -862,7 +876,7 @@
         },
         "Lua.diagnostics.unusedLocalExclude": {
             "default": [],
-            "description": "不检查是否使用的局部变量名。",
+            "description": "跳过未使用检查的局部变量和局部函数名。",
             "items": {
                 "type": "string"
             },
@@ -1623,6 +1637,9 @@
                     "?.",
                     "+ ?.",
                     "- ?.",
+                    "?.:",
+                    "+ ?.:",
+                    "- ?.:",
                     "?.(",
                     "+ ?.(",
                     "- ?.(",
@@ -1995,7 +2012,8 @@
         },
         "Lua.workspace.ignoreDir": {
             "default": [
-                ".vscode"
+                ".vscode",
+                "CVS"
             ],
             "description": "扫描时忽略的文件和目录，使用 `.gitignore` 语法。",
             "items": {
@@ -2038,6 +2056,12 @@
                             {
                                 "additionalProperties": false,
                                 "properties": {
+                                    "ignoreDir": {
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "type": "array"
+                                    },
                                     "imports": {
                                         "items": {
                                             "type": "string"

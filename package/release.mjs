@@ -75,6 +75,9 @@ function sync(version, destination, verify = false) {
             writeFileSync(path, JSON.stringify(value, null, indent).replaceAll('\n', '\r\n') + '\r\n')
         }
     }
+    if (verify && read(join(destination, 'server/meta/metaprogram.lua')) !== read('server/meta/metaprogram.lua')) {
+        throw new Error('VSIX metaprogram declarations do not match the server')
+    }
     const changelog = read('server/changelog.md')
     const paths = destination === root ? ['changelog.md'] : ['changelog.md', 'server/changelog.md']
     for (const file of paths) {
@@ -109,7 +112,7 @@ function pack(version, target, extensionVersion) {
         for (const name of [
             'README.md', 'LICENSE', '.vscodeignore', 'images/logo.png',
             'server/main.lua', 'server/VERSION', 'server/LICENSE',
-            'server/locale', 'server/script', 'server/meta/template', 'server/meta/spell',
+            'server/locale', 'server/script', 'server/meta/metaprogram.lua', 'server/meta/template', 'server/meta/spell',
             'server/bin/main.lua', host,
             'client/package.json', 'client/package-lock.json', 'client/tsconfig.json', 'client/src',
             'client/web/dist',

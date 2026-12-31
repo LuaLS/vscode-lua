@@ -209,7 +209,7 @@
     "config.diagnostics.unused-label": "未使用的标签",
     "config.diagnostics.unused-local": "未使用的局部变量",
     "config.diagnostics.unused-vararg": "未使用的不定参数",
-    "config.diagnostics.unusedLocalExclude": "不检查是否使用的局部变量名。",
+    "config.diagnostics.unusedLocalExclude": "跳过未使用检查的局部变量和局部函数名。",
     "config.diagnostics.validScheme": "对使用以下 scheme 的lua文件启用诊断。",
     "config.diagnostics.variable-not-declared": "使用未声明的变量",
     "config.diagnostics.workspaceDelay": "工作区诊断的延迟毫秒数。负值关闭自动工作区诊断。",

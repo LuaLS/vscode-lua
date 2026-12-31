@@ -209,7 +209,7 @@
     "config.diagnostics.unused-label": "Enable unused label diagnostics.",
     "config.diagnostics.unused-local": "Enable unused local variable diagnostics.",
     "config.diagnostics.unused-vararg": "Enable unused vararg diagnostics.",
-    "config.diagnostics.unusedLocalExclude": "Local names to exclude from unused variable checks.",
+    "config.diagnostics.unusedLocalExclude": "Names to exclude from unused local variable and function checks.",
     "config.diagnostics.validScheme": "Enable diagnostics for Lua files that use the following scheme.",
     "config.diagnostics.variable-not-declared": "Using an undeclared variable",
     "config.diagnostics.workspaceDelay": "Delay in milliseconds before workspace diagnostics. A negative value disables automatic workspace diagnostics.",
