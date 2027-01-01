@@ -13,6 +13,7 @@
 !server/bin/luals
 !server/bin/luals.exe
 !server/bin/*.dll
+!server/bin/licenses/*.txt
 !server/locale
 !server/script
 !server/addons/*.zip

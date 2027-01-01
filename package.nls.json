@@ -481,5 +481,6 @@
     "ui.UpdateToR": "Update to r",
     "ui.Updates": "Updates",
     "ui.Working": "Working…",
-    "ui.Workspace": "Workspace: {}"
+    "ui.Workspace": "Workspace: {}",
+    "config.hint.maxTypeLength": "Maximum number of Unicode characters in a variable or parameter type hint, including the prefix. Use -1 for no limit or 0 to hide type hints."
 }

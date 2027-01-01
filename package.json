@@ -289,6 +289,7 @@
 									"syntax-redefined-label",
 									"syntax-set-const",
 									"syntax-statement-after-return",
+									"syntax-unexpected-comma",
 									"syntax-unfinished-cat-string",
 									"syntax-unfinished-comment",
 									"syntax-unfinished-string",
@@ -296,6 +297,7 @@
 									"syntax-unknown-attribute",
 									"syntax-unsupported-statement",
 									"syntax-unsupported-version-symbol",
+									"syntax-upvalue-limit",
 									"syntax-varargs-outside-function",
 									"trailing-space",
 									"type-assign-mismatch",
@@ -2368,6 +2370,12 @@
 					"scope": "window",
 					"type": "boolean"
 				},
+				"Lua.hint.maxTypeLength": {
+					"default": -1,
+					"markdownDescription": "%config.hint.maxTypeLength%",
+					"scope": "window",
+					"type": "integer"
+				},
 				"Lua.hint.paramName": {
 					"default": "Literal",
 					"enum": [
@@ -2783,7 +2791,8 @@
 							"~=",
 							"const",
 							"->",
-							"number_underscore"
+							"number_underscore",
+							"line_directive"
 						],
 						"type": "string"
 					},
@@ -3258,5 +3267,5 @@
 		"package": "node package/release.mjs package",
 		"release": "node package/release.mjs release"
 	},
-	"version": "4.0.11"
+	"version": "4.0.12"
 }

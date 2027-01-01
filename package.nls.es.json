@@ -481,5 +481,6 @@
     "ui.UpdateToR": "Actualizar a r",
     "ui.Updates": "Actualizaciones",
     "ui.Working": "Trabajando…",
-    "ui.Workspace": "Espacio de trabajo: {}"
+    "ui.Workspace": "Espacio de trabajo: {}",
+    "config.hint.maxTypeLength": "Número máximo de caracteres Unicode en una sugerencia de tipo de variable o parámetro, incluido el prefijo. Use -1 para sin límite o 0 para ocultar las sugerencias de tipo."
 }

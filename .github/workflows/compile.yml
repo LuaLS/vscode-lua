@@ -27,9 +27,32 @@ jobs:
 
       - uses: actboy168/setup-luamake@master
 
+      - name: Set up Zig for Linux
+        if: startsWith(inputs.platform, 'linux-')
+        working-directory: server
+        shell: bash
+        run: |
+          python3 -m pip install --disable-pip-version-check --no-deps --only-binary=:all: \
+            --require-hashes --target "$RUNNER_TEMP/zig" -r make/zig-requirements.txt
+          echo "$RUNNER_TEMP/zig/ziglang" >> "$GITHUB_PATH"
+          echo "USE_ZIG=1" >> "$GITHUB_ENV"
+
       - name: Build and test LuaLS
         working-directory: server
         run: luamake -platform ${{ inputs.platform }}
+
+      - name: Check Linux ABI and include runtime licenses
+        if: startsWith(inputs.platform, 'linux-')
+        working-directory: server
+        shell: bash
+        run: |
+          python3 make/check-linux.py "${{ inputs.platform }}" bin/luals
+          libs="$RUNNER_TEMP/zig/ziglang/lib"
+          mkdir -p bin/licenses
+          cp "$RUNNER_TEMP/zig/ziglang/LICENSE" bin/licenses/zig.txt
+          for lib in libcxx libcxxabi libunwind; do
+            cp "$libs/$lib/LICENSE.TXT" "bin/licenses/$lib.txt"
+          done
 
       - name: Package extension
         run: |
@@ -48,6 +71,20 @@ jobs:
             [IO.Compression.ZipFile]::ExtractToDirectory($package.FullName, $destination)
             [IO.Compression.ZipFile]::ExtractToDirectory($fullPackage.FullName, $fullDestination)
             $extension = Join-Path $destination 'extension'
+            if ($IsLinux) {
+              $phase = 'Verify packaged Linux ABI and licenses'
+              foreach ($dir in $destination, $fullDestination) {
+                $bin = Join-Path $dir 'extension/server/bin'
+                python3 server/make/check-linux.py '${{ inputs.platform }}' (Join-Path $bin 'luals')
+                if ($LASTEXITCODE -ne 0) { throw 'Incompatible packaged Linux binary' }
+                foreach ($name in 'zig', 'libcxx', 'libcxxabi', 'libunwind') {
+                  $file = "licenses/$name.txt"
+                  if ((Get-FileHash (Join-Path $bin $file)).Hash -ne (Get-FileHash "server/bin/$file").Hash) {
+                    throw "Unexpected packaged license $file"
+                  }
+                }
+              }
+            }
             $phase = 'Verify VSIX identity and release channel'
             [xml]$manifest = Get-Content -LiteralPath (Join-Path $destination 'extension.vsixmanifest') -Raw
             $metadata = $manifest.PackageManifest.Metadata

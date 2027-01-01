@@ -1,5 +1,104 @@
 # Changelog
 
+## 4.0.12 (Preview)
+`2027-01-02`
+
+### Highlights
+
+* `NEW` Limit the length of inlay type hints with `hint.maxTypeLength`. Hover over a shortened hint to see the full type. [#2785](https://github.com/LuaLS/lua-language-server/issues/2785)
+* `NEW` Hover over a string argument to read its description. You can also search those descriptions in the completion list. [#2436](https://github.com/LuaLS/lua-language-server/issues/2436)
+* `NEW` Choose **Add function annotations** on a function header to insert parameter and return types. [#2517](https://github.com/LuaLS/lua-language-server/issues/2517)
+* `NEW` Convert between `if/else` and `and/or` assignments to the same local when the first branch assigns a truthy literal. [#1498](https://github.com/LuaLS/lua-language-server/issues/1498)
+* `NEW` Expand Selection now steps through string contents, whole strings, field accesses and functions. [#3455](https://github.com/LuaLS/lua-language-server/issues/3455)
+* `NEW` Preview colors and switch between hex, RGB and RGBA formats in the editor. [#3493](https://github.com/LuaLS/lua-language-server/issues/3493)
+* `NEW` Add a reason after `@nodiscard` to explain why callers should use the result. [#3173](https://github.com/LuaLS/lua-language-server/issues/3173)
+* `NEW` Recognize LuaJIT line directives in generated files with `runtime.enableLuaJITExtensions` or the `line_directive` nonstandard symbol. [#3508](https://github.com/LuaLS/lua-language-server/issues/3508)
+* `NEW` Export one namespace to JSON and Markdown with `--doc-filter`. `--doc-update` remembers the filter. [#2630](https://github.com/LuaLS/lua-language-server/issues/2630)
+* `NEW` Use `doc.json` to find the declaring class of an inherited member, deprecated functions and custom function tags in declaration order. [#2416](https://github.com/LuaLS/lua-language-server/issues/2416) [#3314](https://github.com/LuaLS/lua-language-server/issues/3314)
+* `NEW` Download native Windows ARM64 builds of the standalone server, including a full offline package. [#2902](https://github.com/LuaLS/lua-language-server/issues/2902) [#3337](https://github.com/LuaLS/lua-language-server/issues/3337) [#3417](https://github.com/LuaLS/lua-language-server/issues/3417)
+* `CHG` The contributor guide now covers writing a regression test and choosing between LuaMake and the server test runner. [#3108](https://github.com/LuaLS/lua-language-server/issues/3108) [#2855](https://github.com/LuaLS/lua-language-server/issues/2855)
+
+### Completion and editing
+
+* `FIX` Reduce completion delays and peak memory use while typing in large files. [#2803](https://github.com/LuaLS/lua-language-server/issues/2803)
+* `FIX` Complete chained methods across line breaks and intervening comments. [#2915](https://github.com/LuaLS/lua-language-server/issues/2915)
+* `FIX` Complete dictionary keys from aliases, enums and global table initializers, including nested dictionaries and keys declared in another file. [#2791](https://github.com/LuaLS/lua-language-server/issues/2791) [#2589](https://github.com/LuaLS/lua-language-server/issues/2589) [#2332](https://github.com/LuaLS/lua-language-server/issues/2332) [#1577](https://github.com/LuaLS/lua-language-server/issues/1577)
+* `FIX` Restore namespace completions for generated `@meta` declarations that omit intermediate tables or contain an unrelated conflicting branch. [#1948](https://github.com/LuaLS/lua-language-server/issues/1948) [#2306](https://github.com/LuaLS/lua-language-server/issues/2306)
+* `FIX` Complete fields and find their declarations through class aliases, inferred table arguments and unions narrowed by a literal tag. [#2109](https://github.com/LuaLS/lua-language-server/issues/2109) [#911](https://github.com/LuaLS/lua-language-server/issues/911)
+* `FIX` Keep completions available after a brace, comma or newline when Enter is disabled for suggestions. Keep callback snippets visible while typing `function`. [#1439](https://github.com/LuaLS/lua-language-server/issues/1439) [#857](https://github.com/LuaLS/lua-language-server/issues/857)
+* `FIX` Restore last-element and append completions after `[#`, including the closing bracket in the suggestion. [#2404](https://github.com/LuaLS/lua-language-server/issues/2404)
+* `FIX` Keep annotated flag suggestions and their descriptions when combining flags with `|`, `&`, or `~` in a call. [#1748](https://github.com/LuaLS/lua-language-server/issues/1748)
+* `FIX` Use the existing loop indentation when completing `goto continue` and inserting its label. [#2041](https://github.com/LuaLS/lua-language-server/issues/2041)
+* `FIX` Declare inferred generics when generating function annotations with `---`.
+* `FIX` Respect the editor’s indentation settings on Enter and preserve indentation inside multiline table indexes. [#2689](https://github.com/LuaLS/lua-language-server/issues/2689) [#3460](https://github.com/LuaLS/lua-language-server/issues/3460)
+* `FIX` Keep unchanged lines outside formatting edits so editors can preserve folds and virtual text. [#1049](https://github.com/LuaLS/lua-language-server/issues/1049) [#1471](https://github.com/LuaLS/lua-language-server/issues/1471)
+* `FIX` Fold adjacent aliases separately and keep functions foldable when a comment follows the header. [#3518](https://github.com/LuaLS/lua-language-server/issues/3518) [#2552](https://github.com/LuaLS/lua-language-server/issues/2552)
+* `FIX` Highlight function-valued keys in table constructors as methods at their declaration. [#3318](https://github.com/LuaLS/lua-language-server/issues/3318)
+* `FIX` Avoid an internal error when an editor requests code actions without sending a diagnostics list. [#3413](https://github.com/LuaLS/lua-language-server/issues/3413)
+
+### Hover, hints and navigation
+
+* `FIX` Preserve parameter, return and field descriptions in hover and signature help, including paragraphs, Markdown lists and code examples. [#3083](https://github.com/LuaLS/lua-language-server/issues/3083) [#2333](https://github.com/LuaLS/lua-language-server/issues/2333) [#2389](https://github.com/LuaLS/lua-language-server/issues/2389)
+* `FIX` Show `@see` references without duplicating class descriptions or striking through unresolved names. [#2570](https://github.com/LuaLS/lua-language-server/issues/2570) [#2889](https://github.com/LuaLS/lua-language-server/issues/2889)
+* `FIX` Show documentation for numeric keys and constructor fields, including the element type of a nested generic array. [#1817](https://github.com/LuaLS/lua-language-server/issues/1817) [#3514](https://github.com/LuaLS/lua-language-server/issues/3514)
+* `FIX` Show descriptions of named union members and aliases, and keep the broader type visible alongside literal choices. [#2885](https://github.com/LuaLS/lua-language-server/issues/2885) [#2284](https://github.com/LuaLS/lua-language-server/issues/2284) [#1627](https://github.com/LuaLS/lua-language-server/issues/1627)
+* `FIX` Keep escaped line breaks and tabs on one line in hover types and table keys. [#2440](https://github.com/LuaLS/lua-language-server/issues/2440)
+* `FIX` Show cross-file inlay hints on first open in clients that cannot refresh hints after indexing. [#3344](https://github.com/LuaLS/lua-language-server/issues/3344)
+* `FIX` Find references and rename fields from constructor keys and methods across module boundaries. Keep different array entries separate. [#1281](https://github.com/LuaLS/lua-language-server/issues/1281) [#2962](https://github.com/LuaLS/lua-language-server/issues/2962)
+* `FIX` Find the annotated field with Go to Declaration and avoid jumping to an unrelated assignment in another file with Go to Definition. [#3222](https://github.com/LuaLS/lua-language-server/issues/3222)
+* `FIX` Renaming a field on a table with `__index` could change the fallback table’s key. Local aliases could also show a stale value after an assignment. [#2380](https://github.com/LuaLS/lua-language-server/issues/2380)
+
+### Type inference and diagnostics
+
+* `FIX` Warn when a call result or an explicitly nullable global is indexed or called without a nil check. [#2930](https://github.com/LuaLS/lua-language-server/issues/2930) [#2450](https://github.com/LuaLS/lua-language-server/issues/2450)
+* `FIX` Check required named fields even alongside index signatures. Report assignments of `nil` to required, non-nullable fields. [#2315](https://github.com/LuaLS/lua-language-server/issues/2315) [#2283](https://github.com/LuaLS/lua-language-server/issues/2283) [#2279](https://github.com/LuaLS/lua-language-server/issues/2279)
+* `FIX` Check extra keys and incompatible values in exact class constructors, unions of exact classes and records with a `[any]: never` fallback. [#3410](https://github.com/LuaLS/lua-language-server/issues/3410) [#2288](https://github.com/LuaLS/lua-language-server/issues/2288) [#3295](https://github.com/LuaLS/lua-language-server/issues/3295)
+* `FIX` Report incompatible values passed to `table.insert` and other declared array writers, including calls with a position argument. [#2095](https://github.com/LuaLS/lua-language-server/issues/2095)
+* `FIX` Track writes through stable aliases of global tables across files and check assignments through aliases of class tables. [#2313](https://github.com/LuaLS/lua-language-server/issues/2313) [#1781](https://github.com/LuaLS/lua-language-server/issues/1781)
+* `FIX` Resolve fields of shared environments such as `Lua.Global` through bare names. Check writes to declared sandbox fields without flagging them as new globals. [#2714](https://github.com/LuaLS/lua-language-server/issues/2714) [#3198](https://github.com/LuaLS/lua-language-server/issues/3198)
+* `FIX` Report deprecated global names across files and include replacement advice from `@deprecated`. [#3074](https://github.com/LuaLS/lua-language-server/issues/3074) [#2202](https://github.com/LuaLS/lua-language-server/issues/2202)
+* `FIX` Preserve narrowing after consecutive nil checks and in short-circuit expressions whose first call result is always truthy. [#2233](https://github.com/LuaLS/lua-language-server/issues/2233) [#2189](https://github.com/LuaLS/lua-language-server/issues/2189)
+* `FIX` Respect guards on fields of local class tables and avoid false nil warnings for locals that still hold a non-nil literal initializer. [#1664](https://github.com/LuaLS/lua-language-server/issues/1664) [#1457](https://github.com/LuaLS/lua-language-server/issues/1457)
+* `FIX` Recognize callable tables in direct calls and callbacks such as `pcall`, even when the metatable is set separately. [#95](https://github.com/LuaLS/lua-language-server/issues/95) [#3274](https://github.com/LuaLS/lua-language-server/issues/3274) [#3272](https://github.com/LuaLS/lua-language-server/issues/3272)
+* `FIX` Preserve table fields and call signatures when a generic `__index` returns its key, and infer the value of each missing field from that key. [#95](https://github.com/LuaLS/lua-language-server/issues/95)
+* `FIX` Count the receiver once in colon calls through callable tables and named function fields, and check the remaining arguments in order. [#2576](https://github.com/LuaLS/lua-language-server/issues/2576) [#2434](https://github.com/LuaLS/lua-language-server/issues/2434)
+* `FIX` Keep function signatures intact when several functions share a line or LuaCats comments appear inside a parameter list. [#3001](https://github.com/LuaLS/lua-language-server/issues/3001) [#2250](https://github.com/LuaLS/lua-language-server/issues/2250)
+* `FIX` Infer callback parameters in mixed-type arrays and fields, and when another argument names a callback type alias. [#2355](https://github.com/LuaLS/lua-language-server/issues/2355) [#2250](https://github.com/LuaLS/lua-language-server/issues/2250)
+* `FIX` Use the callback's declared receiver and parameters for methods defined on factory results, keeping inherited methods' more specific receivers. [#3120](https://github.com/LuaLS/lua-language-server/issues/3120)
+* `FIX` Keep the variadic element type for every named parameter that receives it in a function implementation. [#2556](https://github.com/LuaLS/lua-language-server/issues/2556)
+* `FIX` Check missing arguments and nil values consistently for `unknown` and other non-nullable built-in types, including their aliases. [#2637](https://github.com/LuaLS/lua-language-server/issues/2637)
+* `FIX` Use the correct read or write type for class index signatures and avoid reporting read-only properties as undeclared fields. [#1930](https://github.com/LuaLS/lua-language-server/issues/1930)
+* `FIX` Apply member visibility patterns to class fields defined by assignment, including fixed string keys. [#2754](https://github.com/LuaLS/lua-language-server/issues/2754)
+* `FIX` Recognize inherited class tables inside arrays, records and dictionaries when checking assignments, arguments and returns. [#3345](https://github.com/LuaLS/lua-language-server/issues/3345)
+* `FIX` Recognize generic base classes declared through a type parameter and keep each class’s type arguments in intersections. [#2645](https://github.com/LuaLS/lua-language-server/issues/2645) [#1272](https://github.com/LuaLS/lua-language-server/issues/1272)
+* `FIX` Report functions that exceed the upvalue limit for the selected Lua version. [#2578](https://github.com/LuaLS/lua-language-server/issues/2578)
+* `FIX` Avoid suggesting a negative loop step when a local starting value is known to be at or below 1. [#2973](https://github.com/LuaLS/lua-language-server/issues/2973) [#2818](https://github.com/LuaLS/lua-language-server/issues/2818)
+* `FIX` Point to the stray comma before an assignment on the next line and keep that assignment intact. [#2564](https://github.com/LuaLS/lua-language-server/issues/2564)
+* `FIX` Parse fractional and hexadecimal LuaCats literals without truncation and preserve their spelling in argument suggestions and hover choices. [#2990](https://github.com/LuaLS/lua-language-server/issues/2990) [#2929](https://github.com/LuaLS/lua-language-server/issues/2929)
+
+### Workspace and file watching
+
+* `FIX` Keep scans inside the intended project for virtual workspaces, filesystem roots and workspace URIs with repeated or trailing separators. [#3516](https://github.com/LuaLS/lua-language-server/issues/3516) [#2572](https://github.com/LuaLS/lua-language-server/issues/2572) [#2317](https://github.com/LuaLS/lua-language-server/issues/2317) [#3275](https://github.com/LuaLS/lua-language-server/issues/3275)
+* `FIX` Handle spaces, non-ASCII characters and escaped paths in ignore patterns, module suggestions and rename edits. [#2152](https://github.com/LuaLS/lua-language-server/issues/2152) [#2593](https://github.com/LuaLS/lua-language-server/issues/2593)
+* `FIX` Keep the exact value of concatenated constant strings so that modules loaded with a known prefix retain their members. [#3409](https://github.com/LuaLS/lua-language-server/issues/3409)
+* `FIX` Keep saved files indexed after closing their tabs and refresh navigation after moves and case-only renames. [#3478](https://github.com/LuaLS/lua-language-server/issues/3478) [#2234](https://github.com/LuaLS/lua-language-server/issues/2234)
+* `FIX` Avoid exhausting Linux file watches on ignored directories. Refresh files after reloads, folder moves and edits through symlinks. [#1709](https://github.com/LuaLS/lua-language-server/issues/1709) [#2003](https://github.com/LuaLS/lua-language-server/issues/2003)
+* `FIX` Files under Windows directory junctions and directory symlinks could stay out of date after edits on disk. [#3181](https://github.com/LuaLS/lua-language-server/issues/3181)
+* `FIX` Avoid a startup error when a client sends a string for a map setting such as `files.exclude`. [#2944](https://github.com/LuaLS/lua-language-server/issues/2944)
+* `FIX` Avoid a spurious “Document changed during diagnosis” error when a CLI session checks a module immediately after a disk edit. [#2625](https://github.com/LuaLS/lua-language-server/issues/2625)
+
+### Standard libraries, documentation and builds
+
+* `FIX` Keep the individual return types of `unpack` and `table.unpack` for records with consecutive required numeric keys. [#2873](https://github.com/LuaLS/lua-language-server/issues/2873)
+* `FIX` Correct the iterator parameters and three return values of `__pairs` and `__ipairs` in the standard library. [#2993](https://github.com/LuaLS/lua-language-server/issues/2993)
+* `FIX` Accept integer stack levels in `setfenv` on Lua 5.1 and LuaJIT and show no return values for level zero. [#2503](https://github.com/LuaLS/lua-language-server/issues/2503)
+* `FIX` Infer the signed 32-bit result of LuaJIT `bit.bor` for known integer arguments and report missing required arguments with non-nullable generic constraints. [#1520](https://github.com/LuaLS/lua-language-server/issues/1520)
+* `FIX` Clarify how `rawset` bypasses `__newindex` and what `tonumber` returns when conversion fails. [#3483](https://github.com/LuaLS/lua-language-server/issues/3483)
+* `FIX` Export class operators, method documentation and links, enum descriptions, member comments and source ranges. [#3026](https://github.com/LuaLS/lua-language-server/issues/3026) [#3194](https://github.com/LuaLS/lua-language-server/issues/3194) [#2530](https://github.com/LuaLS/lua-language-server/issues/2530)
+* `FIX` Honor the CLI language when displaying test progress, results and invalid suite names. [#3139](https://github.com/LuaLS/lua-language-server/issues/3139)
+* `FIX` Restore glibc 2.17 compatibility for the Linux x64 and ARM64 servers bundled with the VS Code extension.
+* `FIX` Fall back to the host architecture when `uname -m` is unavailable and keep MSVC-only flags and runtime files out of MinGW builds. [#3240](https://github.com/LuaLS/lua-language-server/issues/3240)
+
 ## 4.0.11 (Preview)
 `2027-01-01`
 

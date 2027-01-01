@@ -91,6 +91,7 @@ Software that the language server (or the development of it) uses:
 
 * [bee.lua](https://github.com/actboy168/bee.lua)
 * [luamake](https://github.com/actboy168/luamake)
+* [Zig](https://ziglang.org/) via [ziglang](https://pypi.org/project/ziglang/) and [LLVM runtimes](https://github.com/llvm/llvm-project) for Linux release builds
 * [LPegLabel](https://github.com/sqmedeiros/lpeglabel)
 * [LuaParser](https://github.com/LuaLS/LuaParser)
 * [ScreenToGif](https://github.com/NickeManarin/ScreenToGif)

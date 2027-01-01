@@ -481,5 +481,6 @@
     "ui.UpdateToR": "Atualizar para r",
     "ui.Updates": "Atualizações",
     "ui.Working": "Trabalhando…",
-    "ui.Workspace": "Espaço de trabalho: {}"
+    "ui.Workspace": "Espaço de trabalho: {}",
+    "config.hint.maxTypeLength": "Número máximo de caracteres Unicode em uma dica de tipo de variável ou parâmetro, incluindo o prefixo. Use -1 para sem limite ou 0 para ocultar dicas de tipo."
 }

@@ -481,5 +481,6 @@
     "ui.UpdateToR": "更新到 r",
     "ui.Updates": "可更新",
     "ui.Working": "正在处理…",
-    "ui.Workspace": "工作区为 {}"
+    "ui.Workspace": "工作区为 {}",
+    "config.hint.maxTypeLength": "局部变量和形参的类型提示最多显示的 Unicode 字符数，包含前缀。设为 -1 不限长度，设为 0 隐藏类型提示。"
 }

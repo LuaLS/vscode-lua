@@ -227,6 +227,7 @@
                             "syntax-redefined-label",
                             "syntax-set-const",
                             "syntax-statement-after-return",
+                            "syntax-unexpected-comma",
                             "syntax-unfinished-cat-string",
                             "syntax-unfinished-comment",
                             "syntax-unfinished-string",
@@ -234,6 +235,7 @@
                             "syntax-unknown-attribute",
                             "syntax-unsupported-statement",
                             "syntax-unsupported-version-symbol",
+                            "syntax-upvalue-limit",
                             "syntax-varargs-outside-function",
                             "trailing-space",
                             "type-assign-mismatch",
@@ -1012,6 +1014,11 @@
             "description": "Show inlay hints.",
             "type": "boolean"
         },
+        "Lua.hint.maxTypeLength": {
+            "default": -1,
+            "description": "Maximum number of Unicode characters in a variable or parameter type hint, including the prefix. Use -1 for no limit or 0 to hide type hints.",
+            "type": "integer"
+        },
         "Lua.hint.paramName": {
             "default": "Literal",
             "description": "Show parameter names at call sites.",
@@ -1695,7 +1702,10 @@
                     "- ->",
                     "number_underscore",
                     "+ number_underscore",
-                    "- number_underscore"
+                    "- number_underscore",
+                    "line_directive",
+                    "+ line_directive",
+                    "- line_directive"
                 ],
                 "type": "string"
             },
@@ -2350,6 +2360,9 @@
                         "hint.enable": {
                             "$ref": "#/definitions/Lua.hint.enable"
                         },
+                        "hint.maxTypeLength": {
+                            "$ref": "#/definitions/Lua.hint.maxTypeLength"
+                        },
                         "hint.paramName": {
                             "$ref": "#/definitions/Lua.hint.paramName"
                         },
@@ -2655,6 +2668,9 @@
                 },
                 "^Lua\\.hint\\.enable$": {
                     "$ref": "#/definitions/Lua.hint.enable"
+                },
+                "^Lua\\.hint\\.maxTypeLength$": {
+                    "$ref": "#/definitions/Lua.hint.maxTypeLength"
                 },
                 "^Lua\\.hint\\.paramName$": {
                     "$ref": "#/definitions/Lua.hint.paramName"
@@ -3209,6 +3225,9 @@
                         "enable": {
                             "$ref": "#/definitions/Lua.hint.enable"
                         },
+                        "maxTypeLength": {
+                            "$ref": "#/definitions/Lua.hint.maxTypeLength"
+                        },
                         "paramName": {
                             "$ref": "#/definitions/Lua.hint.paramName"
                         },
@@ -3235,6 +3254,9 @@
                 },
                 "hint.enable": {
                     "$ref": "#/definitions/Lua.hint.enable"
+                },
+                "hint.maxTypeLength": {
+                    "$ref": "#/definitions/Lua.hint.maxTypeLength"
                 },
                 "hint.paramName": {
                     "$ref": "#/definitions/Lua.hint.paramName"
@@ -3793,6 +3815,9 @@
                 "hint.enable": {
                     "$ref": "#/definitions/Lua.hint.enable"
                 },
+                "hint.maxTypeLength": {
+                    "$ref": "#/definitions/Lua.hint.maxTypeLength"
+                },
                 "hint.paramName": {
                     "$ref": "#/definitions/Lua.hint.paramName"
                 },
@@ -4119,6 +4144,9 @@
         },
         "^Lua\\.hint\\.enable$": {
             "$ref": "#/definitions/Lua.hint.enable"
+        },
+        "^Lua\\.hint\\.maxTypeLength$": {
+            "$ref": "#/definitions/Lua.hint.maxTypeLength"
         },
         "^Lua\\.hint\\.paramName$": {
             "$ref": "#/definitions/Lua.hint.paramName"
@@ -4700,6 +4728,9 @@
                 "enable": {
                     "$ref": "#/definitions/Lua.hint.enable"
                 },
+                "maxTypeLength": {
+                    "$ref": "#/definitions/Lua.hint.maxTypeLength"
+                },
                 "paramName": {
                     "$ref": "#/definitions/Lua.hint.paramName"
                 },
@@ -4726,6 +4757,9 @@
         },
         "hint.enable": {
             "$ref": "#/definitions/Lua.hint.enable"
+        },
+        "hint.maxTypeLength": {
+            "$ref": "#/definitions/Lua.hint.maxTypeLength"
         },
         "hint.paramName": {
             "$ref": "#/definitions/Lua.hint.paramName"

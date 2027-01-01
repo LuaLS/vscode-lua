@@ -125,6 +125,7 @@ function pack(version, target, extensionVersion) {
             if (/^package\.nls(?:\.[\w-]+)?\.json$/.test(name)) copy(name)
         }
         sync(extensionVersion, stage)
+        if (platform === 'linux' && existsSync('server/bin/licenses')) copy('server/bin/licenses')
         if (process.platform === 'win32') {
             for (const dll of readdirSync('server/bin')) {
                 if (/^(?:msvcp|vcruntime|concrt)\d+(?:_\d+|_atomic_wait|_codecvt_ids|_threads)?\.dll$/i.test(dll)) {

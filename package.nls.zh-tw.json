@@ -481,5 +481,6 @@
     "ui.UpdateToR": "更新至 r",
     "ui.Updates": "更新",
     "ui.Working": "處理中…",
-    "ui.Workspace": "工作區：{}"
+    "ui.Workspace": "工作區：{}",
+    "config.hint.maxTypeLength": "變數或參數型別提示的最大 Unicode 字元數（含前綴）。使用 -1 表示不限制，或使用 0 隱藏型別提示。"
 }

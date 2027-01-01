@@ -481,5 +481,6 @@
     "ui.UpdateToR": "rに更新",
     "ui.Updates": "更新",
     "ui.Working": "処理中…",
-    "ui.Workspace": "ワークスペース: {}"
+    "ui.Workspace": "ワークスペース: {}",
+    "config.hint.maxTypeLength": "変数またはパラメータの型ヒントに含める Unicode 文字の最大数（プレフィックスを含む）。-1 で無制限、0 で型ヒントを非表示にします。"
 }
