@@ -132,7 +132,9 @@
                             "cats-invalid-format-tag",
                             "cats-invalid-operator",
                             "cats-missing-global",
+                            "cats-missing-internal-signature",
                             "cats-missing-local-export",
+                            "cats-missing-public-signature",
                             "cats-type-argument-count",
                             "cats-type-argument-mismatch",
                             "cats-undefined-class",
@@ -440,7 +442,13 @@
                 "cats-missing-global": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
+                "cats-missing-internal-signature": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
                 "cats-missing-local-export": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-missing-public-signature": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "cats-type-argument-count": {
@@ -687,7 +695,13 @@
                 "cats-missing-global": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
+                "cats-missing-internal-signature": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
                 "cats-missing-local-export": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-missing-public-signature": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "cats-type-argument-count": {
@@ -1054,7 +1068,7 @@
         },
         "Lua.hover.maxTypes": {
             "default": 10,
-            "description": "Maximum number of union members to show on hover. The limit excludes `nil`. Set to `-1` to show all members.",
+            "description": "Initial limit for each union or list of literal choices on hover, excluding `nil`. Set to `-1` to show all or `0` to hide choice lists.",
             "type": "integer"
         },
         "Lua.hover.previewFields": {

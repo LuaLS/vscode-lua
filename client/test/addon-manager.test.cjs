@@ -210,3 +210,15 @@ test('built webview manages a split project through the bundled CLI without Git 
     assert.deepEqual(configData()['workspace.addonOptions'], after['workspace.addonOptions'])
     assert.ok(fs.existsSync(path.join(destination, 'library/demo.lua')))
 })
+
+test('extension locales resolve VS Code aliases and keep replacement text literal', () => {
+    const { uiMessages, localizer } = require('../out/src/localization')
+    for (const [language, suffix] of Object.entries({
+        ja: 'ja-jp', es: 'es-419', 'zh-Hant-HK': 'zh-tw', 'zh-CN': 'zh-cn', pt: 'pt-br',
+    })) {
+        const messages = require('../../package.nls.' + suffix + '.json')
+        assert.equal(uiMessages(language)['ui.InstallAndEnable'], messages['ui.InstallAndEnable'])
+        assert.ok(Object.keys(uiMessages(language)).every(key => key.startsWith('ui.')))
+    }
+    assert.equal(localizer('unknown')('ui.Workspace', '$&'), 'Workspace: $&')
+})

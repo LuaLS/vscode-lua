@@ -132,7 +132,9 @@
                             "cats-invalid-format-tag",
                             "cats-invalid-operator",
                             "cats-missing-global",
+                            "cats-missing-internal-signature",
                             "cats-missing-local-export",
+                            "cats-missing-public-signature",
                             "cats-type-argument-count",
                             "cats-type-argument-mismatch",
                             "cats-undefined-class",
@@ -440,7 +442,13 @@
                 "cats-missing-global": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
+                "cats-missing-internal-signature": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
                 "cats-missing-local-export": {
+                    "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
+                },
+                "cats-missing-public-signature": {
                     "$ref": "#/definitions/Lua.diagnostics.neededFileStatus/additionalProperties"
                 },
                 "cats-type-argument-count": {
@@ -687,7 +695,13 @@
                 "cats-missing-global": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
+                "cats-missing-internal-signature": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
                 "cats-missing-local-export": {
+                    "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
+                },
+                "cats-missing-public-signature": {
                     "$ref": "#/definitions/Lua.diagnostics.severity/additionalProperties"
                 },
                 "cats-type-argument-count": {
@@ -1054,7 +1068,7 @@
         },
         "Lua.hover.maxTypes": {
             "default": 10,
-            "description": "悬浮提示中最多显示的联合类型成员数。`nil` 不计入上限，设为 `-1` 显示全部。",
+            "description": "悬浮中每个联合类型或每组字面量候选的首屏上限。`nil` 不计数。设为 `-1` 显示全部，设为 `0` 隐藏候选列表。",
             "type": "integer"
         },
         "Lua.hover.previewFields": {

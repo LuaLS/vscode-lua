@@ -27,7 +27,7 @@
 		"commands": [
 			{
 				"command": "lua.psi.view",
-				"title": "Lua Psi Viewer"
+				"title": "%command.psi.view%"
 			},
 			{
 				"command": "lua.addon_manager.open",
@@ -194,7 +194,9 @@
 									"cats-invalid-format-tag",
 									"cats-invalid-operator",
 									"cats-missing-global",
+									"cats-missing-internal-signature",
 									"cats-missing-local-export",
+									"cats-missing-public-signature",
 									"cats-type-argument-count",
 									"cats-type-argument-mismatch",
 									"cats-undefined-class",
@@ -548,7 +550,29 @@
 							],
 							"type": "string"
 						},
+						"cats-missing-internal-signature": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
 						"cats-missing-local-export": {
+							"enum": [
+								"Any",
+								"Opened",
+								"None",
+								"Any!",
+								"Opened!",
+								"None!"
+							],
+							"type": "string"
+						},
+						"cats-missing-public-signature": {
 							"enum": [
 								"Any",
 								"Opened",
@@ -1397,7 +1421,33 @@
 							],
 							"type": "string"
 						},
+						"cats-missing-internal-signature": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
 						"cats-missing-local-export": {
+							"enum": [
+								"Error",
+								"Warning",
+								"Information",
+								"Hint",
+								"Error!",
+								"Warning!",
+								"Information!",
+								"Hint!"
+							],
+							"type": "string"
+						},
+						"cats-missing-public-signature": {
 							"enum": [
 								"Error",
 								"Warning",
@@ -3208,5 +3258,5 @@
 		"package": "node package/release.mjs package",
 		"release": "node package/release.mjs release"
 	},
-	"version": "4.0.10"
+	"version": "4.0.11"
 }

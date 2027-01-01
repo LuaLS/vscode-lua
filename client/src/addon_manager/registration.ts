@@ -4,8 +4,9 @@ import * as vscode from "vscode";
 import { defaultClient, getCommand } from "../languageserver";
 import type { AddonSnapshot, PanelRequest, PanelState } from "../../webvue/src/manager/protocol";
 import { apply, commandArgs, snapshot } from "./cli";
+import { localizer, uiMessages } from "../localization";
 
-const localize = (en: string, zh: string) => vscode.env.language.startsWith("zh") ? zh : en;
+const localize = localizer(vscode.env.language);
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
 
 interface Project {
@@ -17,14 +18,13 @@ interface Project {
 
 function confirmation(action: string, name?: string) {
     switch (action) {
-        case "refresh": return localize("Catalog refreshed.", "目录已刷新。");
+        case "refresh": return localize("ui.CatalogRefreshed");
         case "install": return name
-            ? localize("Enabled " + name + " in this project.", "已在当前项目启用 " + name + "。")
-            : localize("Missing packages installed.", "已补齐缺少的声明包。");
-        case "uninstall": return localize("Removed from the project list. Files and options kept.",
-            "已从项目清单移除，文件和选项保留。");
-        case "option": return localize("Project option saved.", "已保存项目选项。");
-        case "update": return localize("Checked for updates to " + name + ".", "已检查并应用 " + name + " 的可用更新。");
+            ? localize("ui.EnabledInThisProjectLabel", name)
+            : localize("ui.MissingPackagesInstalled");
+        case "uninstall": return localize("ui.RemovedFromTheProjectListFilesAndOptionsKept");
+        case "option": return localize("ui.ProjectOptionSaved");
+        case "update": return localize("ui.CheckedForUpdatesTo", name);
     }
 }
 
@@ -61,7 +61,7 @@ class Manager {
     constructor(private context: vscode.ExtensionContext, private resource?: vscode.Uri) {
         const assets = vscode.Uri.joinPath(context.extensionUri, "client", "webvue", "build", "assets");
         const panel = this.panel = vscode.window.createWebviewPanel(
-            "lua-addon_manager", localize("LuaLS Declaration Packages", "LuaLS 声明包"), vscode.ViewColumn.Active,
+            "lua-addon_manager", localize("ui.LualsDeclarationPackages"), vscode.ViewColumn.Active,
             { enableScripts: true, enableForms: false, localResourceRoots: [assets] }
         );
         const subscriptions = [
@@ -97,11 +97,11 @@ class Manager {
         for (const folder of vscode.workspace.workspaceFolders ?? []) {
             try {
                 if (!["file", "vscode-remote"].includes(folder.uri.scheme)) {
-                    issues.push(localize("A filesystem folder is required.", "需要文件系统上的工作区目录。"));
+                    issues.push(localize("ui.AFilesystemFolderIsRequired"));
                     continue;
                 }
                 const command = await getCommand(this.context, vscode.workspace.getConfiguration(undefined, folder));
-                const data = await snapshot(command, folder.uri.fsPath, folder.uri.fsPath);
+                const data = await snapshot(command, folder.uri.fsPath, folder.uri.fsPath, this.state.lang);
                 if (data.project) results.set(data.project, data);
                 for (const dir of data.projects) {
                     if (!contains(folder.uri.fsPath, dir)) continue;
@@ -116,7 +116,7 @@ class Manager {
         }
         this.state.projects = this.projects.map(({ dir, label }) => ({ dir, label }));
         if (issues.length) this.state.error = issues.join("\n");
-        else if (!this.projects.length) this.state.error = localize("Open a workspace folder first.", "请先打开工作区目录。");
+        else if (!this.projects.length) this.state.error = localize("ui.OpenAWorkspaceFolderFirst");
         const match = resource && this.projects.filter(p => contains(p.dir, resource))
             .sort((a, b) => b.dir.length - a.dir.length)[0];
         const project = match || this.projects.find(p => p.dir === previous) ||
@@ -128,9 +128,9 @@ class Manager {
         this.state.destination = undefined;
         this.state.project = project.dir;
         this.state.data = undefined;
-        const current = data ?? await snapshot(project.command, project.dir, project.folder.uri.fsPath);
+        const current = data ?? await snapshot(project.command, project.dir, project.folder.uri.fsPath, this.state.lang);
         if (current.project !== project.dir) {
-            throw new Error(localize("Projects have changed. Reload the list.", "项目目录有变化，请重新加载列表。"));
+            throw new Error(localize("ui.ProjectsHaveChangedReloadTheList"));
         }
         this.state.data = current;
     }
@@ -157,14 +157,14 @@ class Manager {
             const relative = path.relative(root.fsPath, project.dir);
             const [directory] = await vscode.window.showOpenDialog({
                 defaultUri: vscode.Uri.joinPath(root, ...relative.split(path.sep)),
-                title: localize("Choose a parent folder for " + item.name, "为 " + item.name + " 选择安装父目录"),
-                openLabel: localize("Select parent folder", "选择父目录"),
+                title: localize("ui.ChooseAParentFolderFor", item.name),
+                openLabel: localize("ui.SelectParentFolder"),
                 canSelectFiles: false, canSelectFolders: true, canSelectMany: false,
             }) ?? [];
             if (!directory || this.disposed) return;
             if (directory.scheme !== root.scheme || directory.authority !== root.authority ||
                 !contains(project.dir, directory.fsPath)) {
-                throw new Error(localize("Choose the project root or a folder inside it.", "请选择项目根目录或其子目录。"));
+                throw new Error(localize("ui.ChooseTheProjectRootOrAFolderInsideIt"));
             }
             const target = path.join(directory.fsPath, item.name);
             this.state.destination = {
@@ -180,10 +180,10 @@ class Manager {
         if ((request.action === "option" || request.action === "uninstall" ||
             (request.action === "install" && request.name)) && vscode.workspace.textDocuments.some(doc =>
             doc.isDirty && path.relative(doc.uri.fsPath, data.path!) === "")) {
-            throw new Error(localize("Save the project configuration first.", "请先保存项目配置文件。"));
+            throw new Error(localize("ui.SaveTheProjectConfigurationFirst"));
         }
         try {
-            const warning = await apply(project.command, args);
+            const warning = await apply(project.command, args, this.state.lang);
             this.state.notice = warning || confirmation(request.action, request.name);
         } catch (error) {
             this.state.error = message(error);
@@ -201,7 +201,7 @@ class Manager {
     }
 
     private send() {
-        if (!this.disposed) void this.panel.webview.postMessage(this.state);
+        if (!this.disposed) void this.panel.webview.postMessage({ ...this.state, messages: uiMessages(this.state.lang) });
     }
 
     private async receive(request: PanelRequest) {

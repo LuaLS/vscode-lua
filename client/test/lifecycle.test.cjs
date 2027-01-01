@@ -54,6 +54,7 @@ function fixture(trusted = true, executable = 'test-server', modules = {}) {
         sendNotification() {}
     }
     const vscode = {
+        env: { language: 'en' },
         Disposable, workspace, SyntaxTokenType: {}, StatusBarAlignment: {},
         languages: { registerHoverProvider: (_, provider) => listen(hovers, provider) },
         commands: {
@@ -81,6 +82,7 @@ function fixture(trusted = true, executable = 'test-server', modules = {}) {
         vscode,
         'vscode-languageclient/node': { LanguageClient },
         'vscode-languageserver-protocol': {},
+        './localization': require('../out/src/localization'),
         './v4Prompt': { copyV4Prompt() {} },
         './exportDocument': { exportDocument: async (...args) => service.exports.push(args) },
         ...modules,

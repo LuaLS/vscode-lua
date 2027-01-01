@@ -1,13 +1,14 @@
 import { execFile } from "node:child_process";
 import * as path from "node:path";
 import { promisify } from "node:util";
+import { localizer } from "../localization";
 import type { AddonSnapshot, PanelRequest } from "../../webvue/src/manager/protocol";
 
 const execute = promisify(execFile);
 
-async function run(command: string, args: string[]) {
+async function run(command: string, args: string[], language: string) {
     try {
-        return await execute(command, ["addon", ...args], {
+        return await execute(command, ["addon", ...args, "--locale=" + language], {
             cwd: path.dirname(path.dirname(command)),
             windowsHide: true,
             maxBuffer: 32 * 1024 * 1024,
@@ -20,8 +21,8 @@ async function run(command: string, args: string[]) {
     }
 }
 
-export async function snapshot(command: string, dir: string, workspace: string): Promise<AddonSnapshot> {
-    const result = await run(command, ["list", "--json", "--project", dir, "--workspace", workspace]);
+export async function snapshot(command: string, dir: string, workspace: string, language = "en"): Promise<AddonSnapshot> {
+    const result = await run(command, ["list", "--json", "--project", dir, "--workspace", workspace], language);
     const data: AddonSnapshot = JSON.parse(result.stdout);
     if (data?.format !== 1 || !Array.isArray(data.projects) ||
         !data.projects.every(p => typeof p === "string" && path.isAbsolute(p)) ||
@@ -30,7 +31,7 @@ export async function snapshot(command: string, dir: string, workspace: string):
             path.relative(dir, data.project) !== "" || typeof data.path !== "string" ||
             path.relative(dir, path.dirname(data.path)) !== "" ||
             ![".luarc.json", ".luarc.jsonc"].includes(path.basename(data.path))))) {
-        throw new Error("Invalid response from luals addon list --json.");
+        throw new Error(localizer(language)("ui.InvalidResponseFromLualsAddonListJson"));
     }
     return data;
 }
@@ -85,7 +86,7 @@ export function commandArgs(request: PanelRequest, data: AddonSnapshot, workspac
     return [...args, "--project", data.project, "--workspace", workspace];
 }
 
-export async function apply(command: string, args: string[]): Promise<string> {
-    const { stderr } = await run(command, args);
+export async function apply(command: string, args: string[], language = "en"): Promise<string> {
+    const { stderr } = await run(command, args, language);
     return stderr.trim();
 }

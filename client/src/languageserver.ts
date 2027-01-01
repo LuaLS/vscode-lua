@@ -1,3 +1,4 @@
+import { localizer } from './localization';
 import * as path from 'path';
 import { exportDocument } from './exportDocument';
 import { copyV4Prompt } from './v4Prompt';
@@ -109,18 +110,19 @@ function registerCustomCommands(context: ExtensionContext) {
     }));
 
     context.subscriptions.push(Commands.registerCommand('lua.exportDocument', async () => {
+        const t = localizer(vscode.env.language);
         const folders = Workspace.workspaceFolders;
         if (!folders?.length) {
-            void window.showErrorMessage('Open a Lua workspace folder before exporting documentation.');
+            void window.showErrorMessage(t('ui.OpenALuaWorkspaceFolderBeforeExportingDocume'));
             return;
         }
         const project = folders.length === 1 ? folders[0] : await window.showWorkspaceFolderPick({
-            placeHolder: 'Select the Lua project to export',
+            placeHolder: t('ui.SelectTheLuaProjectToExport'),
         });
         if (!project) return;
         const [output] = await window.showOpenDialog({
             defaultUri: project.uri,
-            openLabel: 'Export doc.json and doc.md here',
+            openLabel: t('ui.ExportHere'),
             canSelectFiles: false,
             canSelectFolders: true,
             canSelectMany: false,
@@ -129,9 +131,9 @@ function registerCustomCommands(context: ExtensionContext) {
         try {
             const command = await getCommand(context, Workspace.getConfiguration(undefined, project));
             await exportDocument(command, project.uri.fsPath, output.fsPath);
-            void window.showInformationMessage('Exported doc.json and doc.md to ' + output.fsPath);
+            void window.showInformationMessage(t('ui.ExportedDocJsonAndDocMdTo', output.fsPath));
         } catch (error) {
-            void window.showErrorMessage('Lua documentation export failed. ' + (error instanceof Error ? error.message : String(error)));
+            void window.showErrorMessage(t('ui.LuaDocumentationExportFailed', error instanceof Error ? error.message : String(error)));
         }
     }));
 

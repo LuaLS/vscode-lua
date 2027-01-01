@@ -27,7 +27,7 @@
 !images/logo.png
 
 !setting/schema.json
-!setting/schema-zh-cn.json
+!setting/schema-*.json
 !syntaxes
 !package.json
 !README.md

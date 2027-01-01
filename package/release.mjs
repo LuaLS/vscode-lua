@@ -53,11 +53,15 @@ function generate(version) {
         lua.scopes = JSON.parse(run(host, ['package/build.lua'], true))
 
         const files = new Map([['package.json', manifest], ['package-lock.json', lock]])
-        for (const name of ['package.nls.json', 'package.nls.zh-cn.json']) {
-            files.set(name, { ...json(name), ...generated(name) })
+        for (const lang of ['', 'zh-cn', 'zh-tw', 'ja-jp', 'es-419', 'pt-br']) {
+            const suffix = lang ? '.' + lang : ''
+            const name = 'package.nls' + suffix + '.json'
+            const messages = { ...json(name), ...generated(name) }
+            files.set(name, messages)
+            if (lang === 'ja-jp' || lang === 'es-419') files.set('package.nls.' + lang.slice(0, 2) + '.json', messages)
+            const schema = lang ? 'schema-' + lang : 'schema'
+            files.set('setting/' + schema + '.json', generated('luarc' + suffix + '.schema.json'))
         }
-        files.set('setting/schema.json', generated('luarc.schema.json'))
-        files.set('setting/schema-zh-cn.json', generated('luarc.zh-cn.schema.json'))
         return files
     })
 }
